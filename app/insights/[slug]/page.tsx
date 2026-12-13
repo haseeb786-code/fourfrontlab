@@ -8,32 +8,21 @@ import { ArrowLeft, Clock, Calendar, User, Share2, Sparkles, ArrowRight } from '
 
 import { BreadcrumbJsonLd, ArticleJsonLd } from '@/components/JsonLd'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 
 const getPost = cache(async (slug: string) => {
   try {
     return await prisma.blogPost.findUnique({
-      where: { slug },
+      where: { slug, published: true },
     })
   } catch {
     return null
   }
 })
 
-export async function generateStaticParams() {
-  try {
-    const posts = await prisma.blogPost.findMany({
-      where: { published: true },
-      select: { slug: true },
-    })
-    return posts.map((post) => ({ slug: post.slug }))
-  } catch {
-    return []
-  }
-}
-
-export async function generateMetadata({ params }: { params: { slug: string } }) {
-  const post = await getPost(params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const post = await getPost(slug)
 
   if (!post) return { title: 'Insight Not Found | Four Front Lab' }
 
@@ -41,19 +30,19 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     title: `${post.title} | Four Front Lab Insights`,
     description: post.excerpt.slice(0, 150),
     alternates: {
-      canonical: `https://fourfrontlab.tech/insights/${params.slug}`,
+      canonical: `https://fourfrontlab.tech/insights/${slug}`,
     },
     openGraph: {
       title: post.title,
       description: post.excerpt.slice(0, 150),
-      url: `https://fourfrontlab.tech/insights/${params.slug}`,
+      url: `https://fourfrontlab.tech/insights/${slug}`,
       images: [{ url: '/og-image.png', width: 1200, height: 630, alt: post.title }],
     },
   }
 }
 
-export default async function InsightDetailPage({ params }: { params: { slug: string } }) {
-  const post = await getPost(params.slug)
+export default async function InsightDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const post = await getPost((await params).slug)
 
   if (!post) {
     notFound()

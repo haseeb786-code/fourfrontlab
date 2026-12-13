@@ -1,8 +1,8 @@
 'use client'
 
-import React, { useState, useRef, useEffect, useCallback } from 'react'
+import React, { useState, useRef, useCallback } from 'react'
 import Image from 'next/image'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import AntiGravityCanvas from './AntiGravityCanvas'
 
 interface HeroSplitShowcaseProps {
@@ -10,6 +10,7 @@ interface HeroSplitShowcaseProps {
 }
 
 export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
+  const reduceMotion = useReducedMotion()
   const containerRef = useRef<HTMLDivElement>(null)
   const [sliderPos, setSliderPos] = useState<number>(50)
   const [isHovered, setIsHovered] = useState<boolean>(false)
@@ -21,25 +22,6 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
   const springConfig = { damping: 25, stiffness: 120 }
   const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), springConfig)
   const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), springConfig)
-
-  // Idle sweeping scanner animation when not hovered or dragged
-  useEffect(() => {
-    if (isHovered || isDragging) return
-
-    let animId: number
-    let startTime = performance.now()
-
-    const animateIdle = (now: number) => {
-      const elapsed = (now - startTime) / 1000
-      // Gentle sine-wave sweep between 42% and 58%
-      const newPos = 50 + Math.sin(elapsed * 1.6) * 10
-      setSliderPos(newPos)
-      animId = requestAnimationFrame(animateIdle)
-    }
-
-    animId = requestAnimationFrame(animateIdle)
-    return () => cancelAnimationFrame(animId)
-  }, [isHovered, isDragging])
 
   // Update slider position from clientX
   const updateSliderFromClientX = useCallback((clientX: number) => {
@@ -56,8 +38,10 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
     const rect = containerRef.current.getBoundingClientRect()
     const x = (e.clientX - rect.left) / rect.width - 0.5
     const y = (e.clientY - rect.top) / rect.height - 0.5
-    mouseX.set(x)
-    mouseY.set(y)
+    if (!reduceMotion) {
+      mouseX.set(x)
+      mouseY.set(y)
+    }
 
     updateSliderFromClientX(e.clientX)
   }

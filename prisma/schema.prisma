@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
-  url      = "file:./dev.db"
+  url      = env("DATABASE_URL")
 }
 
 model AdminUser {
@@ -101,6 +101,7 @@ model MediaAsset {
   fileUrl   String
   mimeType  String?  @default("image/png")
   sizeBytes Int?     @default(0)
+  contents  Bytes?
   altText   String?  @default("")
   createdAt DateTime @default(now())
 }

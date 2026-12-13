@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Cormorant_Garamond, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
-import IntroSplash from '@/components/IntroSplash'
 import WhatsAppButton from '@/components/WhatsAppButton'
 import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/JsonLd'
 import { ThemeProvider } from '@/components/ThemeProvider'
@@ -40,8 +39,8 @@ export const metadata: Metadata = {
     'web development agency Pakistan',
     'Next.js agency Islamabad',
     'AI automation agency for startups',
-    'affordable web agency Pakistan',
-    'Next.js 14 development',
+    'custom Next.js agency Pakistan',
+    'Next.js 16 development',
     'custom software engineering Islamabad',
     'business automation Pakistan',
     'full-stack web development Pakistan',
@@ -125,7 +124,6 @@ export default function RootLayout({
         suppressHydrationWarning
         className="bg-[var(--dm-bg)] text-[var(--dm-text)] font-sans antialiased min-h-screen flex flex-col"
       >
-        <IntroSplash />
         <ThemeProvider>
           {/* Floating WhatsApp Hotline */}
           <WhatsAppButton />

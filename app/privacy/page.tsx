@@ -6,9 +6,9 @@ import { Shield, ArrowLeft, Lock, Eye, FileText } from 'lucide-react'
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
 
 export const metadata = {
-  title: 'Privacy Policy | Four Front Lab',
+  title: 'Privacy Policy',
   description:
-    'Privacy Policy for Four Front Lab, an affordable web development agency in Pakistan protecting client data and intellectual property.',
+    'Privacy Policy for Four Front Lab, a custom web development and AI automation studio in Islamabad, Pakistan.',
   alternates: {
     canonical: 'https://fourfrontlab.tech/privacy',
   },
@@ -95,7 +95,7 @@ export default function PrivacyPage() {
               For data access requests, deletion requests, or questions regarding our security protocols, contact us at:
             </p>
             <div className="mt-4 p-4 rounded-lg bg-[#0F1420] border border-[#1E293B] text-sm font-mono text-[#22D3EE]">
-              privacy@fourfrontlab.com · Four Front Lab Innovation Tower
+              fourfrontlab@gmail.com · Islamabad, Pakistan
             </div>
           </section>
         </div>

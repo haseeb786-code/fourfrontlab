@@ -41,3 +41,8 @@ public/uploads/*
 !public/uploads/.gitkeep
 # Video render scratch
 render-video/
+
+/prisma/local.db
+/prisma/test-*.db
+/prisma/schema.postgresql.prisma
+/.audit-npm-cache/

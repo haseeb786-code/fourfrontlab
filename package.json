@@ -3,11 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "prisma generate && next build",
+    "dev": "node scripts/prisma.js --development generate && next dev",
+    "build": "node scripts/prisma.js generate && next build",
     "start": "next start",
-    "lint": "next lint",
-    "db:seed": "node prisma/seed.js"
+    "lint": "eslint .",
+    "db:seed": "node prisma/seed.js",
+    "db:push": "node scripts/prisma.js db push",
+    "admin:provision": "node scripts/provision-admin.js",
+    "test:e2e": "node scripts/verify-e2e.js"
   },
   "dependencies": {
     "@prisma/client": "^5.21.1",
@@ -16,20 +19,25 @@
     "framer-motion": "^14.1.0",
     "jose": "^5.9.6",
     "lucide-react": "^0.453.0",
-    "next": "^14.2.15",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tailwind-merge": "^2.5.4"
   },
   "devDependencies": {
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.17.0",
-    "@types/react": "^18.3.12",
-    "@types/react-dom": "^18.3.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.20",
     "postcss": "^8.4.47",
     "prisma": "^5.21.1",
     "tailwindcss": "^3.4.14",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1"
+  },
+  "engines": {
+    "node": ">=20.9.0"
   }
 }

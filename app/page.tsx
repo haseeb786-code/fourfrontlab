@@ -6,18 +6,15 @@ import ServicesEditorial from '@/components/ServicesEditorial'
 import PortfolioEditorial from '@/components/PortfolioEditorial'
 import TeamEditorial from '@/components/TeamEditorial'
 import TestimonialsEditorial from '@/components/TestimonialsEditorial'
-import NetworkTelemetryBackground from '@/components/NetworkTelemetryBackground'
-import dynamic from 'next/dynamic'
+import DeferredTelemetry from '@/components/DeferredTelemetry'
+import ContactEditorial from '@/components/ContactEditorial'
+import Footer from '@/components/Footer'
+import { prisma } from '@/lib/prisma'
 
-const ContactEditorial = dynamic(() => import('@/components/ContactEditorial'), {
-  ssr: true,
-})
-const Footer = dynamic(() => import('@/components/Footer'), {
-  ssr: true,
-})
+export const dynamic = 'force-dynamic'
 
 import type { Metadata } from 'next'
-import { ServiceJsonLd, FaqJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
+import { ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
 
 export const metadata: Metadata = {
   title: 'Four Front Lab | Web Development & AI Automation Agency Pakistan',
@@ -35,15 +32,33 @@ export const metadata: Metadata = {
   },
 }
 
-export default function HomePage() {
+export default async function HomePage() {
+  const [projects, testimonials] = await Promise.all([
+    prisma.project.findMany({
+      where: { published: true, featured: true },
+      orderBy: [{ order: 'asc' }, { createdAt: 'desc' }],
+      take: 4,
+      select: {
+        title: true, slug: true, client: true, industry: true,
+        coverImage: true, techStack: true, createdAt: true,
+      },
+    }).catch(() => []),
+    prisma.testimonial.findMany({
+      where: { featured: true },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+      select: {
+        id: true, clientName: true, clientCompany: true, clientRole: true,
+        avatarUrl: true, quote: true, rating: true,
+      },
+    }).catch(() => []),
+  ])
   return (
     <main className="min-h-screen bg-[var(--dm-bg)] text-[var(--dm-text)] font-sans antialiased overflow-x-hidden transition-colors duration-300">
       {/* Structural JSON-LD for Search Engines */}
       <ServiceJsonLd />
-      <FaqJsonLd />
       <BreadcrumbJsonLd items={[{ name: 'Home', url: '/' }]} />
       {/* 00. Interactive Data Packet & Telemetry Stream Canvas (Active in Start & Middle, fades out at End) */}
-      <NetworkTelemetryBackground />
+      <DeferredTelemetry />
 
       {/* 01. Architectural Blueprint Navigation */}
       <Navbar />
@@ -58,13 +73,13 @@ export default function HomePage() {
       <ServicesEditorial />
 
       {/* 06. Real Photography Portfolio (Grayscale to Color on Hover) */}
-      <PortfolioEditorial />
+      {projects.length > 0 && <PortfolioEditorial projects={projects} />}
 
       {/* 06.5. Architectural Editorial Team (Staggered Grid & Custom Wireframe Art) */}
       <TeamEditorial />
 
       {/* 07. Executive Endorsements (Large Acid Green Quotes & Headshots) */}
-      <TestimonialsEditorial />
+      {testimonials.length > 0 && <TestimonialsEditorial testimonials={testimonials} />}
 
       {/* 08. Omnichannel Contact & Direct Minimalist CTA */}
       <ContactEditorial />

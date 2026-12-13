@@ -1,8 +1,16 @@
-const http = require('http')
+const http = require('node:http')
+const port = Number(process.env.TEST_PORT || 3000)
+const adminEmail = process.env.ADMIN_EMAIL
+const adminPassword = process.env.ADMIN_PASSWORD
+
+if (!adminEmail || !adminPassword) {
+  console.error('Provision a test administrator and set ADMIN_EMAIL and ADMIN_PASSWORD.')
+  process.exit(1)
+}
 
 async function request(options, postData = null) {
   return new Promise((resolve, reject) => {
-    const req = http.request(options, (res) => {
+    const req = http.request({ hostname: '127.0.0.1', port, ...options }, (res) => {
       let data = ''
       res.on('data', (chunk) => (data += chunk))
       res.on('end', () => {
@@ -48,8 +56,7 @@ async function runTests() {
 
     // 1. Homepage
     const resHome = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/',
       method: 'GET',
     })
@@ -58,8 +65,7 @@ async function runTests() {
 
     // 2. Services Index
     const resServices = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/services',
       method: 'GET',
     })
@@ -67,8 +73,7 @@ async function runTests() {
 
     // 3. Service Detail
     const resSrvDetail = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/services/website-development',
       method: 'GET',
     })
@@ -76,8 +81,7 @@ async function runTests() {
 
     // 4. Portfolio Index
     const resPortfolio = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/portfolio',
       method: 'GET',
     })
@@ -85,8 +89,7 @@ async function runTests() {
 
     // 5. Portfolio Detail
     const resCaseStudy = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/portfolio/aetheris-ai',
       method: 'GET',
     })
@@ -94,8 +97,7 @@ async function runTests() {
 
     // 6. Contact Page
     const resContact = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/contact',
       method: 'GET',
     })
@@ -103,20 +105,25 @@ async function runTests() {
 
     // 7. Robots.txt & Sitemap.xml
     const resRobots = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/robots.txt',
       method: 'GET',
     })
     assert(resRobots.statusCode === 200, '/robots.txt status 200')
 
     const resSitemap = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/sitemap.xml',
       method: 'GET',
     })
     assert(resSitemap.statusCode === 200, '/sitemap.xml status 200')
+    const sitemapPaths = [...resSitemap.body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname)
+    assert(sitemapPaths.length > 0 && new Set(sitemapPaths).size === sitemapPaths.length, 'Sitemap lists unique routes')
+    for (const path of sitemapPaths) {
+      const response = await request({ path, method: 'GET' })
+      assert(response.statusCode === 200, 'Sitemap route resolves: ' + path)
+    }
+    assert(resServices.body.includes('href="/contact"'), 'Services navigation links to the contact page')
 
     // -------------------------------------------------------------
     // SECTION 2: SERVER-ENFORCED SECURITY ON UNAUTHENTICATED ADMIN
@@ -125,8 +132,7 @@ async function runTests() {
 
     // 8. Unauthenticated /admin must redirect to /admin/login (status 307 or 302)
     const resAdminNoAuth = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/admin',
       method: 'GET',
     })
@@ -141,8 +147,7 @@ async function runTests() {
 
     // 9. Unauthenticated /admin/inquiries must redirect
     const resInquiriesNoAuth = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/admin/inquiries',
       method: 'GET',
     })
@@ -153,8 +158,7 @@ async function runTests() {
 
     // 10. Unauthenticated API endpoints reject with 401
     const resApiInqNoAuth = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/inquiries',
       method: 'GET',
     })
@@ -162,8 +166,7 @@ async function runTests() {
 
     const resApiProjNoAuth = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/projects',
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -174,8 +177,7 @@ async function runTests() {
 
     const resApiCatNoAuth = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/categories',
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -192,8 +194,7 @@ async function runTests() {
     // 11. Reject missing fields
     const resInqEmpty = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/inquiries',
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -205,8 +206,7 @@ async function runTests() {
     // 12. Reject invalid email format
     const resInqBadEmail = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/inquiries',
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -229,8 +229,7 @@ async function runTests() {
 
     const resInquiry = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/inquiries',
         method: 'POST',
         headers: {
@@ -253,13 +252,12 @@ async function runTests() {
 
     // 14. Invalid password rejected
     const badLoginPayload = JSON.stringify({
-      email: 'admin@fourfrontlab.com',
+      email: adminEmail,
       password: 'wrongpassword999',
     })
     const resBadLogin = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/auth/login',
         method: 'POST',
         headers: {
@@ -273,13 +271,12 @@ async function runTests() {
 
     // 15. Valid login accepted with session cookie
     const loginPayload = JSON.stringify({
-      email: 'admin@fourfrontlab.com',
-      password: 'admin123456',
+      email: adminEmail,
+      password: adminPassword,
     })
     const resLogin = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/auth/login',
         method: 'POST',
         headers: {
@@ -292,24 +289,26 @@ async function runTests() {
     assert(resLogin.statusCode === 200, 'Valid admin login returned 200 OK')
     const setCookieHeader = resLogin.headers['set-cookie']
     assert(Boolean(setCookieHeader && setCookieHeader.length > 0), 'Session cookie returned in Set-Cookie header')
-    const cookieVal = setCookieHeader[0].split(';')[0]
+    const cookieVal = setCookieHeader?.[0]?.split(';')[0]
+    if (!cookieVal) throw new Error('Test administrator login did not return a session')
+
+    const loginPage = await request({ path: '/admin/login', method: 'GET' })
+    assert(!loginPage.body.includes(adminPassword), 'Login HTML omits administrator credentials')
 
     // 16. Verify /api/auth/me returns active admin
     const resMe = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/auth/me',
       method: 'GET',
       headers: { Cookie: cookieVal },
     })
     assert(resMe.statusCode === 200, 'GET /api/auth/me returns 200 with valid session')
     const meData = JSON.parse(resMe.body)
-    assert(meData.user?.email === 'admin@fourfrontlab.com', 'Session belongs to admin@fourfrontlab.com')
+    assert(meData.user?.email === adminEmail, 'Session belongs to the provisioned administrator')
 
     // 17. Authenticated GET /admin returns 200 OK
     const resAdminAuth = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/admin',
       method: 'GET',
       headers: { Cookie: cookieVal },
@@ -323,8 +322,7 @@ async function runTests() {
 
     // 18. Authenticated inquiries listing contains our lead
     const resInquiriesList = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/inquiries',
       method: 'GET',
       headers: { Cookie: cookieVal },
@@ -341,8 +339,7 @@ async function runTests() {
     })
     const resPatch = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: `/api/inquiries/${createdInquiryId}`,
         method: 'PATCH',
         headers: {
@@ -357,8 +354,7 @@ async function runTests() {
 
     // 20. CSV Export contains lead
     const resExport = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/inquiries/export',
       method: 'GET',
       headers: { Cookie: cookieVal },
@@ -374,8 +370,7 @@ async function runTests() {
 
     // 21. Categories API listing
     const resCats = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/categories',
       method: 'GET',
     })
@@ -391,8 +386,7 @@ async function runTests() {
     })
     const resNewCat = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/categories',
         method: 'POST',
         headers: {
@@ -421,8 +415,7 @@ async function runTests() {
     })
     const resDraftProj = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/projects',
         method: 'POST',
         headers: {
@@ -440,8 +433,7 @@ async function runTests() {
 
     // 24. Public GET /api/projects does NOT include draft
     const resPublicProj = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/projects',
       method: 'GET',
     })
@@ -449,10 +441,37 @@ async function runTests() {
     const draftFoundInPublic = publicProjList.some((p) => p.id === draftId)
     assert(!draftFoundInPublic, 'Draft project is NOT visible on public API')
 
+    const publicAllProjects = await request({ path: '/api/projects?all=true', method: 'GET' })
+    assert(publicAllProjects.statusCode === 401, 'The complete project list requires admin authentication')
+    const publicDraft = await request({ path: '/portfolio/' + draftSlug, method: 'GET' })
+    assert(publicDraft.statusCode === 404, 'The public portfolio omits draft detail pages')
+    const adminDraft = await request({ path: '/portfolio/' + draftSlug, headers: { Cookie: cookieVal }, method: 'GET' })
+    assert(adminDraft.statusCode === 200, 'Admins can preview draft projects')
+    const sitemapWithDraft = await request({ path: '/sitemap.xml', method: 'GET' })
+    assert(!sitemapWithDraft.body.includes('/portfolio/' + draftSlug), 'The sitemap omits draft projects')
+
+    const postBody = JSON.stringify({ title: 'Draft editorial smoke test', content: 'Private draft test fixture.', published: false })
+    const draftPostResponse = await request({
+      path: '/api/posts', method: 'POST',
+      headers: { Cookie: cookieVal, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(postBody) },
+    }, postBody)
+    assert(draftPostResponse.statusCode === 201, 'Admins can create a draft article')
+    const { post } = JSON.parse(draftPostResponse.body)
+    for (const [path, expected] of [
+      ['/api/posts?all=true', 401],
+      ['/api/posts/' + post.slug, 404],
+      ['/insights/' + post.slug, 404],
+    ]) {
+      const response = await request({ path, method: 'GET' })
+      assert(response.statusCode === expected, 'Unauthenticated draft check: ' + path)
+    }
+    const adminPost = await request({ path: '/api/posts/' + post.id, method: 'GET', headers: { Cookie: cookieVal } })
+    assert(adminPost.statusCode === 200, 'Admins can read draft articles')
+    await request({ path: '/api/posts/' + post.id, method: 'DELETE', headers: { Cookie: cookieVal } })
+
     // 25. Admin GET /api/projects?all=true DOES include draft
     const resAdminProj = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/projects?all=true',
       method: 'GET',
       headers: { Cookie: cookieVal },
@@ -465,8 +484,7 @@ async function runTests() {
     const publishPayload = JSON.stringify({ published: true, order: 10 })
     const resPublish = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: `/api/projects/${draftId}`,
         method: 'PUT',
         headers: {
@@ -481,8 +499,7 @@ async function runTests() {
 
     // 27. Clean up test project via DELETE
     const resDelProj = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: `/api/projects/${draftId}`,
       method: 'DELETE',
       headers: { Cookie: cookieVal },
@@ -505,8 +522,7 @@ async function runTests() {
 
     const resDangerousUpload = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/media',
         method: 'POST',
         headers: {
@@ -523,17 +539,16 @@ async function runTests() {
     )
 
     // 29. Upload valid image asset
-    const validImageBody =
-      `--${boundary}\r\n` +
-      `Content-Disposition: form-data; name="file"; filename="test-badge.png"\r\n` +
-      `Content-Type: image/png\r\n\r\n` +
-      `\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR\x00\x00\x00\x01\x00\x00\x00\x01\x08\x06\x00\x00\x00\x1f\x15c4\r\n` +
-      `--${boundary}--\r\n`
+    const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2mQAAAAASUVORK5CYII=', 'base64')
+    const validImageBody = Buffer.concat([
+      Buffer.from('--' + boundary + '\r\nContent-Disposition: form-data; name="file"; filename="test-badge.png"\r\nContent-Type: image/png\r\n\r\n'),
+      png,
+      Buffer.from('\r\n--' + boundary + '--\r\n'),
+    ])
 
     const resValidUpload = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/media',
         method: 'POST',
         headers: {
@@ -549,15 +564,19 @@ async function runTests() {
     const uploadedAssetId = mediaData.asset?.id
     assert(Boolean(uploadedAssetId), `Uploaded media asset ID: ${uploadedAssetId}`)
 
+    const fileResponse = await request({ path: mediaData.asset.fileUrl, method: 'GET' })
+    assert(fileResponse.statusCode === 200 && fileResponse.headers['content-type'] === 'image/png', 'The uploaded asset can be served from the database')
+
     // 30. Clean up media asset via DELETE
     const resDelMedia = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: `/api/media?id=${uploadedAssetId}`,
       method: 'DELETE',
       headers: { Cookie: cookieVal },
     })
-    assert(resDelMedia.statusCode === 200, 'DELETE /api/media cleans up asset and disk file')
+    assert(resDelMedia.statusCode === 200, 'DELETE /api/media removes the stored asset')
+    const deletedFile = await request({ path: mediaData.asset.fileUrl, method: 'GET' })
+    assert(deletedFile.statusCode === 404, 'Deleted asset is no longer available')
 
     // -------------------------------------------------------------
     // SECTION 8: GLOBAL SETTINGS & WHATSAPP CONFIGURATION
@@ -566,8 +585,7 @@ async function runTests() {
 
     // 31. GET /api/settings
     const resGetSettings = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/settings',
       method: 'GET',
     })
@@ -583,8 +601,7 @@ async function runTests() {
     })
     const resUpdateSettings = await request(
       {
-        hostname: 'localhost',
-        port: 3000,
+
         path: '/api/settings',
         method: 'POST',
         headers: {
@@ -604,8 +621,7 @@ async function runTests() {
 
     // 33. POST /api/auth/logout clears session
     const resLogout = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/auth/logout',
       method: 'POST',
       headers: { Cookie: cookieVal },
@@ -614,8 +630,7 @@ async function runTests() {
 
     // 34. Check /api/auth/me without cookie is unauthorized
     const resPostLogoutMe = await request({
-      hostname: 'localhost',
-      port: 3000,
+
       path: '/api/auth/me',
       method: 'GET',
     })

@@ -372,15 +372,15 @@ export default function Footer() {
               {/* Navigation Items (4 clean, unique routes) */}
               <div className="space-y-2">
                 {[
-                  { num: '01', name: 'Selected Work', href: '#work' },
-                  { num: '02', name: 'Capabilities & Stack', href: '#services' },
-                  { num: '03', name: 'Collective Spec', href: '#about' },
-                  { num: '04', name: 'Start a Project', href: '#contact' },
+                  { num: '01', name: 'Selected Work', href: '/#work' },
+                  { num: '02', name: 'Capabilities & Stack', href: '/#services' },
+                  { num: '03', name: 'Collective Spec', href: '/#about' },
+                  { num: '04', name: 'Start a Project', href: '/#contact' },
                 ].map((route) => (
                   <Link
                     key={route.num}
                     href={route.href}
-                    className={`rounded-lg border p-2.5 flex items-center justify-between group transition-all ${
+                    className={`min-h-[44px] rounded-lg border p-2.5 flex items-center justify-between group transition-all ${
                       isDark
                         ? 'border-[#2A2F3A] bg-[#181B20]/80 hover:bg-[#1E2228] hover:border-[#424A5A]'
                         : 'border-[#DCDFD9] bg-[#EFEFEA]/50 hover:bg-white hover:border-[#121316]'

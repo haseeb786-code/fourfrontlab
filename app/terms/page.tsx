@@ -6,7 +6,7 @@ import { FileCode2, ArrowLeft, CheckCircle2 } from 'lucide-react'
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
 
 export const metadata = {
-  title: 'Terms of Service | Four Front Lab',
+  title: 'Terms of Service',
   description:
     'Terms and conditions for engineering and web development agency services by Four Front Lab in Islamabad, Pakistan.',
   alternates: {
@@ -96,7 +96,7 @@ export default function TermsPage() {
               5. Governing Law
             </h2>
             <p>
-              These Terms and any project engagements entered into hereunder shall be governed by and construed in accordance with standard commercial commercial arbitration regulations.
+              These Terms and any project engagements entered into hereunder shall be governed by and construed in accordance with standard commercial arbitration regulations.
             </p>
           </section>
         </div>

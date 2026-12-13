@@ -19,6 +19,10 @@ const config: Config = {
         accent: '#c8f542', // Acid green
         limeAccent: '#a3e635',
         cyanAccent: '#38bdf8',
+        brand: {
+          cyan: '#22D3EE',
+          blue: '#3B82F6',
+        },
         violetAccent: '#a855f7',
         obsidian: '#050608',
         carbon: '#0a0c10',
@@ -53,6 +57,9 @@ const config: Config = {
       },
       backgroundSize: {
         'grid-size': '32px 32px',
+      },
+      boxShadow: {
+        'glow-cyan': '0 0 24px rgba(34, 211, 238, 0.25)',
       },
     },
   },

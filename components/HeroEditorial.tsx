@@ -30,7 +30,7 @@ function ScrollWord({
   return (
     <motion.span
       style={{ opacity, fontWeight, color }}
-      className="inline-block mr-[0.28em] will-change-[font-weight,color,opacity]"
+      className="inline-block mr-[0.28em] will-change-[font-weight,color,opacity] motion-reduce:!opacity-100 motion-reduce:!font-normal motion-reduce:!text-inherit"
     >
       {word}
     </motion.span>
@@ -87,10 +87,10 @@ export default function HeroEditorial() {
   })
 
   const paragraphOne =
-    'We are a team of four passionate Software Engineering students turning ideas into powerful digital experiences. From stunning web designs to full-scale business solutions — we build, we launch, we maintain.'
+    'We are a four-engineer software studio turning ambitious product ideas into fast, reliable digital systems. From custom Next.js applications to production automation — we architect, build, and maintain.'
 
   const paragraphTwo =
-    'We don’t just develop websites; we craft tools that help your business grow. Every project gets our full attention, fresh thinking, and clean execution. Young, skilled, and hungry to deliver — we are your next tech partners.'
+    'We don’t just ship websites; we engineer systems that compound your business leverage. Every engagement gets senior-level focus, clean execution, and direct partner accountability.'
 
   return (
     <section

@@ -8,3 +8,9 @@ node_modules
 .env.local
 .env*.local
 dev.db-journal
+
+.env
+.env.*
+prisma/*.db*
+prisma/schema.postgresql.prisma
+.audit-npm-cache

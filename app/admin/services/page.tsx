@@ -34,7 +34,6 @@ export default function ServicesManagerPage() {
 
   const loadServices = async (signal?: AbortSignal, checkMounted?: () => boolean) => {
     try {
-      setLoading(true)
       const res = await fetch('/api/services', { signal })
       if (checkMounted && !checkMounted()) return
       const data = await res.json()
@@ -55,7 +54,9 @@ export default function ServicesManagerPage() {
   useEffect(() => {
     let isMounted = true
     const controller = new AbortController()
-    loadServices(controller.signal, () => isMounted)
+    queueMicrotask(() => {
+      if (isMounted) void loadServices(controller.signal, () => isMounted)
+    })
     return () => {
       isMounted = false
       controller.abort()
@@ -157,6 +158,7 @@ export default function ServicesManagerPage() {
       })
       if (res.ok) {
         setModalOpen(false)
+        setLoading(true)
         loadServices()
       }
     } catch (e) {

@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
+import Image from 'next/image'
 import { 
   Upload, 
   Trash2, 
@@ -20,7 +21,6 @@ export default function MediaLibraryPage() {
 
   const loadMedia = async (signal?: AbortSignal, checkMounted?: () => boolean) => {
     try {
-      setLoading(true)
       const res = await fetch('/api/media', { signal })
       if (checkMounted && !checkMounted()) return
       const data = await res.json()
@@ -41,7 +41,9 @@ export default function MediaLibraryPage() {
   useEffect(() => {
     let isMounted = true
     const controller = new AbortController()
-    loadMedia(controller.signal, () => isMounted)
+    queueMicrotask(() => {
+      if (isMounted) void loadMedia(controller.signal, () => isMounted)
+    })
     return () => {
       isMounted = false
       controller.abort()
@@ -64,9 +66,11 @@ export default function MediaLibraryPage() {
         body: formData,
       })
       if (res.ok) {
+        setLoading(true)
         await loadMedia()
       } else {
-        alert('Failed to upload file')
+        const result = await res.json().catch(() => null)
+        alert(result?.error || 'Failed to upload file')
       }
     } catch (err) {
       alert('Upload error')
@@ -114,7 +118,7 @@ export default function MediaLibraryPage() {
           <span>{uploading ? 'Uploading...' : 'Upload Image Asset'}</span>
           <input
             type="file"
-            accept="image/*"
+            accept="image/jpeg,image/png,image/webp,image/gif"
             disabled={uploading}
             onChange={handleFileUpload}
             className="hidden"
@@ -131,13 +135,15 @@ export default function MediaLibraryPage() {
           >
             {/* Image Preview Container */}
             <div className="relative h-40 bg-[#07090e] flex items-center justify-center p-2 overflow-hidden">
-              <img
+              <Image
                 src={item.fileUrl}
+                fill
+                unoptimized
                 alt={item.altText || item.fileName}
-                className="max-h-full max-w-full object-contain rounded-lg group-hover:scale-105 transition-transform"
+                className="object-contain p-2 rounded-lg group-hover:scale-105 transition-transform"
                 onError={(e) => {
                   // Fallback for missing file
-                  (e.target as any).src = '/logo.jpeg'
+                  if (!e.currentTarget.src.endsWith('/logo.jpeg')) e.currentTarget.src = '/logo.jpeg'
                 }}
               />
             </div>

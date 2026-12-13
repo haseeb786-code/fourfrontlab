@@ -4,7 +4,7 @@ import { getCurrentAdmin } from '@/lib/auth'
 
 export async function PATCH(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const admin = await getCurrentAdmin()
   if (!admin) {
@@ -12,7 +12,7 @@ export async function PATCH(
   }
 
   try {
-    const { id } = params
+    const { id } = await params
     const body = await req.json()
     const { status, notes, priority } = body
 
@@ -38,7 +38,7 @@ export async function PATCH(
 
 export async function DELETE(
   req: Request,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   const admin = await getCurrentAdmin()
   if (!admin) {
@@ -46,7 +46,7 @@ export async function DELETE(
   }
 
   try {
-    const { id } = params
+    const { id } = await params
     await prisma.inquiry.delete({
       where: { id },
     })

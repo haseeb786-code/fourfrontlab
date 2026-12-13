@@ -10,6 +10,10 @@ export async function GET(req: Request) {
     const all = searchParams.get('all') === 'true'
     const category = searchParams.get('category')
 
+    if (all && !await getCurrentAdmin()) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     const where: any = {}
     if (!all) {
       where.published = true

@@ -37,16 +37,6 @@ export default function AdminInsightsPage() {
     published: true,
   })
 
-  useEffect(() => {
-    let isMounted = true
-    const controller = new AbortController()
-    fetchPosts(controller.signal, () => isMounted)
-    return () => {
-      isMounted = false
-      controller.abort()
-    }
-  }, [])
-
   const fetchPosts = async (signal?: AbortSignal, checkMounted?: () => boolean) => {
     try {
       const res = await fetch('/api/posts?all=true', { signal })
@@ -65,6 +55,18 @@ export default function AdminInsightsPage() {
       }
     }
   }
+
+  useEffect(() => {
+    let isMounted = true
+    const controller = new AbortController()
+    queueMicrotask(() => {
+      if (isMounted) void fetchPosts(controller.signal, () => isMounted)
+    })
+    return () => {
+      isMounted = false
+      controller.abort()
+    }
+  }, [])
 
   const handleOpenCreate = () => {
     setEditingPost(null)

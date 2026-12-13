@@ -9,6 +9,10 @@ export async function GET(req: Request) {
     const { searchParams } = new URL(req.url)
     const includeDrafts = searchParams.get('all') === 'true'
 
+    if (includeDrafts && !await getCurrentAdmin()) {
+      return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
+    }
+
     const where: any = {}
     if (!includeDrafts) {
       where.published = true

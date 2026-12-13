@@ -1,8 +1,7 @@
 'use client'
 
-import React, { useState, useEffect } from 'react'
+import React, { useState } from 'react'
 import Image from 'next/image'
-import { motion } from 'framer-motion'
 import { useTheme } from './ThemeProvider'
 import { Github, Linkedin, Terminal, Shield } from 'lucide-react'
 
@@ -35,7 +34,7 @@ const teamMembers: TeamMember[] = [
     role: 'FRONTEND / ENGINEERING',
     description:
       'Architecting responsive, highly interactive frontend experiences that fuse robust engineering with premium aesthetics.',
-    techStack: 'NEXT.JS 14 • THREE.JS • TAILWIND',
+    techStack: 'NEXT.JS 16 • THREE.JS • TAILWIND',
     githubUrl: 'https://github.com/MTahaNadeem',
     linkedinUrl: 'https://www.linkedin.com/in/mtahanadeem/',
     officialAvatarUrl: 'https://avatars.githubusercontent.com/u/184400188?v=4',
@@ -154,7 +153,7 @@ function TeamCard({
 }) {
   return (
     <div
-      className={`group relative flex flex-col justify-between rounded-2xl p-4 sm:p-5 border transition-all duration-300 w-[310px] sm:w-[340px] md:w-[360px] shrink-0 select-none ${
+      className={`group relative flex flex-col justify-between rounded-2xl p-4 sm:p-5 border transition-all duration-300 w-full select-none ${
         isDark
           ? 'bg-[#0E1117] border-[#1F242D] hover:border-[#c8f542]/50 shadow-[0_16px_40px_rgba(0,0,0,0.5)]'
           : 'bg-[#FFFFFF] border-[#E0E2DE] hover:border-[#687D3B]/50 shadow-[0_10px_30px_rgba(0,0,0,0.05)]'
@@ -235,7 +234,7 @@ function TeamCard({
             href={member.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`p-1.5 rounded transition-colors ${
+            className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded transition-colors ${
               isDark
                 ? 'text-[#7E8594] hover:text-white'
                 : 'text-[#666A73] hover:text-[#121316]'
@@ -251,7 +250,7 @@ function TeamCard({
             href={member.linkedinUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className={`p-1.5 rounded transition-colors ${
+            className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded transition-colors ${
               isDark
                 ? 'text-[#7E8594] hover:text-[#c8f542]'
                 : 'text-[#666A73] hover:text-[#121316]'
@@ -282,12 +281,8 @@ function TeamCard({
 // ─────────────────────────────────────────────────────────────────────────────
 
 export default function TeamEditorial() {
-  const { theme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const { theme, mounted } = useTheme()
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   const isDark = mounted ? theme === 'dark' : true
 
@@ -342,68 +337,18 @@ export default function TeamEditorial() {
       </div>
 
       {/* ─────────────────────────────────────────────────────────────────────
-          THE CONTINUOUS MOVING STREAM: STRICTLY ONE SINGLE LINE
-          Exactly 4 members, seamlessly looping with duplicate set.
-          No twice lines, no clutter, no extra buttons.
+          FOUNDER GRID: ALL 4 PARTNERS DISPLAYED ONCE (NO DUPLICATION)
       ───────────────────────────────────────────────────────────────────── */}
-      <div className="relative w-full overflow-hidden py-2">
-        {/* Left Edge Subtle Fade */}
-        <div
-          className="absolute left-0 top-0 bottom-0 w-20 sm:w-36 z-20 pointer-events-none"
-          style={{
-            background: isDark
-              ? 'linear-gradient(to right, #080808 20%, transparent 100%)'
-              : 'linear-gradient(to right, #F4F4F2 20%, transparent 100%)',
-          }}
-        />
-
-        {/* Right Edge Subtle Fade */}
-        <div
-          className="absolute right-0 top-0 bottom-0 w-20 sm:w-36 z-20 pointer-events-none"
-          style={{
-            background: isDark
-              ? 'linear-gradient(to left, #080808 20%, transparent 100%)'
-              : 'linear-gradient(to left, #F4F4F2 20%, transparent 100%)',
-          }}
-        />
-
-        {/* ONLY ONE CONTINUOUS MOVING LINE */}
-        <motion.div
-          className="flex w-max"
-          animate={{
-            x: ['0%', '-50%'],
-          }}
-          transition={{
-            x: {
-              repeat: Infinity,
-              repeatType: 'loop',
-              duration: 28,
-              ease: 'linear',
-            },
-          }}
-        >
-          {/* Set 1: Exactly 4 authentic founder cards */}
-          <div className="flex gap-6 pr-6 shrink-0">
-            {teamMembers.map((member) => (
-              <TeamCard
-                key={`single-line-a-${member.id}`}
-                member={member}
-                isDark={isDark}
-              />
-            ))}
-          </div>
-
-          {/* Set 2: Exact duplicate for infinite seamless loop */}
-          <div className="flex gap-6 pr-6 shrink-0" aria-hidden="true">
-            {teamMembers.map((member) => (
-              <TeamCard
-                key={`single-line-b-${member.id}`}
-                member={member}
-                isDark={isDark}
-              />
-            ))}
-          </div>
-        </motion.div>
+      <div className="relative z-10 max-w-[1400px] mx-auto px-6 lg:px-12 xl:px-16">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {teamMembers.map((member) => (
+            <TeamCard
+              key={member.id}
+              member={member}
+              isDark={isDark}
+            />
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -1,4 +1,5 @@
 import React from 'react'
+import Link from 'next/link'
 import { redirect } from 'next/navigation'
 import { prisma } from '@/lib/prisma'
 import { getCurrentAdmin } from '@/lib/auth'
@@ -70,13 +71,13 @@ export default async function AdminDashboardOverview() {
         </div>
 
         <div className="flex items-center gap-3">
-          <a
+          <Link download prefetch={false}
             href="/api/inquiries/export"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-colors"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export Leads CSV</span>
-          </a>
+          </Link>
           <a
             href="/admin/portfolio"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-brand-cyan hover:opacity-95 text-black shadow-glow-cyan transition-all"

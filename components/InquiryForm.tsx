@@ -163,7 +163,7 @@ export default function InquiryForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {error && (
-        <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-start gap-3">
+        <div role="alert" className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-start gap-3">
           <AlertCircle className="w-5 h-5 shrink-0 mt-0.5" />
           <span>{error}</span>
         </div>
@@ -172,12 +172,13 @@ export default function InquiryForm({
       {/* Row 1: Name & Email */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+          <label htmlFor="inquiry-name" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
             Your Full Name *
           </label>
           <input
             type="text"
             required
+            id="inquiry-name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="e.g. Alex Turner"
@@ -185,12 +186,13 @@ export default function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+          <label htmlFor="inquiry-email" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
             Work Email Address *
           </label>
           <input
             type="email"
             required
+            id="inquiry-email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="alex@company.com"
@@ -202,11 +204,12 @@ export default function InquiryForm({
       {/* Row 2: Phone & Company */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+          <label htmlFor="inquiry-phone" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
             Phone / WhatsApp (Optional)
           </label>
           <input
             type="tel"
+            id="inquiry-phone"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
             placeholder="+92 300 0000000"
@@ -214,11 +217,12 @@ export default function InquiryForm({
           />
         </div>
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+          <label htmlFor="inquiry-company" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
             Company / Organization
           </label>
           <input
             type="text"
+            id="inquiry-company"
             value={formData.company}
             onChange={(e) => setFormData({ ...formData, company: e.target.value })}
             placeholder="e.g. Acme Corp"
@@ -229,14 +233,15 @@ export default function InquiryForm({
 
       {/* Service Selection */}
       <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
-          Service of Interest *
-        </label>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <span id="inquiry-service" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+          Service of Interest
+        </span>
+        <div role="group" aria-labelledby="inquiry-service" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
           {serviceOptions.map((srv) => (
             <button
               type="button"
               key={srv}
+              aria-pressed={formData.service === srv}
               onClick={() => setFormData({ ...formData, service: srv })}
               className={`px-3 py-2.5 rounded-xl text-xs font-medium border text-left transition-all ${
                 formData.service === srv
@@ -253,10 +258,11 @@ export default function InquiryForm({
       {/* Budget & Timeline Selectors */}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+          <label htmlFor="inquiry-budget" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
             Target Investment Range
           </label>
           <select
+            id="inquiry-budget"
             value={formData.budget}
             onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
             className="w-full px-4 py-3 rounded-xl bg-[#090d15] border border-white/10 text-white focus:outline-none focus:border-brand-cyan transition-all text-sm cursor-pointer"
@@ -269,10 +275,11 @@ export default function InquiryForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+          <label htmlFor="inquiry-timeline" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
             Desired Launch Timeline
           </label>
           <select
+            id="inquiry-timeline"
             value={formData.timeline}
             onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
             className="w-full px-4 py-3 rounded-xl bg-[#090d15] border border-white/10 text-white focus:outline-none focus:border-brand-cyan transition-all text-sm cursor-pointer"
@@ -288,12 +295,13 @@ export default function InquiryForm({
 
       {/* Project Description Message */}
       <div>
-        <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+        <label htmlFor="inquiry-message" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
           Project Goals & System Requirements *
         </label>
         <textarea
           required
           rows={4}
+          id="inquiry-message"
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
           placeholder="Describe your current bottleneck, desired features, integrations, or specific 3D/AI capabilities you need..."

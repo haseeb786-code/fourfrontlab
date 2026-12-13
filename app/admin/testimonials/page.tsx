@@ -20,7 +20,6 @@ export default function TestimonialsManagerPage() {
 
   const loadTestimonials = async (signal?: AbortSignal, checkMounted?: () => boolean) => {
     try {
-      setLoading(true)
       const res = await fetch('/api/testimonials', { signal })
       if (checkMounted && !checkMounted()) return
       const data = await res.json()
@@ -41,7 +40,9 @@ export default function TestimonialsManagerPage() {
   useEffect(() => {
     let isMounted = true
     const controller = new AbortController()
-    loadTestimonials(controller.signal, () => isMounted)
+    queueMicrotask(() => {
+      if (isMounted) void loadTestimonials(controller.signal, () => isMounted)
+    })
     return () => {
       isMounted = false
       controller.abort()
@@ -97,6 +98,7 @@ export default function TestimonialsManagerPage() {
         })
         if (res.ok) {
           setModalOpen(false)
+          setLoading(true)
           loadTestimonials()
         }
       } else {
@@ -107,6 +109,7 @@ export default function TestimonialsManagerPage() {
         })
         if (res.ok) {
           setModalOpen(false)
+          setLoading(true)
           loadTestimonials()
         }
       }
@@ -169,7 +172,7 @@ export default function TestimonialsManagerPage() {
               </div>
 
               <p className="text-xs sm:text-sm text-slate-300 leading-relaxed italic mb-6">
-                "{t.quote}"
+                &ldquo;{t.quote}&rdquo;
               </p>
             </div>
 

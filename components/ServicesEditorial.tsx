@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import Link from 'next/link'
-import { motion, AnimatePresence, useScroll, useTransform, type MotionValue } from 'framer-motion'
+import { motion, AnimatePresence, useScroll, useReducedMotion, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowUpRight, Check, X } from 'lucide-react'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -25,7 +25,7 @@ function ScrollWord({
   return (
     <motion.span
       style={{ opacity, fontWeight, color }}
-      className="inline-block mr-[0.28em] will-change-[font-weight,color,opacity]"
+      className="inline-block mr-[0.28em] will-change-[font-weight,color,opacity] motion-reduce:!opacity-100 motion-reduce:!font-normal motion-reduce:!text-inherit"
     >
       {word}
     </motion.span>
@@ -221,6 +221,7 @@ const SERVICE_SPEC_DATA: Record<string, ServiceSpec> = {
 }
 
 export default function ServicesEditorial() {
+  const reduceMotion = useReducedMotion()
   const [activeCardId, setActiveCardId] = useState<string>('01')
   const [viewMode, setViewMode] = useState<'bento' | 'isometric'>('bento')
   const [isExploded, setIsExploded] = useState<boolean>(false)
@@ -256,6 +257,8 @@ export default function ServicesEditorial() {
   // 1. 3D MULTI-CANVAS RENDER LOOP (Blueprint, Hero Hologram Stack, Wave, Vector)
   // ─────────────────────────────────────────────────────────────────────────────
   useEffect(() => {
+    if (reduceMotion) return
+
     let animationFrameId: number
     let isVisible = false
     let t = 0
@@ -520,7 +523,7 @@ export default function ServicesEditorial() {
       window.removeEventListener('resize', resizeCanvases)
       document.removeEventListener('visibilitychange', handleVisibility)
     }
-  }, [activeCardId, waveMouse.y])
+  }, [activeCardId, waveMouse.y, reduceMotion])
 
   // ─────────────────────────────────────────────────────────────────────────────
   // 2. 3D PERSPECTIVE TILT & SPECULAR SPOTLIGHT HANDLER FOR SERVICE CARDS
@@ -1030,7 +1033,7 @@ export default function ServicesEditorial() {
               <div className="relative z-10 layer-z-10">
                 <div className="border-t border-white/[0.08] pt-4 mb-5">
                   <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#5e6673] mb-3">
-                    // DELIVERABLE CAPABILITIES
+                    {'// DELIVERABLE CAPABILITIES'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] text-[#d4dae3]">
                     {SERVICE_SPEC_DATA['01'].capabilities.map((cap, i) => (
@@ -1192,7 +1195,7 @@ export default function ServicesEditorial() {
               <div className="relative z-10 layer-z-10">
                 <div className="border-t border-white/[0.08] pt-4 mb-5">
                   <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#5e6673] mb-3">
-                    // DELIVERABLE CAPABILITIES
+                    {'// DELIVERABLE CAPABILITIES'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] text-[#d4dae3]">
                     {SERVICE_SPEC_DATA['02'].capabilities.map((cap, i) => (
@@ -1404,7 +1407,7 @@ export default function ServicesEditorial() {
               <div className="relative z-10 layer-z-10">
                 <div className="border-t border-white/[0.08] pt-4 mb-5">
                   <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#5e6673] mb-3">
-                    // DELIVERABLE CAPABILITIES
+                    {'// DELIVERABLE CAPABILITIES'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] text-[#d4dae3]">
                     {SERVICE_SPEC_DATA['03'].capabilities.map((cap, i) => (
@@ -1625,7 +1628,7 @@ export default function ServicesEditorial() {
               <div className="relative z-10 layer-z-10">
                 <div className="border-t border-white/[0.08] pt-4 mb-5">
                   <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#5e6673] mb-3">
-                    // DELIVERABLE CAPABILITIES
+                    {'// DELIVERABLE CAPABILITIES'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] text-[#d4dae3]">
                     {SERVICE_SPEC_DATA['04'].capabilities.map((cap, i) => (
@@ -1752,7 +1755,7 @@ export default function ServicesEditorial() {
               {/* Deliverable Capabilities */}
               <div className="border-t border-white/10 pt-4">
                 <div className="font-mono text-[10px] tracking-[0.14em] text-neutral-500 mb-3">
-                  // DELIVERABLE CAPABILITIES
+                  {'// DELIVERABLE CAPABILITIES'}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs text-neutral-200">
                   {modalSpec.capabilities.map((cap, idx) => (

@@ -1,4 +1,5 @@
 import React, { cache } from 'react'
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -20,7 +21,7 @@ import {
 import type { Metadata } from 'next'
 import { ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
 
-export const revalidate = 60
+export const dynamic = 'force-dynamic'
 
 const iconMap: Record<string, any> = {
   Code,
@@ -208,23 +209,12 @@ const getService = cache(async (slug: string) => {
   return service
 })
 
-export async function generateStaticParams() {
-  const fallbackSlugs = Object.keys(fallbackServices).map((slug) => ({ slug }))
-  try {
-    const dbServices = await prisma.service.findMany({ select: { slug: true } })
-    const allSlugs = new Set([...fallbackSlugs.map((s) => s.slug), ...dbServices.map((s) => s.slug)])
-    return Array.from(allSlugs).map((slug) => ({ slug }))
-  } catch {
-    return fallbackSlugs
-  }
-}
-
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }): Promise<Metadata> {
-  const { slug } = params
+  const { slug } = await params
   const service = await getService(slug)
 
   if (!service) return { title: 'Service | Four Front Lab' }
@@ -247,9 +237,9 @@ export async function generateMetadata({
 export default async function ServiceDetailPage({
   params,
 }: {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }) {
-  const { slug } = params
+  const { slug } = await params
   const service = await getService(slug)
 
   if (!service) {
@@ -293,13 +283,13 @@ export default async function ServiceDetailPage({
       <main className="flex-1 pt-32 pb-24 bg-[#07090e]">
         {/* Back Link & Breadcrumb */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
-          <a
+          <Link
             href="/services"
             className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-brand-cyan transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to All Specializations</span>
-          </a>
+          </Link>
         </div>
 
         {/* Hero Section */}

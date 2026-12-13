@@ -19,14 +19,14 @@ import { BreadcrumbJsonLd } from '@/components/JsonLd'
 export const metadata = {
   title: 'About Us | Next.js Web Development Agency Islamabad',
   description:
-    'Learn about Four Front Lab, an affordable web development agency in Pakistan founded by CUST engineers building fast Next.js applications.',
+    'Learn about Four Front Lab, a four-engineer Next.js web development and AI automation studio in Islamabad, Pakistan.',
   alternates: {
     canonical: 'https://fourfrontlab.tech/about',
   },
   openGraph: {
     title: 'About Four Front Lab | Next.js Agency Islamabad',
     description:
-      'Learn about Four Front Lab, an affordable web development agency in Pakistan founded by CUST engineers building fast Next.js applications.',
+      'Learn about Four Front Lab, a four-engineer Next.js web development and AI automation studio in Islamabad, Pakistan.',
     url: 'https://fourfrontlab.tech/about',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'About Four Front Lab' }],
   },
@@ -81,32 +81,32 @@ export default function AboutPage() {
 
   const teamMembers = [
     {
-      name: 'Principal Systems Architect',
-      role: 'Full-Stack & Distributed Architecture',
-      university: 'CUST — Capital University of Science and Technology',
-      bio: 'Leading high-performance Next.js App Router engineering, sub-second API pipelines, and interactive 3D WebGL experiences.',
-      initials: 'PSA',
+      name: 'M. Taha Nadeem',
+      role: 'Frontend & Interactive Systems',
+      university: 'CUST — Capital University of Science and Technology, Islamabad',
+      bio: 'Architecting responsive Next.js App Router interfaces, interactive 3D WebGL experiences, and sub-second frontend performance.',
+      initials: 'TN',
     },
     {
-      name: 'AI & Automation Lead',
-      role: 'Autonomous Workflows & RAG Systems',
-      university: 'CUST — Capital University of Science and Technology',
-      bio: 'Architecting fault-tolerant event queues, ERP/CRM webhooks, and private vector database intelligence on corporate data.',
-      initials: 'AAL',
+      name: 'Abdul Haseeb',
+      role: 'Backend & Data Architecture',
+      university: 'CUST — Capital University of Science and Technology, Islamabad',
+      bio: 'Designing resilient PostgreSQL schemas, FastAPI services, Dockerized deployments, and fault-tolerant automation pipelines.',
+      initials: 'AH',
     },
     {
-      name: 'Senior Frontend Engineer',
-      role: 'Kinetic Interfaces & Web Performance',
-      university: 'CUST — Capital University of Science and Technology',
-      bio: 'Engineering sub-second Core Web Vitals, conversion-driven fluid interfaces, and accessible design system components.',
-      initials: 'SFE',
+      name: 'Syed Haseeb Badshah',
+      role: 'UX/UI & Design Systems',
+      university: 'CUST — Capital University of Science and Technology, Islamabad',
+      bio: 'Crafting intuitive user interfaces, cohesive design systems, and conversion-focused product flows.',
+      initials: 'SB',
     },
     {
-      name: 'DevOps & Reliability Engineer',
-      role: 'Cloud Infrastructure & Security',
-      university: 'CUST — Capital University of Science and Technology',
-      bio: 'Managing automated edge deployment networks, Dockerized services, database schema migrations, and enterprise data isolation.',
-      initials: 'DRE',
+      name: 'Raja Mustafa',
+      role: 'Product Strategy & Growth',
+      university: 'CUST — Capital University of Science and Technology, Islamabad',
+      bio: 'Aligning technical execution with business goals through product positioning, analytics, and growth engineering.',
+      initials: 'RM',
     },
   ]
 
@@ -132,7 +132,7 @@ export default function AboutPage() {
           </h1>
 
           <p className="text-lg md:text-xl text-[#94A3B8] max-w-3xl leading-relaxed mb-10">
-            We are a team of four passionate Software Engineering students turning ideas into powerful digital experiences. From stunning web designs to full-scale business solutions — we build, we launch, we maintain. We don’t just develop websites, we craft tools that help your business grow. Every project gets our full attention, fresh thinking, and clean execution. Young, skilled, and hungry to deliver — we are your next tech partners.
+            We are a four-engineer software studio turning ambitious product ideas into fast, reliable digital systems. From custom Next.js applications to production automation — we architect, build, and maintain. Every engagement gets direct partner focus, clean execution, and long-term accountability.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -200,10 +200,10 @@ export default function AboutPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               {principles.map((p, i) => (
                 <div key={i} className="space-y-2">
-                  <h4 className="text-lg font-semibold text-white flex items-center gap-2">
+                  <h3 className="text-lg font-semibold text-white flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-[#22D3EE] shrink-0" />
                     {p.title}
-                  </h4>
+                  </h3>
                   <p className="text-sm text-[#94A3B8] leading-relaxed pl-7">
                     {p.desc}
                   </p>

@@ -1,17 +1,21 @@
 'use client'
 
-import React, { useRef, useState, useEffect } from 'react'
+import React, { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
   useMotionTemplate,
 } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
 import { useTheme } from './ThemeProvider'
+
+type CmsProject = Pick<import('@prisma/client').Project,
+  'title' | 'slug' | 'client' | 'industry' | 'coverImage' | 'techStack' | 'createdAt'>
 
 interface Project {
   num: string
@@ -21,62 +25,24 @@ interface Project {
   scope: string
   year: string
   image: string
-  telemetry: string
   tags: string[]
 }
 
-const projects: Project[] = [
-  {
-    num: '01',
-    title: 'Nexus Enterprise OS',
-    slug: 'nexus-enterprise-os',
-    client: 'NEXUS LOGISTICS GLOBAL',
-    scope: 'Cloud ERP & Telemetry Architecture',
-    year: '2026',
-    image: '/projects/nexus_main.jpg',
-    telemetry: '99.99% SLA // SUB-200MS',
-    tags: ['NEXT.JS 14', 'POSTGRESQL', 'DOCKER', 'PRISMA'],
-  },
-  {
-    num: '02',
-    title: 'Aetheris AI Intelligence',
-    slug: 'aetheris-ai-intelligence',
-    client: 'AETHERIS AUTONOMOUS SYSTEMS',
-    scope: 'Domain LLM Orchestration & RAG Pipeline',
-    year: '2026',
-    image: '/images/portfolio-fourfrontlab-gold-hd.jpg',
-    telemetry: 'LLM RAG // VECTOR EMBEDDING',
-    tags: ['PYTHON', 'FASTAPI', 'VECTOR EMBEDDINGS', 'NEXT.JS 15'],
-  },
-  {
-    num: '03',
-    title: 'Hanaz Luxury Commerce',
-    slug: 'hanaz-luxury-skincare',
-    client: 'HANAZ ATELIER LONDON',
-    scope: 'Kinetic WebGL Storefront & Checkout Engine',
-    year: '2026',
-    image: '/projects/hanaz_main.webp',
-    telemetry: '840MS LCP // +240% CONV',
-    tags: ['NEXT.JS 14', 'TAILWIND CSS', 'SHOPIFY API', 'EDGE CDN'],
-  },
-  {
-    num: '04',
-    title: 'OmniFlow Automation Core',
-    slug: 'omniflow-automation-core',
-    client: 'OMNIFLOW INFRASTRUCTURE',
-    scope: 'Event-Driven Webhook Queues & CRM Bridge',
-    year: '2026',
-    image: '/projects/roamease_main.webp',
-    telemetry: '50K ACTIVE // ZERO-LAG QUEUE',
-    tags: ['REACT 18', 'WEBSOCKETS', 'POSTGRESQL', 'SERVERLESS'],
-  },
-]
+function readTags(value: string): string[] {
+  try {
+    const tags: unknown = JSON.parse(value)
+    return Array.isArray(tags) ? tags.filter((tag): tag is string => typeof tag === 'string') : []
+  } catch {
+    return []
+  }
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 3D MAGNETIC PARALLAX CARD WITH SPOTLIGHT & LASER SCANLINE
 // ─────────────────────────────────────────────────────────────────────────────
 
 function ProjectCard({ project, isDark }: { project: Project; isDark: boolean }) {
+  const reduceMotion = useReducedMotion()
   const cardRef = useRef<HTMLDivElement>(null)
 
   // 3D tilt motion values
@@ -92,7 +58,7 @@ function ProjectCard({ project, isDark }: { project: Project; isDark: boolean })
   const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-3.5, 3.5]), springConfig)
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return
+    if (reduceMotion || !cardRef.current) return
     const rect = cardRef.current.getBoundingClientRect()
     const mouseX = e.clientX - rect.left
     const mouseY = e.clientY - rect.top
@@ -147,8 +113,6 @@ function ProjectCard({ project, isDark }: { project: Project; isDark: boolean })
             src={project.image}
             alt={project.title}
             fill
-            priority
-            quality={95}
             sizes="(max-width: 768px) 100vw, 50vw"
             className="object-cover object-center brightness-[1.0] contrast-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
           />
@@ -189,7 +153,7 @@ function ProjectCard({ project, isDark }: { project: Project; isDark: boolean })
                   : 'text-[#1F2937] group-hover:text-black'
               }`}
             >
-              {project.telemetry}
+              {project.scope}
             </span>
           </div>
 
@@ -288,13 +252,9 @@ function ProjectCard({ project, isDark }: { project: Project; isDark: boolean })
 // MAIN SECTION: PortfolioEditorial ("Proven platforms. Built to scale.")
 // ─────────────────────────────────────────────────────────────────────────────
 
-export default function PortfolioEditorial() {
-  const { theme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+export default function PortfolioEditorial({ projects }: { projects: CmsProject[] }) {
+  const { theme, mounted } = useTheme()
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   const isDark = mounted ? theme === 'dark' : false
 
@@ -320,8 +280,6 @@ export default function PortfolioEditorial() {
             src="/images/portfolio-blueprint-light.jpg"
             alt="Four Front Lab Architectural Software Engineering Blueprint"
             fill
-            priority
-            quality={95}
             sizes="100vw"
             className="object-cover object-top pointer-events-none opacity-85 transition-opacity duration-700"
           />
@@ -337,8 +295,6 @@ export default function PortfolioEditorial() {
             src="/images/portfolio-blueprint-dark.jpg"
             alt="Four Front Lab Architectural High-Tech Infrastructure Chassis"
             fill
-            priority
-            quality={100}
             sizes="100vw"
             className="object-cover object-top pointer-events-none opacity-95 transition-opacity duration-700"
           />
@@ -373,8 +329,17 @@ export default function PortfolioEditorial() {
 
         {/* 2x2 Interactive 3D Portfolio Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {projects.map((project) => (
-            <ProjectCard key={project.num} project={project} isDark={isDark} />
+          {projects.map((project, index) => (
+            <ProjectCard key={project.slug} isDark={isDark} project={{
+              num: String(index + 1).padStart(2, '0'),
+              slug: project.slug,
+              title: project.title,
+              client: project.client,
+              scope: project.industry,
+              year: String(project.createdAt.getUTCFullYear()),
+              image: project.coverImage || '/images/portfolio-default.jpg',
+              tags: readTags(project.techStack),
+            }} />
           ))}
         </div>
       </div>

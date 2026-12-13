@@ -1,13 +1,15 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
+import Image from 'next/image'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ShieldCheck, Lock, Mail, ArrowRight, AlertCircle, Sparkles } from 'lucide-react'
+import { Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react'
 
 export default function AdminLoginPage() {
   const router = useRouter()
-  const [email, setEmail] = useState('admin@fourfrontlab.com')
-  const [password, setPassword] = useState('admin123456')
+  const [email, setEmail] = useState('')
+  const [password, setPassword] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const isMountedRef = useRef(true)
@@ -57,8 +59,7 @@ export default function AdminLoginPage() {
       <div className="w-full max-w-md relative z-10">
         <div className="text-center mb-8">
           <div className="w-16 h-16 rounded-2xl overflow-hidden border border-brand-cyan/40 p-0.5 bg-black/60 shadow-glow-cyan mx-auto mb-4">
-            <img
-              src="/logo.jpeg"
+            <Image src="/logo.jpeg" width={64} height={64}
               alt="Four Front Lab Logo"
               className="w-full h-full object-cover rounded-xl"
             />
@@ -73,7 +74,7 @@ export default function AdminLoginPage() {
 
         <div className="p-8 sm:p-10 rounded-3xl bg-[#0b0f19]/90 border border-white/10 shadow-2xl backdrop-blur-xl">
           {error && (
-            <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-start gap-2.5 mb-6">
+            <div role="alert" className="p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-xs flex items-start gap-2.5 mb-6">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
               <span>{error}</span>
             </div>
@@ -81,13 +82,15 @@ export default function AdminLoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+              <label htmlFor="admin-email" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
                 Administrator Email
               </label>
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                 <input
                   type="email"
+                  id="admin-email"
+                  autoComplete="username"
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
@@ -98,13 +101,15 @@ export default function AdminLoginPage() {
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
+              <label htmlFor="admin-password" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
                 Secure Password
               </label>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
                 <input
                   type="password"
+                  id="admin-password"
+                  autoComplete="current-password"
                   required
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -130,19 +135,14 @@ export default function AdminLoginPage() {
             </button>
           </form>
 
-          {/* Development credentials reminder */}
           <div className="mt-8 pt-6 border-t border-white/5 text-center">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-[11px] font-mono bg-white/5 text-slate-400">
-              <Sparkles className="w-3 h-3 text-brand-cyan" />
-              <span>Default: admin@fourfrontlab.com / admin123456</span>
-            </div>
-            <div className="mt-3">
-              <a
+            <div>
+              <Link
                 href="/"
                 className="text-xs text-slate-400 hover:text-brand-cyan transition-colors"
               >
                 ← Return to Public Website
-              </a>
+              </Link>
             </div>
           </div>
         </div>

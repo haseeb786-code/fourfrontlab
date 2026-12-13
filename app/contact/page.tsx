@@ -78,10 +78,10 @@ export default function ContactPage() {
             <span>Four Front Lab • Direct Engagement</span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6">
-            Initiate Your <span className="hero-heading-bright">System Architecture</span>
+            Start Your <span className="hero-heading-bright">Project</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Discuss your requirements directly with our principal software architects. Every engagement begins with a rapid architectural scoping breakdown.
+            Discuss your requirements directly with our engineering partners. Every engagement begins with a focused technical scoping call.
           </p>
         </div>
 
@@ -95,11 +95,11 @@ export default function ContactPage() {
                 <div className="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center mb-6">
                   <MessageSquare className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-bold text-white mb-2">
+                <h2 className="text-xl font-bold text-white mb-2">
                   Prefer Real-Time Messaging?
-                </h3>
+                </h2>
                 <p className="text-slate-300 text-sm leading-relaxed mb-6">
-                  Skip the contact form and chat directly with our engineering team on WhatsApp. Average first response time is under 15 minutes.
+                  Skip the contact form and chat directly with our engineering team on WhatsApp. Typical response time is within a few business hours.
                 </p>
                 <a
                   href="https://wa.me/923444741603?text=Hi%20Four%20Front%20Lab%2C%20I'm%20ready%20to%20discuss%20a%20project%20for%20my%20business."
@@ -114,9 +114,9 @@ export default function ContactPage() {
 
               {/* Direct Details Box */}
               <div className="p-8 rounded-3xl bg-[#0b0f19] border border-white/10 space-y-5">
-                <h4 className="text-base font-bold text-white border-b border-white/5 pb-3">
-                  Direct Contact Coordinates
-                </h4>
+                <h3 className="text-base font-bold text-white border-b border-white/5 pb-3">
+                  Direct Contact Details
+                </h3>
 
                 {/* Gmail */}
                 <div className="flex items-start gap-4 text-sm group">
@@ -214,11 +214,11 @@ export default function ContactPage() {
             <div className="lg:col-span-7">
               <div className="p-8 sm:p-12 rounded-3xl bg-[#0b0f19] border border-white/10 shadow-2xl backdrop-blur-xl">
                 <div className="mb-8">
-                  <h3 className="text-2xl font-bold text-white mb-2">
-                    Submit Project Scoping Brief
-                  </h3>
+                  <h2 className="text-2xl font-bold text-white mb-2">
+                    Send Your Project Brief
+                  </h2>
                   <p className="text-xs sm:text-sm text-slate-400">
-                    Provide as much context as possible. All submissions are encrypted and routed directly to our lead engineering architects.
+                    Share as much context as you have. Every inquiry is reviewed directly by our engineering partners.
                   </p>
                 </div>
 

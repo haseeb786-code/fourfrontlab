@@ -69,7 +69,7 @@ export function WebSiteJsonLd() {
 
 export function ServiceJsonLd({
   name = 'Custom Next.js Web Development & AI Automation',
-  description = 'High-performance Next.js 14 web development, autonomous workflow automation, custom AI integrations, and conversion architecture.',
+  description = 'High-performance Next.js web development, autonomous workflow automation, custom AI integrations, and conversion architecture.',
   serviceType = 'Web Development Agency',
 }: {
   name?: string
@@ -98,7 +98,7 @@ export function ServiceJsonLd({
           itemOffered: {
             '@type': 'Service',
             name: 'Website Development & Kinetic Architecture',
-            description: 'Custom Next.js 14 web apps, sub-second TTFB, responsive 60fps animations.',
+            description: 'Custom Next.js web apps, sub-second TTFB, responsive 60fps animations.',
           },
         },
         {

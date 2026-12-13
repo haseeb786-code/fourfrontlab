@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { 
@@ -90,7 +91,7 @@ export default function AdminLayout({
       <div className="lg:hidden flex items-center justify-between p-4 bg-[#0a0e17] border-b border-white/10 sticky top-0 z-50">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg overflow-hidden border border-brand-cyan/40 bg-black">
-            <img src="/logo.jpeg" alt="Logo" className="w-full h-full object-cover" />
+            <Image src="/logo.jpeg" width={64} height={64} alt="Logo" className="w-full h-full object-cover" />
           </div>
           <span className="font-extrabold text-sm text-white font-mono">
             FOUR FRONT CMS
@@ -114,7 +115,7 @@ export default function AdminLayout({
           {/* Logo & Brand */}
           <div className="flex items-center gap-3 pb-6 border-b border-white/10 mb-6">
             <div className="w-10 h-10 rounded-xl overflow-hidden border border-brand-cyan/40 p-0.5 bg-black/60 shadow-glow-cyan shrink-0">
-              <img src="/logo.jpeg" alt="Four Front Lab" className="w-full h-full object-cover rounded-lg" />
+              <Image src="/logo.jpeg" width={64} height={64} alt="Four Front Lab" className="w-full h-full object-cover rounded-lg" />
             </div>
             <div>
               <div className="font-bold text-sm text-white tracking-wide">

@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useEffect, useRef } from 'react'
+import { useReducedMotion } from 'framer-motion'
 
 interface Particle {
   x: number
@@ -18,11 +19,13 @@ interface Particle {
 }
 
 export default function AntiGravityCanvas() {
+  const reduceMotion = useReducedMotion()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const mouseRef = useRef<{ x: number; y: number; active: boolean }>({ x: -1000, y: -1000, active: false })
-  const animFrameRef = useRef<number>()
+  const animFrameRef = useRef<number | undefined>(undefined)
 
   useEffect(() => {
+    if (reduceMotion) return
     const canvas = canvasRef.current
     if (!canvas) return
 
@@ -216,11 +219,12 @@ export default function AntiGravityCanvas() {
       }
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
     }
-  }, [])
+  }, [reduceMotion])
 
   return (
     <canvas
       ref={canvasRef}
+      aria-hidden="true"
       className="absolute inset-0 pointer-events-none z-10 w-full h-full"
     />
   )

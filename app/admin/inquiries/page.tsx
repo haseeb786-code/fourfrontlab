@@ -1,6 +1,7 @@
 'use client'
 
 import React, { useState, useEffect, useRef } from 'react'
+import Link from 'next/link'
 import { 
   Download, 
   Search, 
@@ -28,7 +29,6 @@ export default function InquiriesCrmPage() {
 
   const loadInquiries = async (signal?: AbortSignal, checkMounted?: () => boolean) => {
     try {
-      setLoading(true)
       const res = await fetch('/api/inquiries', { signal })
       if (checkMounted && !checkMounted()) return
       const data = await res.json()
@@ -54,7 +54,9 @@ export default function InquiriesCrmPage() {
   useEffect(() => {
     let isMounted = true
     const controller = new AbortController()
-    loadInquiries(controller.signal, () => isMounted)
+    queueMicrotask(() => {
+      if (isMounted) void loadInquiries(controller.signal, () => isMounted)
+    })
     return () => {
       isMounted = false
       controller.abort()
@@ -143,13 +145,13 @@ export default function InquiriesCrmPage() {
           </p>
         </div>
 
-        <a
+        <Link download prefetch={false}
           href="/api/inquiries/export"
           className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-semibold bg-white/5 hover:bg-white/10 text-slate-200 border border-white/10 transition-colors w-fit"
         >
           <Download className="w-4 h-4" />
           <span>Export All Leads (CSV)</span>
-        </a>
+        </Link>
       </div>
 
       {/* Filter and Search Bar */}

@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useEffect, useRef, useState, useCallback } from 'react'
+import React, { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import { useTheme } from './ThemeProvider'
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -89,8 +89,7 @@ const TECH_NODES_DEF: Array<{ name: string; cat: string; conn: 'ai' | 'cloud' | 
 
 export default function NetworkTelemetryBackground() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
-  const { theme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const { theme, mounted } = useTheme()
   const [isVisible, setIsVisible] = useState(true)
 
   const stateRef = useRef<{
@@ -117,14 +116,11 @@ export default function NetworkTelemetryBackground() {
 
   const animFrameId = useRef<number>(0)
 
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   const isDark = mounted ? theme === 'dark' : true
 
   // Colors based on theme
-  const palette = isDark
+  const palette = useMemo(() => isDark
     ? {
         primary: { r: 200, g: 245, b: 66 }, // Signature Acid Green (#c8f542)
         cyan: { r: 56, g: 189, b: 248 },    // Electric Cyan (#38bdf8)
@@ -138,7 +134,7 @@ export default function NetworkTelemetryBackground() {
         gold: { r: 180, g: 83, b: 9 },      // Deep Amber
         lineHub: 'rgba(16, 185, 129, 0.1)',
         lineCore: 'rgba(180, 83, 9, 0.14)',
-      }
+      }, [isDark])
 
   // Layout distribution of hubs and tech nodes across the screen
   const initPositions = useCallback((width: number, height: number) => {

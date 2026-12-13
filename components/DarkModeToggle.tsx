@@ -19,6 +19,7 @@ export default function DarkModeToggle() {
       className={`
         relative w-[52px] h-[28px] rounded-full border transition-colors duration-200
         flex items-center shrink-0 cursor-pointer select-none
+        before:content-[''] before:absolute before:-inset-y-2 before:-inset-x-0
         focus:outline-none focus-visible:ring-2 focus-visible:ring-[#687D3B] dark:focus-visible:ring-[#c8f542]
         ${isDark
           ? 'bg-[#181B20] border-[#c8f542]/70 shadow-[0_0_12px_rgba(200,245,66,0.15)]'

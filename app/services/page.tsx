@@ -52,9 +52,9 @@ const defaultServices = [
       'Failure-Proof Queue Workers & Error Alerts',
     ]),
     benefits: JSON.stringify([
-      'Save 150+ employee hours monthly per department',
-      'Reduce operational data entry errors to practically 0%',
-      'Scale transaction volume 10x without hiring proportional back-office staff',
+      'Reclaim hours spent on repetitive manual data entry',
+      'Eliminate copy-paste errors with validated API pipelines',
+      'Scale transaction volume without adding back-office overhead',
     ]),
   },
   {
@@ -69,9 +69,9 @@ const defaultServices = [
       'Zero-Data-Retention Enterprise Boundaries',
     ]),
     benefits: JSON.stringify([
-      'Empower teams to interrogate complex company databases in natural language',
-      'Automate 80% of customer support queries with contextual accuracy',
-      'Accelerate executive document synthesis from hours to seconds',
+      'Let teams query internal docs and databases in natural language',
+      'Resolve routine customer support questions with cited answers',
+      'Turn hours of manual document synthesis into seconds',
     ]),
   },
   {
@@ -86,9 +86,9 @@ const defaultServices = [
       'Systematic Multivariate A/B Testing',
     ]),
     benefits: JSON.stringify([
-      'Lower customer acquisition cost through laser-targeted messaging',
-      'Multiply conversion rates on existing traffic by 2x to 4x',
-      'Unify marketing spend and closed revenue in real-time dashboards',
+      'Lower acquisition cost through focused, conversion-first landing pages',
+      'Improve conversion rates on existing traffic through structured A/B testing',
+      'Connect ad spend, lead quality, and closed revenue in one dashboard',
     ]),
   },
   {
@@ -128,6 +128,8 @@ export const metadata: Metadata = {
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Four Front Lab Services' }],
   },
 }
+
+export const dynamic = 'force-dynamic'
 
 export default async function ServicesPage() {
   let services = defaultServices

@@ -1,32 +1,18 @@
 const { PrismaClient } = require('@prisma/client')
-const bcrypt = require('bcryptjs')
+require('@next/env').loadEnvConfig(process.cwd())
 
-const prisma = new PrismaClient()
+const prisma = new PrismaClient({ datasourceUrl: process.env.DATABASE_URL || 'file:./local.db' })
 
 async function main() {
   console.log('Seeding database for Four Front Lab...')
 
-  // 1. Clean existing records
-  await prisma.inquiry.deleteMany({})
-  await prisma.testimonial.deleteMany({})
-  await prisma.project.deleteMany({})
-  await prisma.category.deleteMany({})
-  await prisma.service.deleteMany({})
-  await prisma.mediaAsset.deleteMany({})
-  await prisma.siteSetting.deleteMany({})
-  await prisma.adminUser.deleteMany({})
-
-  // 2. Admin User
-  const passwordHash = await bcrypt.hash('admin123456', 10)
-  const admin = await prisma.adminUser.create({
-    data: {
-      email: 'haseebsays123@gmail.com',
-      passwordHash,
-      name: 'Abdul Haseeb',
-      role: 'superadmin',
-    },
-  })
-  console.log('Created admin user:', admin.email)
+  // Demo content is fixture data for an empty local database.
+  if (!process.env.DATABASE_URL?.startsWith('file:') || process.env.VERCEL
+    || await prisma.category.count() || await prisma.project.count()
+    || await prisma.service.count() || await prisma.testimonial.count()
+    || await prisma.siteSetting.count() || await prisma.mediaAsset.count()) {
+    throw new Error('Demo seeding requires an explicit, empty local SQLite content database')
+  }
 
   // 3. Categories
   const categories = await Promise.all([

@@ -2,6 +2,8 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react'
 
+import { MotionConfig } from 'framer-motion'
+
 type Theme = 'light' | 'dark'
 
 interface ThemeContextValue {
@@ -37,6 +39,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       // fallback
     }
 
+    // Reconcile the saved client theme after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(resolvedTheme)
     if (resolvedTheme === 'dark') {
       document.documentElement.classList.add('dark')
@@ -74,7 +78,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme, mounted }}>
-      {children}
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
     </ThemeContext.Provider>
   )
 }

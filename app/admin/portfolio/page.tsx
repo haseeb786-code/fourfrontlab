@@ -54,7 +54,6 @@ export default function PortfolioManagerPage() {
 
   const loadData = async (signal?: AbortSignal, checkMounted?: () => boolean) => {
     try {
-      setLoading(true)
       const [projRes, catRes] = await Promise.all([
         fetch('/api/projects?all=true', { signal }),
         fetch('/api/categories', { signal }),
@@ -70,8 +69,8 @@ export default function PortfolioManagerPage() {
       }
       if (Array.isArray(catData)) {
         setCategories(catData)
-        if (catData.length > 0 && !formData.categoryId) {
-          setFormData((prev) => ({ ...prev, categoryId: catData[0].id }))
+        if (catData.length > 0) {
+          setFormData((prev) => prev.categoryId ? prev : { ...prev, categoryId: catData[0].id })
         }
       }
     } catch (e: any) {
@@ -87,7 +86,9 @@ export default function PortfolioManagerPage() {
   useEffect(() => {
     let isMounted = true
     const controller = new AbortController()
-    loadData(controller.signal, () => isMounted)
+    queueMicrotask(() => {
+      if (isMounted) void loadData(controller.signal, () => isMounted)
+    })
     return () => {
       isMounted = false
       controller.abort()
@@ -226,6 +227,7 @@ export default function PortfolioManagerPage() {
           body: JSON.stringify({ order: newOrderTarget }),
         }),
       ])
+      setLoading(true)
       await loadData()
     } catch (err) {
       alert('Failed to update project order')
@@ -250,6 +252,7 @@ export default function PortfolioManagerPage() {
         setNewCatName('')
         setNewCatSlug('')
         setNewCatDesc('')
+        setLoading(true)
         await loadData()
       } else {
         setCatError(data.error || 'Failed to create category')
@@ -265,6 +268,7 @@ export default function PortfolioManagerPage() {
       const res = await fetch(`/api/categories/${id}`, { method: 'DELETE' })
       const data = await res.json()
       if (res.ok) {
+        setLoading(true)
         await loadData()
       } else {
         alert(data.error || 'Cannot delete category')
@@ -317,6 +321,7 @@ export default function PortfolioManagerPage() {
         })
         if (res.ok) {
           setModalOpen(false)
+          setLoading(true)
           loadData()
         } else {
           alert('Failed to update project')
@@ -329,6 +334,7 @@ export default function PortfolioManagerPage() {
         })
         if (res.ok) {
           setModalOpen(false)
+          setLoading(true)
           loadData()
         } else {
           alert('Failed to create project')

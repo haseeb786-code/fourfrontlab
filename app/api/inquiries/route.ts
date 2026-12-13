@@ -1,4 +1,4 @@
-import { NextResponse } from 'next/server'
+import { after, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getCurrentAdmin } from '@/lib/auth'
 import { sendLeadNotification } from '@/lib/email'
@@ -9,7 +9,10 @@ const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export async function POST(req: Request) {
   try {
-    const body = await req.json()
+    const body = await req.json().catch(() => null)
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json({ error: 'A valid inquiry is required' }, { status: 400 })
+    }
     const { name, email, phone, company, service, budget, timeline, message } = body
 
     if (!name || typeof name !== 'string' || !name.trim()) {
@@ -72,23 +75,24 @@ export async function POST(req: Request) {
       },
     })
 
-    // Dispatch background notification without blocking the response
-    sendLeadNotification({
-      name: inquiry.name,
-      email: inquiry.email,
-      phone: inquiry.phone,
-      company: inquiry.company,
-      service: inquiry.service,
-      budget: inquiry.budget,
-      timeline: inquiry.timeline,
-      message: inquiry.message,
-    }).catch((err) => console.error('[Notification dispatch error]:', err))
+    after(async () => {
+      await sendLeadNotification({
+        name: inquiry.name,
+        email: inquiry.email,
+        phone: inquiry.phone,
+        company: inquiry.company,
+        service: inquiry.service,
+        budget: inquiry.budget,
+        timeline: inquiry.timeline,
+        message: inquiry.message,
+      })
+    })
 
     return NextResponse.json({ success: true, inquiry }, { status: 201 })
   } catch (error: any) {
     console.error('Error creating inquiry:', error)
     return NextResponse.json(
-      { error: error.message || 'Failed to submit inquiry' },
+      { error: 'Failed to submit inquiry' },
       { status: 500 }
     )
   }
