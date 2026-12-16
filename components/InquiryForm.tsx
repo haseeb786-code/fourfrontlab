@@ -14,7 +14,8 @@ const serviceOptions = [
   'AI Solutions & Integrations',
   'Digital Marketing & Growth',
   'Custom Business Solutions',
-  'Full Digital Transformation',
+  'Shopify catalog check',
+  'Not sure yet',
 ]
 
 const budgetOptions = [
@@ -33,9 +34,10 @@ const timelineOptions = [
 ]
 
 export default function InquiryForm({
-  initialService = 'Website Development',
+  initialService = 'Not sure yet',
   whatsappNumber = '+923444741603',
 }: InquiryFormProps) {
+  const catalog = initialService === 'Shopify catalog check'
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -179,7 +181,7 @@ export default function InquiryForm({
           <input
             type="text"
             required
-            id="inquiry-name"
+            id="inquiry-name" autoComplete="name" minLength={2} maxLength={100}
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             placeholder="e.g. Alex Turner"
@@ -193,7 +195,7 @@ export default function InquiryForm({
           <input
             type="email"
             required
-            id="inquiry-email"
+            id="inquiry-email" autoComplete="email" maxLength={150}
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             placeholder="alex@company.com"
@@ -232,12 +234,12 @@ export default function InquiryForm({
         </div>
       </div>
 
-      {/* Service Selection */}
+      {!catalog && <>
       <div>
         <span id="inquiry-service" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
           Service of Interest
         </span>
-        <div role="group" aria-labelledby="inquiry-service" className="grid grid-cols-2 sm:grid-cols-3 gap-2">
+        <div role="group" aria-labelledby="inquiry-service" className="grid grid-cols-2 sm:grid-cols-2 gap-2">
           {serviceOptions.map((srv) => (
             <button
               type="button"
@@ -294,7 +296,7 @@ export default function InquiryForm({
         </div>
       </div>
 
-      {/* Project Description Message */}
+      </>}
       <div>
         <label htmlFor="inquiry-message" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
           Project details *
@@ -302,10 +304,10 @@ export default function InquiryForm({
         <textarea
           required
           rows={4}
-          id="inquiry-message"
+          id="inquiry-message" minLength={5} maxLength={5000}
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          placeholder="What would you like to build or improve? Who will use it?"
+          placeholder={catalog ? "For example, 350 rows of shirts in different sizes. Launch planned for May." : "What would you like to build or improve? Who will use it?"}
           className="w-full px-4 py-3 rounded-xl bg-[#090d15] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition-all text-sm resize-none"
         />
       </div>
@@ -329,7 +331,7 @@ export default function InquiryForm({
         )}
       </button>
 
-      <p className="text-center text-xs text-slate-500">
+      <p className="text-center text-sm text-slate-400">
         We use these details to respond to your inquiry. Please leave out passwords and confidential information.
       </p>
     </form>

@@ -1,12 +1,10 @@
 import React from 'react'
 import Navbar from '@/components/Navbar'
 import HeroEditorial from '@/components/HeroEditorial'
-import MarqueeEditorial from '@/components/MarqueeEditorial'
 import ServicesEditorial from '@/components/ServicesEditorial'
 import PortfolioEditorial from '@/components/PortfolioEditorial'
 import TeamEditorial from '@/components/TeamEditorial'
 import TestimonialsEditorial from '@/components/TestimonialsEditorial'
-import DeferredTelemetry from '@/components/DeferredTelemetry'
 import ContactEditorial from '@/components/ContactEditorial'
 import Footer from '@/components/Footer'
 import { prisma } from '@/lib/prisma'
@@ -17,14 +15,14 @@ import type { Metadata } from 'next'
 import { ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
 
 export const metadata: Metadata = {
-  title: 'Four Front Lab | Web Development & AI Automation Agency Pakistan',
+  title: 'Four Front Lab | Websites and business software in Islamabad',
   description:
     'Four Front Lab is a software studio in Islamabad, Pakistan. We design websites, build custom applications and automate day-to-day business tasks.',
   alternates: {
     canonical: 'https://fourfrontlab.tech',
   },
   openGraph: {
-    title: 'Four Front Lab | Web Development & AI Automation Agency Pakistan',
+    title: 'Four Front Lab | Websites and business software in Islamabad',
     description:
       'Four Front Lab is a software studio in Islamabad, Pakistan. We design websites, build custom applications and automate day-to-day business tasks.',
     url: 'https://fourfrontlab.tech',
@@ -40,7 +38,7 @@ export default async function HomePage() {
       take: 4,
       select: {
         title: true, slug: true, client: true, industry: true,
-        coverImage: true, techStack: true, createdAt: true,
+        coverImage: true, createdAt: true,
       },
     }).catch(() => []),
     prisma.testimonial.findMany({
@@ -57,8 +55,6 @@ export default async function HomePage() {
       {/* Structural JSON-LD for Search Engines */}
       <ServiceJsonLd />
       <BreadcrumbJsonLd items={[{ name: 'Home', url: '/' }]} />
-      {/* 00. Interactive Data Packet & Telemetry Stream Canvas (Active in Start & Middle, fades out at End) */}
-      <DeferredTelemetry />
 
       {/* 01. Architectural Blueprint Navigation */}
       <Navbar />
@@ -66,10 +62,8 @@ export default async function HomePage() {
       {/* 02. Architectural Blueprint Hero (High-Contrast Serif H1 + Olive Accent + 3D Isometric Tablet Showcase) */}
       <HeroEditorial />
 
-      {/* 03. Smooth Monospace Tech Stack Marquee in Blueprint Tone */}
-      <MarqueeEditorial />
 
-      {/* 04. Sharp Bordered Services Cards (Acid Green Knife-Edge Hover) */}
+      {/* 04. Service links */}
       <ServicesEditorial />
 
       {/* 06. Real Photography Portfolio (Grayscale to Color on Hover) */}

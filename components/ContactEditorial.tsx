@@ -204,7 +204,6 @@ export default function ContactEditorial() {
             fill
             sizes="100vw"
             className="object-cover object-center grayscale contrast-125 brightness-[0.18] opacity-40 transition-all duration-700"
-            priority={false}
           />
         </motion.div>
 
@@ -242,7 +241,6 @@ export default function ContactEditorial() {
               src="/images/contact-cta-tech-dark.webp"
               alt="Four Front Lab Architectural High-Tech Engineering Chassis"
               fill
-              priority
               sizes="100vw"
               className="hidden dark:block object-cover object-center pointer-events-none transition-opacity duration-700 brightness-[0.88] contrast-[1.12]"
             />
@@ -252,7 +250,6 @@ export default function ContactEditorial() {
               src="/images/contact-cta-tech-light.webp"
               alt="Four Front Lab Architectural Engineering Blueprint Drafting"
               fill
-              priority
               sizes="100vw"
               className="block dark:hidden object-cover object-center pointer-events-none transition-opacity duration-700 opacity-80"
             />
@@ -290,9 +287,9 @@ export default function ContactEditorial() {
 
               {/* Main Headline: Bold, High-Contrast & Authoritative */}
               <h2 className="font-serif font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[74px] leading-[1.06] tracking-tight text-[#121316] dark:text-[#FFFFFF] mb-6 sm:mb-8">
-                <span>Have an </span>
+                <span>Have a </span>
                 <span className="relative inline-block text-[#121316] dark:text-[#FFFFFF]">
-                  ambitious
+                  new
                   <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-[#687D3B] dark:bg-[#c8f542] rounded-full" />
                 </span>
                 <span> project</span>
@@ -332,7 +329,7 @@ export default function ContactEditorial() {
                     05
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#3a3a3a]">
-                    / TOUCHPOINTS
+                    / CONTACT
                   </span>
                 </div>
                 <h3 className="font-editorial text-3xl sm:text-4xl font-normal text-[#f5f5f0] mb-3">

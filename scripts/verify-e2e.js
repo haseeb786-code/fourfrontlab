@@ -71,6 +71,16 @@ async function runTests() {
     })
     assert(resServices.statusCode === 200, '/services status 200')
 
+    const catalogPath = '/services/shopify-catalog-check'
+    for (const page of [resHome, resServices]) {
+      assert(page.body.includes('href="' + catalogPath + '"'), 'Variant Desk service is linked')
+    }
+    const catalog = await request({ path: catalogPath, method: 'GET' })
+    assert(catalog.statusCode === 200 && catalog.body.includes('Sample report'), 'Catalog report is available')
+    assert(catalog.body.includes('id="inquiry-message"'), 'Catalog inquiry form is available')
+    const sample = await request({ path: '/variant-desk-sample.csv', method: 'GET' })
+    assert(sample.statusCode === 200 && sample.body.includes('NV-XL'), 'Sample CSV is downloadable')
+
     // 3. Service Detail
     const resSrvDetail = await request({
 
@@ -119,6 +129,7 @@ async function runTests() {
     assert(resSitemap.statusCode === 200, '/sitemap.xml status 200')
     const sitemapPaths = [...resSitemap.body.matchAll(/<loc>(.*?)<\/loc>/g)].map((match) => new URL(match[1]).pathname)
     assert(sitemapPaths.length > 0 && new Set(sitemapPaths).size === sitemapPaths.length, 'Sitemap lists unique routes')
+    assert(sitemapPaths.includes(catalogPath), 'Catalog service appears in sitemap')
     for (const path of sitemapPaths) {
       const response = await request({ path, method: 'GET' })
       assert(response.statusCode === 200, 'Sitemap route resolves: ' + path)

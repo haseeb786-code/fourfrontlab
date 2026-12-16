@@ -8,7 +8,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://fourfrontlab.tech').replace(/\/+$/, '')
   const staticRoutes = [
     '', '/about', '/services', '/services/website-development',
-    '/services/business-automation', '/services/ai-solutions',
+    '/services/shopify-catalog-check', '/services/business-automation', '/services/ai-solutions',
     '/services/digital-marketing', '/services/custom-software',
     '/portfolio', '/insights', '/contact', '/privacy', '/terms',
   ].map((route) => ({

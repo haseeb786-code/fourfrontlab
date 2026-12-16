@@ -3,7 +3,7 @@
 import React, { useState } from 'react'
 import Image from 'next/image'
 import { useTheme } from './ThemeProvider'
-import { Github, Linkedin, Terminal, Shield } from 'lucide-react'
+import { Github, Linkedin, Shield } from 'lucide-react'
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DATA: EXACTLY 4 TEAM MEMBERS (THE FOUR FRONTS)
@@ -17,7 +17,6 @@ interface TeamMember {
   name: string
   role: string
   description: string
-  techStack: string
   githubUrl: string
   linkedinUrl: string
   officialAvatarUrl: string
@@ -31,10 +30,9 @@ const teamMembers: TeamMember[] = [
     id: '01',
     num: '01',
     name: 'M. Taha Nadeem',
-    role: 'FRONTEND / ENGINEERING',
+    role: 'WEB DEVELOPMENT',
     description:
       'Builds responsive pages and interactive features across devices.',
-    techStack: 'NEXT.JS 16 • THREE.JS • TAILWIND',
     githubUrl: 'https://github.com/MTahaNadeem',
     linkedinUrl: 'https://www.linkedin.com/in/mtahanadeem/',
     officialAvatarUrl: 'https://avatars.githubusercontent.com/u/184400188?v=4',
@@ -46,10 +44,9 @@ const teamMembers: TeamMember[] = [
     id: '02',
     num: '02',
     name: 'Abdul Haseeb',
-    role: 'BACKEND / ARCHITECTURE',
+    role: 'SOFTWARE DEVELOPMENT',
     description:
       'Designs databases and APIs that connect your application to other tools.',
-    techStack: 'POSTGRESQL • FASTAPI • DOCKER',
     githubUrl: 'https://github.com/haseeb786-code',
     linkedinUrl: 'https://www.linkedin.com/in/abdul-haseeb-asim/',
     officialAvatarUrl: '/images/team/abdul-haseeb.webp',
@@ -61,10 +58,9 @@ const teamMembers: TeamMember[] = [
     id: '03',
     num: '03',
     name: 'Syed Haseeb Badshah',
-    role: 'UX/UI / DESIGN SYSTEM',
+    role: 'PRODUCT DESIGN',
     description:
       'Turns complex workflows into clear screens and reusable components.',
-    techStack: 'FIGMA • DESIGN SYSTEMS • UX',
     githubUrl: 'https://github.com/syed-haseeb-badshah',
     linkedinUrl: 'https://www.linkedin.com/in/syed-haseeb-badshah/',
     officialAvatarUrl: 'https://avatars.githubusercontent.com/u/286664773?v=4',
@@ -76,10 +72,9 @@ const teamMembers: TeamMember[] = [
     id: '04',
     num: '04',
     name: 'Raja Mustafa',
-    role: 'STRATEGY / GROWTH',
+    role: 'BUSINESS STRATEGY',
     description:
       'Helps teams identify their audience and measure how visitors become customers.',
-    techStack: 'PRODUCT GROWTH • STRATEGY • ANALYTICS',
     githubUrl: 'https://github.com/MustafaArfat',
     linkedinUrl: 'https://www.linkedin.com/in/mustafa-arfat/',
     officialAvatarUrl: '/images/team/mustafa-arfat.webp',
@@ -209,17 +204,6 @@ function TeamCard({
           {member.description}
         </p>
 
-        {/* Tech Stack Pill */}
-        <div
-          className={`inline-flex items-center gap-1.5 px-2 py-1 rounded text-[9px] font-mono font-medium uppercase tracking-wider mb-4 border ${
-            isDark
-              ? 'bg-[#151922] text-[#8E939E] border-[#252C38]'
-              : 'bg-[#F4F4F2] text-[#666A73] border-[#E0E2DE]'
-          }`}
-        >
-          <Terminal className="w-3 h-3 opacity-60" />
-          <span className="truncate max-w-[260px]">{member.techStack}</span>
-        </div>
       </div>
 
       {/* Bottom Action Row: Socials + Index */}
@@ -276,7 +260,7 @@ function TeamCard({
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// MAIN SECTION: TeamEditorial ("The Four Fronts.")
+// MAIN SECTION: TeamEditorial ("Meet the team.")
 // STRICTLY ONE SINGLE CONTINUOUS LINE (4 MEMBERS)
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -313,7 +297,7 @@ export default function TeamEditorial() {
               06
             </span>
             <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#8E929A]">
-              / THE FOUR FRONTS • LEADERSHIP
+              / OUR TEAM
             </span>
           </div>
 
@@ -323,7 +307,7 @@ export default function TeamEditorial() {
               isDark ? 'text-[#F5F5F0]' : 'text-[#121316]'
             }`}
           >
-            The Four Fronts.
+            Meet the team.
           </h2>
 
           <p
@@ -331,7 +315,7 @@ export default function TeamEditorial() {
               isDark ? 'text-[#9DA1A8]' : 'text-[#555A64]'
             }`}
           >
-            Meet the four partners behind Four Front Lab. We work together on design, engineering and product strategy.
+            You work directly with the four partners who plan, design and build your project.
           </p>
         </div>
       </div>

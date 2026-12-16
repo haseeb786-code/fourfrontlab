@@ -1,4 +1,5 @@
 import React from 'react'
+import VariantDesk from '@/components/VariantDesk'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
 import { prisma } from '@/lib/prisma'
@@ -28,16 +29,16 @@ import type { Metadata } from 'next'
 import { ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
 
 export const metadata: Metadata = {
-  title: 'Services | Next.js Agency & AI Automation Pakistan',
+  title: 'Services',
   description:
-    'Next.js development agency in Islamabad offering custom web apps, autonomous business automation, and AI integrations for startups.',
+    'Explore website design, Shopify catalog checks, automation and software services from our Islamabad studio.',
   alternates: {
     canonical: 'https://fourfrontlab.tech/services',
   },
   openGraph: {
-    title: 'Services | Next.js Agency & AI Automation Pakistan',
+    title: 'Services',
     description:
-      'Next.js development agency in Islamabad offering custom web apps, autonomous business automation, and AI integrations for startups.',
+      'Explore website design, Shopify catalog checks, automation and software services from our Islamabad studio.',
     url: 'https://fourfrontlab.tech/services',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Four Front Lab Services' }],
   },
@@ -86,6 +87,7 @@ export default async function ServicesPage() {
         {/* Services List */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="space-y-12">
+            <VariantDesk />
             {services.map((service, index) => {
               const Icon = iconMap[service.icon] || Code
 

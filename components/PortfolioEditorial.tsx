@@ -15,7 +15,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { useTheme } from './ThemeProvider'
 
 type CmsProject = Pick<import('@prisma/client').Project,
-  'title' | 'slug' | 'client' | 'industry' | 'coverImage' | 'techStack' | 'createdAt'>
+  'title' | 'slug' | 'client' | 'industry' | 'coverImage' | 'createdAt'>
 
 interface Project {
   num: string
@@ -25,17 +25,8 @@ interface Project {
   scope: string
   year: string
   image: string
-  tags: string[]
 }
 
-function readTags(value: string): string[] {
-  try {
-    const tags: unknown = JSON.parse(value)
-    return Array.isArray(tags) ? tags.filter((tag): tag is string => typeof tag === 'string') : []
-  } catch {
-    return []
-  }
-}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // 3D MAGNETIC PARALLAX CARD WITH SPOTLIGHT & LASER SCANLINE
@@ -223,25 +214,7 @@ function ProjectCard({ project, isDark }: { project: Project; isDark: boolean })
             </p>
           </div>
 
-          {/* Tech Stack Chips */}
-          <div
-            className={`pt-4 border-t flex flex-wrap gap-2 ${
-              isDark ? 'border-[#1f2228]' : 'border-[#E2E8F0]'
-            }`}
-          >
-            {project.tags.map((tag, idx) => (
-              <span
-                key={idx}
-                className={`font-mono text-[10px] uppercase tracking-wider px-2 py-0.5 rounded border transition-colors ${
-                  isDark
-                    ? 'border-[#27272a] text-[#a1a1aa] bg-[#18181b] group-hover:border-[#3f3f46] group-hover:text-white'
-                    : 'border-[#CBD5E1] text-[#334155] bg-[#F1F5F9] group-hover:border-[#0F172A] group-hover:text-black font-semibold'
-                }`}
-              >
-                {tag}
-              </span>
-            ))}
-          </div>
+          <span className="inline-block mt-4 underline underline-offset-4">View project</span>
         </div>
       </motion.div>
     </Link>
@@ -338,7 +311,6 @@ export default function PortfolioEditorial({ projects }: { projects: CmsProject[
               scope: project.industry,
               year: String(project.createdAt.getUTCFullYear()),
               image: project.coverImage || '/images/portfolio-default.jpg',
-              tags: readTags(project.techStack),
             }} />
           ))}
         </div>

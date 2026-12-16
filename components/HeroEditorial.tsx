@@ -1,101 +1,19 @@
 'use client'
 
-import React, { useRef } from 'react'
+import React from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion'
 import { ArrowUpRight } from 'lucide-react'
-import AntiGravityCanvas from './AntiGravityCanvas'
 import HeroSplitShowcase from './HeroSplitShowcase'
 import { useTheme } from './ThemeProvider'
-
-function ScrollWord({
-  word,
-  progress,
-  range,
-  isDark,
-}: {
-  word: string
-  progress: MotionValue<number>
-  range: [number, number]
-  isDark: boolean
-}) {
-  const opacity = useTransform(progress, range, [0.55, 1])
-  const fontWeight = useTransform(progress, range, [400, 700])
-  const color = useTransform(progress, range, [
-    isDark ? '#8E929A' : '#6B6E76',
-    isDark ? '#f0ede8' : '#121316',
-  ])
-
-  return (
-    <motion.span
-      style={{ opacity, fontWeight, color }}
-      className="inline-block mr-[0.28em] will-change-[font-weight,color,opacity] motion-reduce:!opacity-100 motion-reduce:!font-normal motion-reduce:!text-inherit"
-    >
-      {word}
-    </motion.span>
-  )
-}
-
-function ScrollBoldParagraph({
-  text,
-  progress,
-  startRange,
-  endRange,
-  className,
-  isDark,
-}: {
-  text: string
-  progress: MotionValue<number>
-  startRange: number
-  endRange: number
-  className?: string
-  isDark: boolean
-}) {
-  const words = text.split(' ')
-  const count = words.length
-  const step = (endRange - startRange) / count
-
-  return (
-    <p className={className}>
-      {words.map((word, i) => {
-        const start = startRange + i * step
-        const end = Math.min(start + step * 1.2, endRange)
-        return (
-          <ScrollWord
-            key={`${word}-${i}`}
-            word={word}
-            progress={progress}
-            range={[start, end]}
-            isDark={isDark}
-          />
-        )
-      })}
-    </p>
-  )
-}
 
 export default function HeroEditorial() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
-  const heroRef = useRef<HTMLDivElement>(null)
-
-  // Scroll scrub bound to hero container: illuminates & bolds words sequentially on scroll
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ['start start', 'end start'],
-  })
-
-  const paragraphOne =
-    'Four Front Lab is a four-person software studio in Islamabad. We build websites, client portals and tools that automate everyday work.'
-
-  const paragraphTwo =
-    'You work directly with the team writing the code. We agree on scope, timing and cost before development begins.'
 
   return (
     <section
       id="about"
-      ref={heroRef}
       className={`relative w-full transition-colors duration-300 pt-24 sm:pt-28 lg:pt-32 pb-16 sm:pb-20 px-6 lg:px-12 border-b overflow-hidden select-none ${
         isDark
           ? 'bg-transparent text-[var(--dm-text)] border-[var(--dm-border)]'
@@ -254,26 +172,9 @@ export default function HeroEditorial() {
                 companies.
               </h1>
 
-              {/* Body Copy with Interactive Scroll-to-Bold Illumination */}
-              <div className="max-w-2xl space-y-4">
-                <ScrollBoldParagraph
-                  text={paragraphOne}
-                  progress={scrollYProgress}
-                  startRange={0.01}
-                  endRange={0.16}
-                  className="text-[17px] sm:text-[18.5px] lg:text-[19.5px] leading-[1.68]"
-                  isDark={isDark}
-                />
-
-                <ScrollBoldParagraph
-                  text={paragraphTwo}
-                  progress={scrollYProgress}
-                  startRange={0.11}
-                  endRange={0.28}
-                  className="text-[16px] sm:text-[17.5px] lg:text-[18px] leading-[1.68]"
-                  isDark={isDark}
-                />
-              </div>
+              <p className="max-w-xl text-base sm:text-lg leading-relaxed opacity-85">
+                Work directly with our four-person team in Islamabad to build a website, check a Shopify catalog or simplify everyday tasks.
+              </p>
             </div>
 
             {/* Dual Pill CTA Buttons */}
@@ -295,14 +196,14 @@ export default function HeroEditorial() {
               </Link>
 
               <Link
-                href="#work"
+                href="/portfolio"
                 className={`font-mono text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-full font-semibold shadow-sm transition-all ${
                   isDark
                     ? 'text-black bg-[#c8f542] hover:bg-[#d8ff4e]'
                     : 'text-white bg-[#121316] hover:bg-[#687D3B]'
                 }`}
               >
-                Selected Work
+                View our work
               </Link>
             </div>
           </div>

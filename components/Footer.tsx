@@ -374,7 +374,7 @@ export default function Footer() {
                 {[
                   { num: '01', name: 'Selected Work', href: '/#work' },
                   { num: '02', name: 'Services', href: '/#services' },
-                  { num: '03', name: 'Our team', href: '/#about' },
+                  { num: '03', name: 'Our team', href: '/#team' },
                   { num: '04', name: 'Start a Project', href: '/#contact' },
                 ].map((route) => (
                   <Link

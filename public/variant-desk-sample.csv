@@ -1,0 +1,5 @@
+Sample item,Product code,Original rows,Shopify rows,Original price (USD),Shopify price (USD),Suggested action
+Navy shirt M,NV-M,1,1,22,22,Matches
+Navy shirt L,NV-L,1,1,22,2,Check price before launch
+Navy shirt XL,NV-XL,1,0,22,,Restore missing size and recheck export
+Red shirt S,RD-S,1,2,22,22,Review duplicate product code and keep the correct row
