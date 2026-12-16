@@ -209,8 +209,8 @@ export default function NetworkTelemetryBackground() {
 
     const handleResize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
-      width = window.innerWidth
-      height = window.innerHeight
+      width = Math.max(window.innerWidth || 0, 1)
+      height = Math.max(window.innerHeight || 0, 1)
       canvas.width = width * dpr
       canvas.height = height * dpr
       canvas.style.width = `${width}px`
