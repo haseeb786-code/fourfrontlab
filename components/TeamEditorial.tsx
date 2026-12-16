@@ -33,7 +33,7 @@ const teamMembers: TeamMember[] = [
     name: 'M. Taha Nadeem',
     role: 'FRONTEND / ENGINEERING',
     description:
-      'Architecting responsive, highly interactive frontend experiences that fuse robust engineering with premium aesthetics.',
+      'Builds responsive pages and interactive features across devices.',
     techStack: 'NEXT.JS 16 • THREE.JS • TAILWIND',
     githubUrl: 'https://github.com/MTahaNadeem',
     linkedinUrl: 'https://www.linkedin.com/in/mtahanadeem/',
@@ -48,7 +48,7 @@ const teamMembers: TeamMember[] = [
     name: 'Abdul Haseeb',
     role: 'BACKEND / ARCHITECTURE',
     description:
-      'Designing resilient backend architectures and optimized data pipelines that scale reliably under pressure.',
+      'Designs databases and APIs that connect your application to other tools.',
     techStack: 'POSTGRESQL • FASTAPI • DOCKER',
     githubUrl: 'https://github.com/haseeb786-code',
     linkedinUrl: 'https://www.linkedin.com/in/abdul-haseeb-asim/',
@@ -63,7 +63,7 @@ const teamMembers: TeamMember[] = [
     name: 'Syed Haseeb Badshah',
     role: 'UX/UI / DESIGN SYSTEM',
     description:
-      'Crafting intuitive user interfaces and cohesive design systems that elevate brand identity and user engagement.',
+      'Turns complex workflows into clear screens and reusable components.',
     techStack: 'FIGMA • DESIGN SYSTEMS • UX',
     githubUrl: 'https://github.com/syed-haseeb-badshah',
     linkedinUrl: 'https://www.linkedin.com/in/syed-haseeb-badshah/',
@@ -78,7 +78,7 @@ const teamMembers: TeamMember[] = [
     name: 'Raja Mustafa',
     role: 'STRATEGY / GROWTH',
     description:
-      'Driving business growth through data-driven strategy and targeted product positioning for long-term impact.',
+      'Helps teams identify their audience and measure how visitors become customers.',
     techStack: 'PRODUCT GROWTH • STRATEGY • ANALYTICS',
     githubUrl: 'https://github.com/MustafaArfat',
     linkedinUrl: 'https://www.linkedin.com/in/mustafa-arfat/',
@@ -331,7 +331,7 @@ export default function TeamEditorial() {
               isDark ? 'text-[#9DA1A8]' : 'text-[#555A64]'
             }`}
           >
-            FourFrontLab isn&apos;t a massive agency with layers of account managers. We are four dedicated partners, each commanding a specific technical front to deliver sub-second performance.
+            Meet the four partners behind Four Front Lab. We work together on design, engineering and product strategy.
           </p>
         </div>
       </div>

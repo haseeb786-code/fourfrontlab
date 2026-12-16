@@ -44,16 +44,16 @@ import type { Metadata } from 'next'
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Four Front Lab Web Agency Islamabad',
+  title: 'Contact us',
   description:
-    'Get in touch with Four Front Lab, an affordable web agency in Pakistan. Chat on WhatsApp or book a consultation for your Next.js project.',
+    'Contact our Islamabad studio by email, WhatsApp or our inquiry form to discuss a website, custom software or automation project.',
   alternates: {
     canonical: 'https://fourfrontlab.tech/contact',
   },
   openGraph: {
-    title: 'Contact Us | Four Front Lab Web Agency Islamabad',
+    title: 'Contact us',
     description:
-      'Get in touch with Four Front Lab, an affordable web agency in Pakistan. Chat on WhatsApp or book a consultation for your Next.js project.',
+      'Contact our Islamabad studio by email, WhatsApp or our inquiry form to discuss a website, custom software or automation project.',
     url: 'https://fourfrontlab.tech/contact',
     images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Contact Four Front Lab' }],
   },
@@ -75,13 +75,13 @@ export default function ContactPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-[#B600A8]/10 text-[#D7E2EA] border border-[#B600A8]/30 mb-6">
             <Sparkles className="w-3.5 h-3.5 text-[#B600A8]" />
-            <span>Four Front Lab • Direct Engagement</span>
+            <span>Contact Four Front Lab</span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6">
             Start Your <span className="hero-heading-bright">Project</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Discuss your requirements directly with our engineering partners. Every engagement begins with a focused technical scoping call.
+            Tell us what you need. We’ll review your inquiry and get in touch to discuss the next steps.
           </p>
         </div>
 
@@ -96,10 +96,10 @@ export default function ContactPage() {
                   <MessageSquare className="w-6 h-6" />
                 </div>
                 <h2 className="text-xl font-bold text-white mb-2">
-                  Prefer Real-Time Messaging?
+                  Prefer WhatsApp?
                 </h2>
                 <p className="text-slate-300 text-sm leading-relaxed mb-6">
-                  Skip the contact form and chat directly with our engineering team on WhatsApp. Typical response time is within a few business hours.
+                  Send us a message if you have a quick question or would like to discuss your project.
                 </p>
                 <a
                   href="https://wa.me/923444741603?text=Hi%20Four%20Front%20Lab%2C%20I'm%20ready%20to%20discuss%20a%20project%20for%20my%20business."
@@ -124,7 +124,7 @@ export default function ContactPage() {
                     <Mail className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-slate-400 block">Official Gmail Inbox</span>
+                    <span className="text-xs font-mono text-slate-400 block">Email</span>
                     <a href="mailto:fourfrontlab@gmail.com" className="text-white font-medium hover:text-rose-400 transition-colors">
                       fourfrontlab@gmail.com
                     </a>
@@ -137,7 +137,7 @@ export default function ContactPage() {
                     <InstagramIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-slate-400 block">Instagram Official</span>
+                    <span className="text-xs font-mono text-slate-400 block">Instagram</span>
                     <a href="https://instagram.com/fourfrontlab" target="_blank" rel="noopener noreferrer" className="text-white font-medium hover:text-pink-400 transition-colors">
                       @fourfrontlab
                     </a>
@@ -163,9 +163,9 @@ export default function ContactPage() {
                     <FacebookIcon className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-slate-400 block">Facebook Official</span>
+                    <span className="text-xs font-mono text-slate-400 block">Facebook</span>
                     <a href="https://facebook.com/fourfrontlab" target="_blank" rel="noopener noreferrer" className="text-white font-medium hover:text-blue-400 transition-colors">
-                      FourFrontLab (fourfrontlab@gmail.com)
+                      @fourfrontlab
                     </a>
                   </div>
                 </div>
@@ -176,7 +176,7 @@ export default function ContactPage() {
                     <Phone className="w-5 h-5" />
                   </div>
                   <div>
-                    <span className="text-xs font-mono text-slate-400 block">WhatsApp Hotline</span>
+                    <span className="text-xs font-mono text-slate-400 block">WhatsApp</span>
                     <a href="https://wa.me/923444741603" target="_blank" rel="noopener noreferrer" className="text-white font-medium hover:text-emerald-400 transition-colors">
                       +92 344 474 1603
                     </a>
@@ -201,11 +201,11 @@ export default function ContactPage() {
               <div className="p-6 rounded-2xl bg-[#0b0f19] border border-white/5 space-y-3">
                 <div className="flex items-center gap-3 text-xs text-slate-300">
                   <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0" />
-                  <span>Mutual NDA signed before detailed scoping begins</span>
+                  <span>Need a confidentiality agreement? Let us know before sharing sensitive details.</span>
                 </div>
                 <div className="flex items-center gap-3 text-xs text-slate-300">
                   <Clock className="w-4 h-4 text-[#B600A8] shrink-0" />
-                  <span>Formal system proposal delivered within 24 business hours</span>
+                  <span>We’ll discuss scope, timing and cost before work begins.</span>
                 </div>
               </div>
             </div>
@@ -218,7 +218,7 @@ export default function ContactPage() {
                     Send Your Project Brief
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-400">
-                    Share as much context as you have. Every inquiry is reviewed directly by our engineering partners.
+                    A short description is enough to get started. Fields marked with an asterisk are required.
                   </p>
                 </div>
 

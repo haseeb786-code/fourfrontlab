@@ -121,7 +121,7 @@ export default async function CaseStudyDetailPage({
                   {project.category?.name || 'Case Study'}
                 </span>
                 <span className="text-xs font-mono text-slate-400">
-                  Client: <strong className="text-white">{project.client}</strong>
+                  Project example: <strong className="text-white">{project.client}</strong>
                 </span>
                 <span className="text-slate-600">•</span>
                 <span className="text-xs font-mono text-slate-400">
@@ -158,7 +158,7 @@ export default async function CaseStudyDetailPage({
             <div className="p-8 rounded-3xl bg-[#090d15] border border-brand-cyan/20">
               <div className="text-xs font-mono uppercase tracking-wider text-brand-cyan mb-6 font-semibold flex items-center gap-2">
                 <TrendingUp className="w-4 h-4" />
-                <span>Verified Business Metrics & ROI</span>
+                <span>Illustrative project metrics</span>
               </div>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                 {Object.entries(parsedResults).map(([key, val]) => (
@@ -263,10 +263,10 @@ export default async function CaseStudyDetailPage({
                 Direct Engineering Scoping
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                Deploy an Engine Like {project.client}
+                Discuss a similar project
               </h3>
               <p className="text-xs sm:text-sm text-slate-400">
-                Share your requirements to receive a customized technical plan and budget breakdown.
+                Tell us what you need and we’ll help you plan the next steps.
               </p>
             </div>
 

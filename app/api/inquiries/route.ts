@@ -85,7 +85,7 @@ export async function POST(req: Request) {
         budget: inquiry.budget,
         timeline: inquiry.timeline,
         message: inquiry.message,
-      })
+      }, inquiry.id)
     })
 
     return NextResponse.json({ success: true, inquiry }, { status: 201 })

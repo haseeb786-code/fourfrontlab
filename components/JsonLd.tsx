@@ -97,8 +97,8 @@ export function ServiceJsonLd({
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Website Development & Kinetic Architecture',
-            description: 'Custom Next.js web apps, sub-second TTFB, responsive 60fps animations.',
+            name: 'Website Development',
+            description: 'Responsive websites, content management and custom web applications.',
           },
         },
         {
@@ -106,7 +106,7 @@ export function ServiceJsonLd({
           itemOffered: {
             '@type': 'Service',
             name: 'Business Automation & Autonomous Workflows',
-            description: 'API orchestration, CRM/ERP bridges, automated event triggers running 24/7.',
+            description: 'Connect forms, customer records and business tools.',
           },
         },
         {
@@ -114,15 +114,15 @@ export function ServiceJsonLd({
           itemOffered: {
             '@type': 'Service',
             name: 'Enterprise AI Solutions & RAG Integrations',
-            description: 'Private RAG knowledge stores, LLM function calling, multimodal document understanding.',
+            description: 'Document search, summarization and data extraction with human review.',
           },
         },
         {
           '@type': 'Offer',
           itemOffered: {
             '@type': 'Service',
-            name: 'Starter Small Business Package',
-            description: 'Affordable high-impact web presence for small businesses and startups starting at $500.',
+            name: 'Custom software',
+            description: 'Client portals, internal dashboards and reporting tools.',
           },
         },
       ],
@@ -146,22 +146,22 @@ export function FaqJsonLd({
     {
       question: 'How much does a website cost?',
       answer:
-        'Our Starter package for small businesses and startups starts at $500 to $2,000. Custom enterprise web applications, complex portals, and full automation pipelines are quoted based on technical scope and timeline.',
+        'We estimate the cost based on the pages, features, content and integrations you need.',
     },
     {
       question: 'How long does it take?',
       answer:
-        'A custom high-performance Next.js website typically launches within 2 to 4 weeks. Larger web applications and multi-system automation workflows take between 4 to 8 weeks.',
+        'We agree on milestones after reviewing your requirements, content and deadlines.',
     },
     {
       question: 'Do you work with small businesses?',
       answer:
-        'Yes. We specifically created our Starter package ($500 - $2,000) to help small businesses and early-stage founders acquire an Awwwards-caliber, high-converting digital presence without big-agency overhead.',
+        'Yes. We can start with a smaller website and add features as your needs change.',
     },
     {
       question: 'Where are you based?',
       answer:
-        'Four Front Lab is based in Islamabad, Pakistan, founded by software engineering graduates from CUST. We work with clients locally across Pakistan and internationally worldwide.',
+        'Four Front Lab is based in Islamabad, Pakistan.',
     },
   ]
 

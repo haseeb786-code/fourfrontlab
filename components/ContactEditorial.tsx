@@ -130,7 +130,7 @@ export default function ContactEditorial() {
       }
     } catch {
       if (isMountedRef.current) {
-        setError('A network error occurred. Please reach us via Gmail or WhatsApp.')
+        setError('A network error occurred. Please reach us by email or WhatsApp.')
       }
     } finally {
       if (isMountedRef.current) {
@@ -142,7 +142,7 @@ export default function ContactEditorial() {
   const channels = [
     {
       id: 'gmail',
-      label: 'Gmail',
+      label: 'Email',
       handle: 'fourfrontlab@gmail.com',
       copyValue: 'fourfrontlab@gmail.com',
       href: 'mailto:fourfrontlab@gmail.com',
@@ -175,8 +175,8 @@ export default function ContactEditorial() {
     {
       id: 'facebook',
       label: 'Facebook',
-      handle: 'fourfrontlab@gmail.com',
-      copyValue: 'fourfrontlab@gmail.com',
+      handle: '@fourfrontlab',
+      copyValue: 'https://facebook.com/fourfrontlab',
       href: 'https://facebook.com/fourfrontlab',
       icon: <FacebookLineIcon />,
     },
@@ -264,14 +264,14 @@ export default function ContactEditorial() {
             <div className="absolute top-4 sm:top-6 left-5 sm:left-8 md:left-12 flex items-center gap-2 px-3 py-1 rounded-md border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/85 dark:bg-[#13161B]/85 backdrop-blur-md shadow-xs z-10">
               <span className="text-[#687D3B] dark:text-[#c8f542] font-mono font-bold text-xs">&gt;_</span>
               <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] font-semibold tracking-wider text-[#121316] dark:text-[#F5F5F0]">
-                SYS_WORKBENCH://FOUR_FRONT_STATION_04
+                FOUR FRONT LAB
               </span>
             </div>
 
             <div className="absolute top-4 sm:top-6 right-5 sm:right-8 md:right-12 hidden xs:flex items-center gap-2 px-3 py-1 rounded-md border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/85 dark:bg-[#13161B]/85 backdrop-blur-md shadow-xs z-10">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
               <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] font-semibold tracking-wider text-[#121316] dark:text-[#F5F5F0]">
-                ENCRYPTED_PIPELINE • 12H_DISPATCH_SLA
+                ISLAMABAD, PAKISTAN
               </span>
             </div>
 
@@ -284,7 +284,7 @@ export default function ContactEditorial() {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]" />
                 </span>
                 <span className="font-mono font-bold text-[10px] sm:text-[11px] md:text-[12px] tracking-[0.2em] uppercase text-[#121316] dark:text-[#F5F5F0]">
-                  READY TO DEPLOY • WORKSTATION ACTIVE
+                  PROJECT INQUIRIES
                 </span>
               </div>
 
@@ -307,7 +307,7 @@ export default function ContactEditorial() {
                   href="mailto:fourfrontlab@gmail.com"
                   className="relative inline-flex items-center gap-3.5 px-8 sm:px-10 py-3.5 sm:py-4 rounded-md font-mono font-bold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 border border-[#121316] bg-[#121316] text-[#FFFFFF] hover:bg-[#22252B] dark:border-[#c8f542] dark:bg-[#c8f542] dark:text-[#0B0C0E] dark:hover:bg-[#d4fb52] dark:hover:shadow-[0_0_30px_rgba(200,245,66,0.35)]"
                 >
-                  <span className="tracking-wider">Start a direct conversation</span>
+                  <span className="tracking-wider">Email our team</span>
 
                   {/* Directional Arrow */}
                   <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-white/20 dark:bg-black/15 text-sm transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-0.5">
@@ -336,10 +336,10 @@ export default function ContactEditorial() {
                   </span>
                 </div>
                 <h3 className="font-editorial text-3xl sm:text-4xl font-normal text-[#f5f5f0] mb-3">
-                  Direct Coordinates
+                  Contact the team
                 </h3>
-                <p className="text-xs leading-[1.8] text-[#6b6b6b]">
-                  Reach our engineering desk directly. We operate without intermediaries and respond within 12 business hours.
+                <p className="text-xs leading-[1.8] text-[#a3a3a3]">
+                  Email us or send a message on WhatsApp. You can also use the form to tell us about your project.
                 </p>
               </div>
 
@@ -353,7 +353,7 @@ export default function ContactEditorial() {
                       className="p-4 border-b border-[#1f1f1f] flex items-center justify-between group hover:bg-[#111111]/90 transition-colors"
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-8 h-8 border border-[#1f1f1f] bg-[#141414] flex items-center justify-center text-[#6b6b6b] group-hover:text-white transition-colors">
+                        <div className="w-8 h-8 border border-[#1f1f1f] bg-[#141414] flex items-center justify-center text-[#a3a3a3] group-hover:text-white transition-colors">
                           {ch.icon}
                         </div>
                         <div>
@@ -369,7 +369,7 @@ export default function ContactEditorial() {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={(e) => handleCopy(ch.copyValue, ch.id, e)}
-                          className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-[#1f1f1f] hover:border-[#c8f542] text-[#6b6b6b] hover:text-[#f5f5f0] transition-colors"
+                          className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-[#1f1f1f] hover:border-[#c8f542] text-[#a3a3a3] hover:text-[#f5f5f0] transition-colors"
                           title={`Copy ${ch.handle}`}
                         >
                           {isCopied ? (
@@ -385,7 +385,7 @@ export default function ContactEditorial() {
                           href={ch.href}
                           target={ch.href.startsWith('mailto:') ? '_self' : '_blank'}
                           rel="noopener noreferrer"
-                          className="w-7 h-7 border border-[#1f1f1f] hover:border-[#c8f542] flex items-center justify-center text-[#6b6b6b] hover:text-[#f5f5f0] transition-colors"
+                          className="w-7 h-7 border border-[#1f1f1f] hover:border-[#c8f542] flex items-center justify-center text-[#a3a3a3] hover:text-[#f5f5f0] transition-colors"
                           aria-label={`Open ${ch.label}`}
                         >
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -397,36 +397,36 @@ export default function ContactEditorial() {
               </div>
 
               {/* Station SLA Metric Strip */}
-              <div className="p-4 border border-[#1f1f1f] bg-[#0c0c0c]/80 backdrop-blur-sm flex items-center justify-between font-mono text-[10px] text-[#6b6b6b]">
+              <div className="p-4 border border-[#1f1f1f] bg-[#0c0c0c]/80 backdrop-blur-sm flex items-center justify-between font-mono text-[10px] text-[#a3a3a3]">
                 <div className="flex items-center gap-2">
                   <Activity className="w-3.5 h-3.5 text-[#c8f542]" />
-                  <span>RESPONSE TIME: &lt;12 HOURS</span>
+                  <span>ISLAMABAD</span>
                 </div>
-                <span className="text-[#f5f5f0]">GLOBAL DISPATCH</span>
+                <span className="text-[#f5f5f0]">PAKISTAN</span>
               </div>
             </div>
 
             {/* Right Column (7 cols): Sharp Brief Form with Backdrop Filter */}
             <div className="lg:col-span-7 bg-[#0c0c0c]/90 backdrop-blur-md border border-[#1f1f1f] p-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
               <h3 className="font-editorial text-2xl sm:text-3xl font-normal text-[#f5f5f0] mb-2">
-                Send a Project Brief
+                Tell us about your project
               </h3>
-              <p className="text-xs text-[#6b6b6b] mb-8">
-                No generic questionnaires. Outline your technical requirements, goals, and desired launch timeline.
+              <p className="text-xs text-[#a3a3a3] mb-8">
+                What would you like to build or improve? Please leave out passwords and confidential information.
               </p>
 
               {success ? (
                 <div className="py-12 text-center space-y-4">
                   <CheckCircle2 className="w-10 h-10 text-[#c8f542] mx-auto" />
                   <h4 className="font-editorial text-2xl text-[#f5f5f0]">
-                    Brief Received.
+                    Thanks for getting in touch.
                   </h4>
-                  <p className="text-xs text-[#6b6b6b] max-w-sm mx-auto">
-                    Our engineering team will review your specifications and reply within 12 business hours.
+                  <p className="text-xs text-[#a3a3a3] max-w-sm mx-auto">
+                    We received your message. Our team will review it and follow up by email.
                   </p>
                   <button
                     onClick={() => setSuccess(false)}
-                    className="font-mono text-[11px] uppercase tracking-wider text-[#6b6b6b] hover:text-[#f5f5f0] pt-4 underline"
+                    className="font-mono text-[11px] uppercase tracking-wider text-[#a3a3a3] hover:text-[#f5f5f0] pt-4 underline"
                   >
                     Send Another Message
                   </button>
@@ -446,7 +446,7 @@ export default function ContactEditorial() {
                           setFormData({ ...formData, name: e.target.value })
                         }
                         placeholder="e.g. Vance"
-                        className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#3a3a3a] focus:border-[#c8f542] focus:outline-none transition-colors"
+                        className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#888888] focus:border-[#c8f542] focus:outline-none transition-colors"
                       />
                     </div>
 
@@ -462,7 +462,7 @@ export default function ContactEditorial() {
                           setFormData({ ...formData, email: e.target.value })
                         }
                         placeholder="vance@company.com"
-                        className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#3a3a3a] focus:border-[#c8f542] focus:outline-none transition-colors"
+                        className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#888888] focus:border-[#c8f542] focus:outline-none transition-colors"
                       />
                     </div>
                   </div>
@@ -478,13 +478,13 @@ export default function ContactEditorial() {
                         setFormData({ ...formData, company: e.target.value })
                       }
                       placeholder="e.g. Vance Global"
-                      className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#3a3a3a] focus:border-[#c8f542] focus:outline-none transition-colors"
+                      className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#888888] focus:border-[#c8f542] focus:outline-none transition-colors"
                     />
                   </div>
 
                   <div>
                     <label className="block font-mono text-[10px] uppercase tracking-widest text-[#444444] mb-2">
-                      Project Vision / Technical Scope *
+                      Project details *
                     </label>
                     <textarea
                       required
@@ -493,8 +493,8 @@ export default function ContactEditorial() {
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
                       }
-                      placeholder="Describe your current bottleneck, timeline, or required deliverables..."
-                      className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#3a3a3a] focus:border-[#c8f542] focus:outline-none transition-colors resize-none"
+                      placeholder="What do you need, who is it for, and when would you like to launch?"
+                      className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#888888] focus:border-[#c8f542] focus:outline-none transition-colors resize-none"
                     />
                   </div>
 
@@ -510,10 +510,10 @@ export default function ContactEditorial() {
                     {loading ? (
                       <>
                         <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Transmitting...</span>
+                        <span>Sending…</span>
                       </>
                     ) : (
-                      <span>Let&apos;s Talk</span>
+                      <span>Send inquiry</span>
                     )}
                   </button>
                 </form>

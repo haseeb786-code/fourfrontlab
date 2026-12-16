@@ -47,15 +47,15 @@ export default async function InsightsPage() {
         {/* Header */}
         <section className="max-w-6xl mx-auto px-6 py-12 md:py-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#22D3EE]/10 border border-[#22D3EE]/20 text-[#22D3EE] text-xs font-mono uppercase tracking-widest mb-4">
-            <Sparkles className="w-3.5 h-3.5" /> Agency Insights & Research
+            From the studio
           </div>
 
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white mb-6">
-            Architectural Insights & Engineering Notes
+            Engineering notes
           </h1>
 
           <p className="text-lg text-[#94A3B8] max-w-2xl leading-relaxed">
-            Technical briefs, real-world case notes, and operational strategies for scaling digital platforms without accumulating technical debt.
+            Practical articles on building websites, connecting business tools and using AI in everyday work.
           </p>
         </section>
 
@@ -89,7 +89,7 @@ export default async function InsightsPage() {
                 href={`/insights/${featuredPost.slug}`}
                 className="inline-flex items-center gap-2 text-sm font-semibold text-[#22D3EE] hover:text-[#67E8F9] transition-colors"
               >
-                Read Technical Brief <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                Read article
               </Link>
             </div>
           </section>

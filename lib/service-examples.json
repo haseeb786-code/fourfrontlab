@@ -1,0 +1,172 @@
+[
+  {
+    "title": "Website Development",
+    "slug": "website-development",
+    "icon": "Code",
+    "shortDesc": "We design and build websites that help visitors find information, explore your services and get in touch.",
+    "fullDesc": "We start with the questions your visitors need answered. We plan the pages and navigation, test them on mobile and desktop, and set up editing tools for the content your team changes most often.",
+    "benefits": [
+      "Make key pages easier to find",
+      "Let your team update content without editing code",
+      "Track form submissions and other important actions"
+    ],
+    "deliverables": [
+      "Responsive page design",
+      "Content management",
+      "Contact forms and integrations",
+      "Search and performance checks",
+      "Analytics setup"
+    ],
+    "techStack": [
+      "Next.js 14",
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Three.js / R3F",
+      "Prisma",
+      "Cloudflare Edge"
+    ],
+    "faqs": [
+      {
+        "question": "Can we update the site ourselves?",
+        "answer": "Yes. We can include an editor for the pages, images and articles you want to manage."
+      }
+    ]
+  },
+  {
+    "title": "Business Automation",
+    "slug": "business-automation",
+    "icon": "Cpu",
+    "shortDesc": "Connect the tools you already use so your team spends less time copying data and chasing updates.",
+    "fullDesc": "We map a repetitive task with your team, then connect the systems involved. For example, a new inquiry can create a customer record and notify the person responsible for following up.",
+    "benefits": [
+      "Reduce duplicate data entry",
+      "Route requests to the right person",
+      "Flag failed tasks for review"
+    ],
+    "deliverables": [
+      "Workflow mapping",
+      "API connections",
+      "Customer record updates",
+      "Email alerts",
+      "Error handling and retries"
+    ],
+    "techStack": [
+      "Node.js / TypeScript",
+      "Python Workflows",
+      "Redis / BullMQ",
+      "Prisma ORM",
+      "Stripe API",
+      "Make / n8n",
+      "WhatsApp Business API"
+    ],
+    "faqs": [
+      {
+        "question": "What if a connection fails?",
+        "answer": "We can build in retries, logs and alerts so your team knows which tasks need attention."
+      }
+    ]
+  },
+  {
+    "title": "AI Solutions & Integrations",
+    "slug": "ai-solutions",
+    "icon": "Bot",
+    "shortDesc": "Help your team search documents, summarize requests and prepare drafts for review.",
+    "fullDesc": "We start with one task and a set of examples. We test the output against your expectations, identify common mistakes and decide where human review is needed before connecting the tool to your workflow.",
+    "benefits": [
+      "Find relevant passages in long documents",
+      "Organize incoming requests",
+      "Give reviewers a first draft"
+    ],
+    "deliverables": [
+      "Document search",
+      "Data extraction",
+      "Source links",
+      "Review workflows",
+      "Evaluation against sample tasks"
+    ],
+    "techStack": [
+      "OpenAI GPT-4o",
+      "Claude 3.5 Sonnet",
+      "Google Gemini 1.5 Pro",
+      "LangChain / LlamaIndex",
+      "Pinecone / pgvector",
+      "FastAPI",
+      "Next.js UI"
+    ],
+    "faqs": [
+      {
+        "question": "How is our data handled?",
+        "answer": "We review access, hosting and retention requirements with you before choosing a provider or using company data."
+      }
+    ]
+  },
+  {
+    "title": "Digital Marketing & Growth",
+    "slug": "digital-marketing",
+    "icon": "BarChart",
+    "shortDesc": "Find out how people discover your business and what helps them take the next step.",
+    "fullDesc": "We review your search visibility, landing pages and analytics. Together we choose a goal, such as a qualified inquiry, and test changes to the page or campaign against that goal.",
+    "benefits": [
+      "See which channels bring in inquiries",
+      "Identify where visitors leave a form",
+      "Compare campaign performance"
+    ],
+    "deliverables": [
+      "Search audits",
+      "Landing pages",
+      "Analytics and event tracking",
+      "Campaign planning",
+      "A/B testing"
+    ],
+    "techStack": [
+      "Google Tag Manager",
+      "PostHog",
+      "Mixpanel",
+      "Meta Pixel / CAPI",
+      "Google Ads",
+      "Vercel Edge Config",
+      "Tailwind CSS"
+    ],
+    "faqs": [
+      {
+        "question": "How do you measure results?",
+        "answer": "We agree on a baseline and track actions such as completed forms, bookings or purchases."
+      }
+    ]
+  },
+  {
+    "title": "Custom Business Solutions",
+    "slug": "custom-software",
+    "icon": "Layers",
+    "shortDesc": "Bring records, approvals and reporting together in software designed around your workflow.",
+    "fullDesc": "We work with the people who use the system to define roles, permissions and the steps in a typical request. We can start with one workflow and add further integrations as the team needs them.",
+    "benefits": [
+      "Keep records in one place",
+      "Show customers the status of their requests",
+      "Give each team the access it needs"
+    ],
+    "deliverables": [
+      "Client portals",
+      "Dashboards and reports",
+      "Role-based access",
+      "Billing integrations",
+      "Technical documentation"
+    ],
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "Prisma ORM",
+      "PostgreSQL / SQLite",
+      "Tailwind CSS",
+      "Docker",
+      "Stripe Connect"
+    ],
+    "faqs": [
+      {
+        "question": "Can you work with our existing software?",
+        "answer": "We review the available APIs and export formats before recommending an integration or migration plan."
+      }
+    ]
+  }
+]

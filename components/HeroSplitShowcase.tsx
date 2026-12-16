@@ -217,7 +217,7 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
           {/* Right Watermark Stamp */}
           <div className="absolute bottom-6 right-6 font-mono text-[9px] uppercase tracking-[0.2em] font-bold opacity-80">
             <span className="text-[#c8f542] drop-shadow-[0_0_8px_rgba(200,245,66,0.6)]">
-              [ 02 // ELITE PROD ]
+              [ 02 // FINAL DESIGN ]
             </span>
           </div>
         </div>
@@ -248,10 +248,10 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
                 isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'
               }`}
             >
-              ELITE
+              FINISHED
             </span>
             <span className="font-mono text-[8px] uppercase tracking-[0.2em] opacity-80 text-[#c8f542]">
-              60FPS LIVE
+              RENDER
             </span>
           </div>
         </div>
@@ -290,7 +290,7 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
                 ? 'bg-[#0B0C0E]/95 border border-[#c8f542] text-[#c8f542] shadow-[0_0_16px_rgba(200,245,66,0.4)]'
                 : 'bg-white/95 border border-[#121316] text-[#121316] shadow-[0_0_14px_rgba(0,0,0,0.18)]'
             } backdrop-blur-md`}
-            title="Drag or slide to compare General vs Elite"
+            title="Drag to compare the wireframe and finished design"
           >
             {/* Outer pulsating ring */}
             <span
@@ -317,10 +317,10 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
         {/* Razor-Sharp Monospace Labels on Tablet Bottom Bezel */}
         <div className="absolute top-[60.2%] left-[12%] w-[44.5%] flex items-center justify-between pointer-events-none px-2 select-none z-20">
           <span className="font-mono text-[7px] sm:text-[8.5px] lg:text-[9.5px] uppercase tracking-[0.16em] text-[#C2C6CF] font-semibold drop-shadow-sm">
-            SYS_ARCHITECTS
+            FOUR FRONT LAB
           </span>
           <span className="font-mono text-[7px] sm:text-[8.5px] lg:text-[9.5px] uppercase tracking-[0.16em] text-[#C2C6CF] font-semibold drop-shadow-sm">
-            NEXT.JS &amp; FULL-STACK ENG
+            DESIGN &amp; DEVELOPMENT
           </span>
         </div>
       </motion.div>

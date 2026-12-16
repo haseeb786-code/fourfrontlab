@@ -87,10 +87,10 @@ export default function HeroEditorial() {
   })
 
   const paragraphOne =
-    'We are a four-engineer software studio turning ambitious product ideas into fast, reliable digital systems. From custom Next.js applications to production automation — we architect, build, and maintain.'
+    'Four Front Lab is a four-person software studio in Islamabad. We build websites, client portals and tools that automate everyday work.'
 
   const paragraphTwo =
-    'We don’t just ship websites; we engineer systems that compound your business leverage. Every engagement gets senior-level focus, clean execution, and direct partner accountability.'
+    'You work directly with the team writing the code. We agree on scope, timing and cost before development begins.'
 
   return (
     <section
@@ -246,10 +246,10 @@ export default function HeroEditorial() {
             <div>
               <h1 className={`font-editorial text-[clamp(44px,6.2vw,92px)] font-bold leading-[0.98] tracking-[-0.03em] mb-8 select-none ${isDark ? 'text-[#f0ede8]' : 'text-[#121316]'}`}>
                 We build<br />
-                digital<br />
-                products for<br />
+                websites and<br />
+                software for<br />
                 <span className={`font-serif italic font-bold ${isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'}`}>
-                  ambitious
+                  growing
                 </span><br />
                 companies.
               </h1>

@@ -97,19 +97,19 @@ const SERVICE_SPEC_DATA: Record<string, ServiceSpec> = {
   '01': {
     id: '01',
     index: '[01]',
-    meta: '#:17.25 IX • OPNAI • 10',
-    title: 'Kinetic Web Development',
+    meta: 'WEB DESIGN',
+    title: 'Web Development',
     description:
-      'Ultra-fast Next.js web experiences with custom 3D WebGL canvases, fluid animations, and sub-second load times engineered for high conversion.',
+      'We build responsive websites with clear navigation and editing tools so your team can keep content up to date.',
     accentColor: '#a3e635',
     activeGlowClass: 'active-lime',
-    hudMetric: '100/100 VITALS',
+    hudMetric: 'PERFORMANCE',
     telemetryBlocks: [
       {
-        topLeft: '::: /PASS 0012010450',
-        topRight: 'CF 100.00',
-        bottomLeft: 'CANVAS PHYSICS: 60FPS',
-        bottomRight: '100/100 VITALS',
+        topLeft: '::: LAYOUT',
+        topRight: 'WEB',
+        bottomLeft: 'INTERACTION',
+        bottomRight: 'PERFORMANCE',
       },
     ],
     capabilities: [
@@ -118,26 +118,26 @@ const SERVICE_SPEC_DATA: Record<string, ServiceSpec> = {
       '+ Core Web Vitals',
       '+ Headless CMS Integration',
     ],
-    footerTrigger: 'CLICK TO VIEW SPEC',
-    status: 'SPEC_READY',
+    footerTrigger: 'VIEW DETAILS',
+    status: 'SERVICE',
   },
   '02': {
     id: '02',
     index: '[02]',
-    meta: 'PERKLNOVK • BERRTICS • AP',
+    meta: 'WORKFLOWS',
     title: 'Business Automation',
     description:
-      'Eliminate repetitive manual operations by constructing event-driven pipelines, webhook bridges, CRM workflows, and automation that scales.',
+      'We connect forms, inboxes and customer records so your team can follow up without copying data between tools.',
     accentColor: '#a3e635',
     activeGlowClass: 'active-lime',
-    hudMetric: '00ms RETRY',
+    hudMetric: 'RETRY LOGIC',
     telemetryBlocks: [
       {
-        topLeft: '⚡ ROUTE OK +30052761C',
-        topRight: '01 0700:00100:00',
+        topLeft: '⚡ ROUTING',
+        topRight: 'API',
         midNodes: 'WEBHOOK → ROUTER → DB / CRM',
-        bottomLeft: 'DATA: 30.800 00120',
-        bottomRight: '00ms RETRY',
+        bottomLeft: 'DATA FLOW',
+        bottomRight: 'RETRY LOGIC',
       },
     ],
     capabilities: [
@@ -146,8 +146,8 @@ const SERVICE_SPEC_DATA: Record<string, ServiceSpec> = {
       '+ Automated Lead Routing',
       '+ Asynchronous Queues',
     ],
-    footerTrigger: 'CLICK TO VIEW SPEC',
-    status: 'SPEC_READY',
+    footerTrigger: 'VIEW DETAILS',
+    status: 'SERVICE',
   },
   '03': {
     id: '03',
@@ -155,24 +155,24 @@ const SERVICE_SPEC_DATA: Record<string, ServiceSpec> = {
     meta: 'PORTALS • PRISMA • CLOUD',
     title: 'Custom Software & Portals',
     description:
-      'Bespoke client dashboards, internal administrative portals, and scalable cloud systems built with secure relational database schemas.',
+      'Give clients a place to track requests, share documents and see updates. Your team controls who can access each record.',
     accentColor: '#38bdf8',
     activeGlowClass: 'active-cyan',
-    hudMetric: '15ms VITALS',
+    hudMetric: 'ACCESS CONTROL',
     telemetryBlocks: [
       {
         topLeft: 'SERVER /RELATIONS.CORE',
-        topRight: '9 PORTALS + SCEN',
+        topRight: 'ACCOUNTS',
         midNodes: 'ext_database ([PK] tenant_id) → multi-tenant ([FK] RBAC_role) ✓',
         bottomLeft: 'SCHEMAS: NONCRITICAL',
-        bottomRight: 'c1000: RELIABLE',
+        bottomRight: 'DATABASE',
       },
       {
         topLeft: 'DB://CLUSTER-MESH',
-        topRight: '15MS VITALS',
+        topRight: 'ROLES',
         midNodes: 'ext_database ([PK] id) → [3D_CLUSTER_DB] → Portal (Client UI)',
         bottomLeft: 'SCHEMAS: NOMINAL',
-        bottomRight: '15ms VITALS',
+        bottomRight: 'ACCESS CONTROL',
       },
     ],
     capabilities: [
@@ -181,42 +181,42 @@ const SERVICE_SPEC_DATA: Record<string, ServiceSpec> = {
       '+ Multi-Tenant Architecture',
       '+ Real-time Telemetry',
     ],
-    footerTrigger: 'CLICK TO POP UP SPEC',
-    status: 'SPEC_READY',
+    footerTrigger: 'VIEW DETAILS',
+    status: 'SERVICE',
   },
   '04': {
     id: '04',
     index: '[04]',
     meta: 'NEURAL • RAG • LLM',
-    title: 'Enterprise AI Solutions',
+    title: 'AI Tools',
     description:
-      'Domain-grounded AI assistants, automated data extraction agents, and retrieval augmented intelligence strictly isolated on private company data.',
+      'We build tools that search approved documents, summarize information and flag items for a person to review.',
     accentColor: '#a855f7',
     activeGlowClass: 'active-violet',
-    hudMetric: '48ms RUNTIME',
+    hudMetric: 'REVIEW',
     telemetryBlocks: [
       {
         topLeft: 'VECTOR /TEXTEMBED-VLM',
-        topRight: '95504L - 4.2UI',
+        topRight: 'SEARCH',
         midNodes: 'EMBED_DB ⟷ [3D_VECTOR_CONSTELLATION] ⟷ PARSED_DATA',
         bottomLeft: 'PRIVATE EMBEDDINGS_DB',
-        bottomRight: 'SCRAPED DATA',
+        bottomRight: 'SOURCE DATA',
       },
       {
         topLeft: 'NN://GRAPH-LATTICE',
-        topRight: '01 0700: REPOD:00',
-        bottomLeft: 'DATA: 30.800 00120',
-        bottomRight: '48ms RUNTIME',
+        topRight: 'INDEX',
+        bottomLeft: 'DATA FLOW',
+        bottomRight: 'REVIEW',
       },
     ],
     capabilities: [
       '+ Private RAG Pipelines',
       '+ Automated Document Parsing',
       '+ Custom LLM Agents',
-      '+ Zero Data Retention API',
+      '+ Data access controls',
     ],
-    footerTrigger: 'CLICK TO VIEW SPEC',
-    status: 'SPEC_READY',
+    footerTrigger: 'VIEW DETAILS',
+    status: 'SERVICE',
   },
 }
 
@@ -673,7 +673,7 @@ export default function ServicesEditorial() {
           <div ref={headerRef} className="lg:col-span-7">
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-limeAccent font-bold mb-3 flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-limeAccent shadow-[0_0_8px_#a3e635]" />
-              <span>02 // CAPABILITIES &amp; ARCHITECTURE</span>
+              <span>02 // OUR SERVICES</span>
             </div>
 
             <motion.h2
@@ -700,7 +700,7 @@ export default function ServicesEditorial() {
                 }}
                 className="block"
               >
-                Engineered for
+                Software for
               </motion.span>
               <motion.span
                 variants={{
@@ -713,7 +713,7 @@ export default function ServicesEditorial() {
                 }}
                 className="block"
               >
-                performance, not
+                the way
               </motion.span>
               <motion.span
                 variants={{
@@ -727,7 +727,7 @@ export default function ServicesEditorial() {
                 className="inline-block relative group/deco cursor-default"
               >
                 <span className="italic font-serif text-limeAccent drop-shadow-[0_0_24px_rgba(163,230,53,0.4)] transition-all duration-300 group-hover/deco:brightness-110">
-                  decoration.
+                  you work.
                 </span>
                 <motion.span
                   initial={{ scaleX: 0 }}
@@ -741,7 +741,7 @@ export default function ServicesEditorial() {
 
             {/* Body Copy with Interactive Scroll-to-Bold & White Illumination */}
             <ScrollBoldParagraph
-              text="We build production-ready systems that eliminate bottlenecks and scale business revenue. Select any service below to inspect its technical architecture and telemetry."
+              text="Choose a service to see what we can build and how it could fit into your business."
               progress={scrollYProgress}
               startRange={0.02}
               endRange={0.7}
@@ -759,7 +759,7 @@ export default function ServicesEditorial() {
                     : 'text-neutral-400 hover:text-white border border-transparent'
                 }`}
               >
-                01 // 3D Bento Matrix
+                01 // Grid view
               </button>
               <button
                 type="button"
@@ -770,7 +770,7 @@ export default function ServicesEditorial() {
                     : 'text-neutral-400 hover:text-white border border-transparent'
                 }`}
               >
-                02 // Isometric Deck
+                02 // 3D view
               </button>
               <div className="h-4 w-[1px] bg-white/10 mx-0.5 hidden sm:block" />
               <button
@@ -785,7 +785,7 @@ export default function ServicesEditorial() {
                       : 'bg-neutral-500'
                   }`}
                 />
-                <span>Z-Axis Explode</span>
+                <span>Separate layers</span>
               </button>
             </div>
           </div>
@@ -843,7 +843,7 @@ export default function ServicesEditorial() {
             }`}
           >
             {/* ═══════════════════════════════════════════════════════════════════
-                 CARD [01] — Kinetic Web Development (Acid Lime Accent)
+                 CARD [01] — Web Development (Acid Lime Accent)
                  ═══════════════════════════════════════════════════════════════════ */}
             <article
               ref={(el) => {
@@ -866,7 +866,7 @@ export default function ServicesEditorial() {
                 <div className="layer-z-10 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] mb-4">
                   <span className="text-[#8e96a4] flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-limeAccent shadow-[0_0_8px_#a3e635]" />
-                    <span>#:17.25 IX • OPNAI • 10</span>
+                    <span>WEB DESIGN</span>
                   </span>
                   <span className="text-limeAccent font-semibold px-2 py-0.5 rounded bg-limeAccent/10 border border-limeAccent/30">
                     [01]
@@ -885,10 +885,10 @@ export default function ServicesEditorial() {
                   <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.08em] mb-2">
                     <span className="text-[#8e96a4] flex items-center gap-2">
                       <span className="text-neutral-500">:::</span>
-                      <span>/PASS 0012010450</span>
+                      <span>LAYOUT</span>
                     </span>
                     <span className="px-2 py-0.5 rounded bg-limeAccent/15 border border-limeAccent/40 text-limeAccent font-bold">
-                      CF 100.00
+                      WEB
                     </span>
                   </div>
 
@@ -1004,8 +1004,8 @@ export default function ServicesEditorial() {
 
                   {/* Chamber Footer */}
                   <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.08em] pt-1 border-t border-white/[0.05]">
-                    <span className="text-[#7c8492]">CANVAS PHYSICS: 60FPS</span>
-                    <span className="text-limeAccent font-semibold tracking-wider">100/100 VITALS</span>
+                    <span className="text-[#7c8492]">INTERACTION</span>
+                    <span className="text-limeAccent font-semibold tracking-wider">PERFORMANCE</span>
                   </div>
                 </div>
 
@@ -1019,12 +1019,12 @@ export default function ServicesEditorial() {
                     className="inline-block mb-2.5"
                   >
                     <h3 className="card-serif-title text-[26px] sm:text-[29px] text-white transition-all duration-300 group-hover:text-limeAccent group-hover:drop-shadow-[0_0_18px_rgba(163,230,53,0.35)]">
-                      Kinetic Web Development
+                      Web Development
                     </h3>
                     <span className="block h-[1.5px] w-0 bg-limeAccent transition-all duration-300 group-hover:w-full mt-1 opacity-80" />
                   </motion.div>
                   <p className="text-[#8e96a4] text-[14px] sm:text-[14.5px] leading-[1.65] mb-6 font-sans">
-                    Ultra-fast Next.js web experiences with custom 3D WebGL canvases, fluid animations, and sub-second load times engineered for high conversion.
+                    We build responsive websites with clear navigation and editing tools so your team can keep content up to date.
                   </p>
                 </div>
               </div>
@@ -1033,7 +1033,7 @@ export default function ServicesEditorial() {
               <div className="relative z-10 layer-z-10">
                 <div className="border-t border-white/[0.08] pt-4 mb-5">
                   <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#5e6673] mb-3">
-                    {'// DELIVERABLE CAPABILITIES'}
+                    {'// FEATURES'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] text-[#d4dae3]">
                     {SERVICE_SPEC_DATA['01'].capabilities.map((cap, i) => (
@@ -1051,9 +1051,9 @@ export default function ServicesEditorial() {
                 {/* Bottom Spec Trigger Bar */}
                 <div className="border-t border-white/[0.08] pt-3.5 flex items-center justify-between font-mono text-[10px] tracking-[0.12em]">
                   <span className="text-[#8e96a4] group-hover:text-white transition-colors">
-                    CLICK TO VIEW SPEC
+                    VIEW DETAILS
                   </span>
-                  <span className="text-limeAccent font-semibold">SPEC_READY</span>
+                  <span className="text-limeAccent font-semibold">SERVICE</span>
                 </div>
               </div>
             </article>
@@ -1082,7 +1082,7 @@ export default function ServicesEditorial() {
                 <div className="layer-z-10 flex items-center justify-between font-mono text-[11px] tracking-[0.12em] mb-4">
                   <span className="text-[#8e96a4] flex items-center gap-2">
                     <span className="w-1.5 h-1.5 rounded-full bg-limeAccent/60" />
-                    <span>PERKLNOVK • BERRTICS • AP</span>
+                    <span>WORKFLOWS</span>
                   </span>
                   <span className="text-[#8e96a4] group-hover:text-limeAccent font-semibold px-2 py-0.5 rounded bg-white/[0.03] border border-white/10 transition-colors">
                     [02]
@@ -1097,10 +1097,10 @@ export default function ServicesEditorial() {
                   <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.08em] mb-2">
                     <span className="text-[#8e96a4] flex items-center gap-1.5">
                       <span className="text-limeAccent">⚡</span>
-                      <span>ROUTE OK +30052761C</span>
+                      <span>ROUTING</span>
                     </span>
                     <span className="px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/15 text-[#94a3b8]">
-                      01 0700:00100:00
+                      API
                     </span>
                   </div>
 
@@ -1166,8 +1166,8 @@ export default function ServicesEditorial() {
 
                   {/* Viewport Footer */}
                   <div className="relative z-10 flex items-center justify-between font-mono text-[10px] tracking-[0.08em] pt-1 border-t border-white/[0.05]">
-                    <span className="text-[#7c8492]">DATA: 30.800 00120</span>
-                    <span className="text-white font-semibold tracking-wider">00ms RETRY</span>
+                    <span className="text-[#7c8492]">DATA FLOW</span>
+                    <span className="text-white font-semibold tracking-wider">RETRY LOGIC</span>
                   </div>
                 </div>
 
@@ -1186,7 +1186,7 @@ export default function ServicesEditorial() {
                     <span className="block h-[1.5px] w-0 bg-limeAccent transition-all duration-300 group-hover:w-full mt-1 opacity-80" />
                   </motion.div>
                   <p className="text-[#8e96a4] text-[14px] sm:text-[14.5px] leading-[1.65] mb-6 font-sans">
-                    Eliminate repetitive manual operations by constructing event-driven pipelines, webhook bridges, CRM workflows, and automation that scales.
+                    We connect forms, inboxes and customer records so your team can follow up without copying data between tools.
                   </p>
                 </div>
               </div>
@@ -1195,7 +1195,7 @@ export default function ServicesEditorial() {
               <div className="relative z-10 layer-z-10">
                 <div className="border-t border-white/[0.08] pt-4 mb-5">
                   <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#5e6673] mb-3">
-                    {'// DELIVERABLE CAPABILITIES'}
+                    {'// FEATURES'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] text-[#d4dae3]">
                     {SERVICE_SPEC_DATA['02'].capabilities.map((cap, i) => (
@@ -1213,10 +1213,10 @@ export default function ServicesEditorial() {
                 {/* Bottom Spec Trigger Bar */}
                 <div className="border-t border-white/[0.08] pt-3.5 flex items-center justify-between font-mono text-[10px] tracking-[0.12em]">
                   <span className="text-[#8e96a4] group-hover:text-white transition-colors">
-                    CLICK TO VIEW SPEC
+                    VIEW DETAILS
                   </span>
                   <span className="text-[#8e96a4] group-hover:text-limeAccent transition-colors font-semibold">
-                    SPEC_READY
+                    SERVICE
                   </span>
                 </div>
               </div>
@@ -1268,7 +1268,7 @@ export default function ServicesEditorial() {
                       <span>SERVER /RELATIONS.CORE</span>
                     </span>
                     <span className="px-2 py-0.5 rounded bg-cyanAccent/15 border border-cyanAccent/40 text-cyanAccent font-medium">
-                      9 PORTALS + SCEN
+                      ACCOUNTS
                     </span>
                   </div>
 
@@ -1311,13 +1311,13 @@ export default function ServicesEditorial() {
                   {/* Module 3A Footer */}
                   <div className="relative z-10 flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] pt-1 border-t border-white/[0.05]">
                     <span className="text-[#7c8492]">SCHEMAS: NONCRITICAL</span>
-                    <span className="text-cyanAccent font-semibold tracking-wider">c1000: RELIABLE</span>
+                    <span className="text-cyanAccent font-semibold tracking-wider">DATABASE</span>
                   </div>
                 </div>
 
                 {/* Secondary Meta Bar */}
                 <div className="layer-z-10 flex items-center justify-between font-mono text-[10.5px] tracking-[0.12em] mb-2.5 px-1">
-                  <span className="text-[#8e96a4]">#:27.25 IX • D801 • 20</span>
+                  <span className="text-[#8e96a4]">PORTALS</span>
                   <span className="text-[#7c8492]">[01]</span>
                 </div>
 
@@ -1329,7 +1329,7 @@ export default function ServicesEditorial() {
                   <div className="relative z-10 flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] mb-1.5">
                     <span className="text-[#7c8492]">DB://CLUSTER-MESH</span>
                     <span className="px-2 py-0.5 rounded bg-cyanAccent/15 border border-cyanAccent/40 text-cyanAccent font-medium">
-                      15MS VITALS
+                      ROLES
                     </span>
                   </div>
 
@@ -1379,7 +1379,7 @@ export default function ServicesEditorial() {
                   {/* Module 3B Footer */}
                   <div className="relative z-10 flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] pt-1 border-t border-white/[0.05]">
                     <span className="text-[#7c8492]">SCHEMAS: NOMINAL</span>
-                    <span className="text-white font-semibold tracking-wider">15ms VITALS</span>
+                    <span className="text-white font-semibold tracking-wider">ACCESS CONTROL</span>
                   </div>
                 </div>
 
@@ -1398,7 +1398,7 @@ export default function ServicesEditorial() {
                     <span className="block h-[1.5px] w-0 bg-cyanAccent transition-all duration-300 group-hover:w-full mt-1 opacity-80" />
                   </motion.div>
                   <p className="text-[#8e96a4] text-[14px] sm:text-[14.5px] leading-[1.65] mb-6 font-sans">
-                    Bespoke client dashboards, internal administrative portals, and scalable cloud systems built with secure relational database schemas.
+                    Give clients a place to track requests, share documents and see updates. Your team controls who can access each record.
                   </p>
                 </div>
               </div>
@@ -1407,7 +1407,7 @@ export default function ServicesEditorial() {
               <div className="relative z-10 layer-z-10">
                 <div className="border-t border-white/[0.08] pt-4 mb-5">
                   <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#5e6673] mb-3">
-                    {'// DELIVERABLE CAPABILITIES'}
+                    {'// FEATURES'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] text-[#d4dae3]">
                     {SERVICE_SPEC_DATA['03'].capabilities.map((cap, i) => (
@@ -1425,15 +1425,15 @@ export default function ServicesEditorial() {
                 {/* Bottom Spec Trigger Bar */}
                 <div className="border-t border-white/[0.08] pt-3.5 flex items-center justify-between font-mono text-[10px] tracking-[0.12em]">
                   <span className="text-[#8e96a4] group-hover:text-white transition-colors">
-                    CLICK TO POP UP SPEC
+                    VIEW DETAILS
                   </span>
-                  <span className="text-cyanAccent font-semibold">SPEC_READY</span>
+                  <span className="text-cyanAccent font-semibold">SERVICE</span>
                 </div>
               </div>
             </article>
 
             {/* ═══════════════════════════════════════════════════════════════════
-                 CARD [04] — Enterprise AI Solutions (Electric Violet Accent)
+                 CARD [04] — AI Tools (Electric Violet Accent)
                  ═══════════════════════════════════════════════════════════════════ */}
             <article
               ref={(el) => {
@@ -1476,7 +1476,7 @@ export default function ServicesEditorial() {
                       <span>VECTOR /TEXTEMBED-VLM</span>
                     </span>
                     <span className="px-2 py-0.5 rounded bg-violetAccent/15 border border-violetAccent/45 text-[#e9d5ff] font-medium">
-                      95504L - 4.2UI
+                      SEARCH
                     </span>
                   </div>
 
@@ -1524,13 +1524,13 @@ export default function ServicesEditorial() {
                   {/* Module 4A Footer */}
                   <div className="relative z-10 flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] pt-1 border-t border-white/[0.05]">
                     <span className="text-[#c084fc] font-semibold">PRIVATE EMBEDDINGS_DB</span>
-                    <span className="text-[#8e96a4]">SCRAPED DATA</span>
+                    <span className="text-[#8e96a4]">SOURCE DATA</span>
                   </div>
                 </div>
 
                 {/* Secondary Meta Bar */}
                 <div className="layer-z-10 flex items-center justify-between font-mono text-[10.5px] tracking-[0.12em] mb-2.5 px-1">
-                  <span className="text-[#8e96a4]">PERKLNOVK • DARKEDGE • ZP</span>
+                  <span className="text-[#8e96a4]">AI TOOLS</span>
                   <span className="text-[#7c8492]">[03]</span>
                 </div>
 
@@ -1542,7 +1542,7 @@ export default function ServicesEditorial() {
                   <div className="relative z-10 flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] mb-1.5">
                     <span className="text-[#7c8492]">NN://GRAPH-LATTICE</span>
                     <span className="px-2 py-0.5 rounded bg-white/[0.04] border border-white/15 text-[#94a3b8]">
-                      01 0700: REPOD:00
+                      INDEX
                     </span>
                   </div>
 
@@ -1599,8 +1599,8 @@ export default function ServicesEditorial() {
 
                   {/* Module 4B Footer */}
                   <div className="relative z-10 flex items-center justify-between font-mono text-[9.5px] tracking-[0.08em] pt-1 border-t border-white/[0.05]">
-                    <span className="text-[#7c8492]">DATA: 30.800 00120</span>
-                    <span className="text-white font-semibold tracking-wider">48ms RUNTIME</span>
+                    <span className="text-[#7c8492]">DATA FLOW</span>
+                    <span className="text-white font-semibold tracking-wider">REVIEW</span>
                   </div>
                 </div>
 
@@ -1614,12 +1614,12 @@ export default function ServicesEditorial() {
                     className="inline-block mb-2.5"
                   >
                     <h3 className="card-serif-title text-[26px] sm:text-[29px] text-white transition-all duration-300 group-hover:text-violetAccent group-hover:drop-shadow-[0_0_18px_rgba(168,85,247,0.35)]">
-                      Enterprise AI Solutions
+                      AI Tools
                     </h3>
                     <span className="block h-[1.5px] w-0 bg-violetAccent transition-all duration-300 group-hover:w-full mt-1 opacity-80" />
                   </motion.div>
                   <p className="text-[#8e96a4] text-[14px] sm:text-[14.5px] leading-[1.65] mb-6 font-sans">
-                    Domain-grounded AI assistants, automated data extraction agents, and retrieval augmented intelligence strictly isolated on private company data.
+                    We build tools that search approved documents, summarize information and flag items for a person to review.
                   </p>
                 </div>
               </div>
@@ -1628,7 +1628,7 @@ export default function ServicesEditorial() {
               <div className="relative z-10 layer-z-10">
                 <div className="border-t border-white/[0.08] pt-4 mb-5">
                   <div className="font-mono text-[9.5px] tracking-[0.14em] text-[#5e6673] mb-3">
-                    {'// DELIVERABLE CAPABILITIES'}
+                    {'// FEATURES'}
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-4 font-mono text-[11px] text-[#d4dae3]">
                     {SERVICE_SPEC_DATA['04'].capabilities.map((cap, i) => (
@@ -1646,9 +1646,9 @@ export default function ServicesEditorial() {
                 {/* Bottom Spec Trigger Bar */}
                 <div className="border-t border-white/[0.08] pt-3.5 flex items-center justify-between font-mono text-[10px] tracking-[0.12em]">
                   <span className="text-[#8e96a4] group-hover:text-white transition-colors">
-                    CLICK TO VIEW SPEC
+                    VIEW DETAILS
                   </span>
-                  <span className="text-violetAccent font-semibold">SPEC_READY</span>
+                  <span className="text-violetAccent font-semibold">SERVICE</span>
                 </div>
               </div>
             </article>
@@ -1755,7 +1755,7 @@ export default function ServicesEditorial() {
               {/* Deliverable Capabilities */}
               <div className="border-t border-white/10 pt-4">
                 <div className="font-mono text-[10px] tracking-[0.14em] text-neutral-500 mb-3">
-                  {'// DELIVERABLE CAPABILITIES'}
+                  {'// FEATURES'}
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 font-mono text-xs text-neutral-200">
                   {modalSpec.capabilities.map((cap, idx) => (

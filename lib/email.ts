@@ -1,5 +1,5 @@
 // Email notification utility for new business inquiries
-// Supports Resend, Webhook, and SMTP-compatible endpoints
+// Supports Resend, webhook notifications
 // Falls back gracefully without blocking database persistence
 
 export interface LeadNotificationPayload {
@@ -13,14 +13,39 @@ export interface LeadNotificationPayload {
   message: string
 }
 
-export async function sendLeadNotification(lead: LeadNotificationPayload): Promise<{
+export async function sendLeadNotification(lead: LeadNotificationPayload, inquiryId: string): Promise<{
   success: boolean
   provider?: string
   error?: string
 }> {
   const notificationWebhook = process.env.LEAD_NOTIFICATION_WEBHOOK
   const resendApiKey = process.env.RESEND_API_KEY
-  const notifyEmail = process.env.NOTIFICATION_RECIPIENT_EMAIL
+  const notifyEmail = process.env.NOTIFICATION_RECIPIENT_EMAIL?.trim()
+
+  // Send only a reference to the private dashboard. Never forward the lead payload.
+  const endpoint = process.env.APPS_SCRIPT_URL?.trim()
+  if (endpoint) {
+    const token = process.env.APPS_SCRIPT_TOKEN?.trim()
+    try {
+      const url = new URL(endpoint)
+      if (!token || url.origin !== 'https://script.google.com' || !url.pathname.startsWith('/macros/s/') || !url.pathname.endsWith('/exec')) {
+        throw new Error('Invalid alert configuration')
+      }
+      const response = await fetch(url, {
+        method: 'POST',
+        signal: AbortSignal.timeout(15000),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token, ref: inquiryId.slice(-8) }),
+      })
+      if (response.ok && (await response.json()).ok === true) {
+        return { success: true, provider: 'apps-script' }
+      }
+    } catch {
+      // Do not log tokens, redirect URLs or response content.
+    }
+    console.error('Apps Script delivery unconfirmed for inquiry', inquiryId.slice(-8))
+    return { success: false, error: 'Lead saved. Alert delivery unconfirmed.' }
+  }
 
   // 1. Webhook Notification (e.g. Slack / Discord / Zapier)
   if (notificationWebhook) {
@@ -54,20 +79,16 @@ export async function sendLeadNotification(lead: LeadNotificationPayload): Promi
           Authorization: `Bearer ${resendApiKey}`,
         },
         body: JSON.stringify({
-          from: 'Four Front Lab <notifications@fourfrontlab.tech>',
+          from: 'Four Front Lab <notifications@alerts.fourfrontlab.tech>',
           to: [notifyEmail],
-          subject: `⚡ New Project Inquiry: ${lead.name} (${lead.service || 'General'})`,
+          subject: 'New project inquiry | Four Front Lab #' + inquiryId.slice(-8),
           text: [
-            'New project inquiry',
-            'Name: ' + lead.name,
-            'Email: ' + lead.email,
-            'Phone: ' + (lead.phone || 'Not provided'),
-            'Company: ' + (lead.company || 'Not provided'),
-            'Service: ' + (lead.service || 'General Inquiry'),
-            'Budget: ' + (lead.budget || 'Not specified'),
-            'Timeline: ' + (lead.timeline || 'Not specified'),
+            'A new inquiry is ready for review.',
             '',
-            lead.message,
+            'Open the admin dashboard to view the message and contact details.',
+            'https://fourfrontlab.tech/admin/inquiries',
+            '',
+            'Sign in with your Four Front Lab admin account.',
           ].join('\n'),
         }),
       })
@@ -75,14 +96,15 @@ export async function sendLeadNotification(lead: LeadNotificationPayload): Promi
       if (response.ok) {
         return { success: true, provider: 'resend' }
       }
-    } catch (err: any) {
-      console.error('[Notification Error - Resend]:', err?.message || err)
+      console.error('Resend rejected a lead alert', response.status)
+    } catch {
+      console.error('Lead alert request failed')
     }
   }
 
   // Graceful fallback: lead is safely stored in database
   return {
     success: false,
-    error: 'External email service not configured. Lead successfully persisted in CRM database.',
+    error: 'Lead saved. Notification not sent.',
   }
 }

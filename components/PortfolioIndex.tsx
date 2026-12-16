@@ -64,13 +64,13 @@ export default function PortfolioIndex({ projects, categories }: {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16 text-center">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/20 mb-6">
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Case Studies & Production Implementations</span>
+            <span>Portfolio</span>
           </div>
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6">
-            Engineered For <span className="text-gradient-cyan">Measurable Impact</span>
+            Selected <span className="text-gradient-cyan">projects</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Explore our portfolio of high-performance web platforms, autonomous automation pipelines, and custom AI systems delivered for forward-thinking enterprises.
+            Explore examples of web applications, automation and AI tools. Concept projects illustrate possible approaches and outcomes.
           </p>
         </div>
 
@@ -112,7 +112,7 @@ export default function PortfolioIndex({ projects, categories }: {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           {filteredProjects.length === 0 ? (
             <div className="text-center py-20 bg-[#0b0f19] rounded-3xl border border-white/5">
-              <p className="text-base text-slate-400">No case studies found matching your criteria.</p>
+              <p className="text-base text-slate-400">No projects match this filter.</p>
               <button
                 onClick={() => {
                   setSelectedCategory('all')
@@ -181,6 +181,7 @@ export default function PortfolioIndex({ projects, categories }: {
                         {/* Results Strip */}
                         {Object.entries(parsedResults).length > 0 && (
                           <div className="p-3.5 rounded-xl bg-white/5 border border-white/5 mb-6 space-y-1.5">
+                            <p className="text-xs text-slate-400 mb-2">Illustrative figures</p>
                             {Object.entries(parsedResults).slice(0, 2).map(([k, v]) => (
                               <div key={k} className="flex items-center justify-between text-xs">
                                 <span className="text-slate-400">{k}:</span>
@@ -209,7 +210,7 @@ export default function PortfolioIndex({ projects, categories }: {
                         href={`/portfolio/${proj.slug}`}
                         className="inline-flex items-center justify-between w-full min-h-[44px] py-3 px-4 rounded-xl text-xs font-bold bg-white/5 hover:bg-brand-cyan hover:text-black text-slate-200 border border-white/10 transition-all"
                       >
-                        <span>Read In-Depth Case Study</span>
+                        <span>View project</span>
                         <ArrowRight className="w-3.5 h-3.5" />
                       </a>
                     </div>

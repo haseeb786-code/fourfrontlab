@@ -314,16 +314,16 @@ export default function PortfolioEditorial({ projects }: { projects: CmsProject[
               isDark ? 'text-[#f5f5f0]' : 'text-[#0F172A]'
             }`}
           >
-            Proven platforms.
+            A closer look
             <br />
-            Engineered to scale.
+            at our work.
           </h2>
           <p
             className={`text-base sm:text-lg leading-[1.7] max-w-2xl transition-colors ${
               isDark ? 'text-[#9CA3AF]' : 'text-[#475569]'
             }`}
           >
-            An elite index of high-performance production systems, engineered with obsessive attention to latency, architecture, and pristine, scalable code.
+            Explore project examples from finance, healthcare, logistics and retail. See the design decisions and technology behind each one.
           </p>
         </div>
 

@@ -36,46 +36,46 @@ export default function AboutPage() {
   const fronts = [
     {
       step: '01',
-      title: 'Discovery & Strategic Deconstruction',
-      desc: 'We do not sell generic services. We start by interrogating your actual operational bottleneck, unit economics, and competitive moat to design an exact technical blueprint.',
+      title: 'Understanding the problem',
+      desc: 'We ask how your team works, where delays occur and what a useful outcome would look like.',
       icon: Compass,
     },
     {
       step: '02',
-      title: 'Modern Software Engineering',
-      desc: 'Zero bloated templates or fragile page builders. Every experience is engineered with Next.js, TypeScript, custom 3D WebGL, and scalable relational schemas built for sub-second speeds.',
+      title: 'Design and development',
+      desc: 'We map the main tasks, build the screens and test the software on the devices your audience uses.',
       icon: Code2,
     },
     {
       step: '03',
-      title: 'Autonomous Automation & AI',
-      desc: 'We eradicate manual friction by constructing fault-tolerant event queues, ERP/CRM bridges, and domain-grounded AI copilots that operate securely on your private company data.',
+      title: 'Connecting your tools',
+      desc: 'We connect existing systems and look for repetitive tasks that can be automated with appropriate oversight.',
       icon: Cpu,
     },
     {
       step: '04',
-      title: 'Conversion Architecture & Scale',
-      desc: 'A digital system is only successful when it moves the business forward. We engineer programmatic SEO pipelines, high-converting checkout funnels, and real-time telemetry.',
+      title: 'Launch and review',
+      desc: 'We test key journeys, from signing up to placing an order, and agree on what to measure after launch.',
       icon: TrendingUp,
     },
   ]
 
   const principles = [
     {
-      title: 'Real Problems, Not Generic Technology',
-      desc: 'We never suggest AI or 3D because it is trendy. We implement modern technologies exclusively when they create measurable operational leverage and defensible revenue.',
+      title: 'Practical choices',
+      desc: 'We explain the trade-offs between a simpler solution and a more complex build.',
     },
     {
-      title: 'Sub-Second Performance as a Standard',
-      desc: 'Speed is not a cosmetic feature—it directly dictates search rankings, bounce rates, and checkout conversion. Every platform we deploy targets sub-second Core Web Vitals.',
+      title: 'Performance',
+      desc: 'We test key pages for loading speed, responsiveness and layout stability.',
     },
     {
-      title: 'Complete IP Ownership',
-      desc: 'When we build for you, you own the asset completely. Full source code, database architectures, and deployment pipelines are transferred without recurring per-seat agency licensing fees.',
+      title: 'Clear ownership',
+      desc: 'We discuss source code, licenses, hosting costs and handover arrangements before work begins.',
     },
     {
-      title: 'Enterprise Data Isolation',
-      desc: 'Your business intelligence and customer records remain strictly isolated. We enforce zero-data-retention inference APIs and self-hosted vector infrastructure.',
+      title: 'Data handling',
+      desc: 'We discuss what information the system needs, who can access it and how long it should be kept.',
     },
   ]
 
@@ -84,28 +84,28 @@ export default function AboutPage() {
       name: 'M. Taha Nadeem',
       role: 'Frontend & Interactive Systems',
       university: 'CUST — Capital University of Science and Technology, Islamabad',
-      bio: 'Architecting responsive Next.js App Router interfaces, interactive 3D WebGL experiences, and sub-second frontend performance.',
+      bio: 'Builds responsive websites and interactive features for mobile and desktop.',
       initials: 'TN',
     },
     {
       name: 'Abdul Haseeb',
       role: 'Backend & Data Architecture',
       university: 'CUST — Capital University of Science and Technology, Islamabad',
-      bio: 'Designing resilient PostgreSQL schemas, FastAPI services, Dockerized deployments, and fault-tolerant automation pipelines.',
+      bio: 'Connects databases, applications and business tools through APIs and automated workflows.',
       initials: 'AH',
     },
     {
       name: 'Syed Haseeb Badshah',
       role: 'UX/UI & Design Systems',
       university: 'CUST — Capital University of Science and Technology, Islamabad',
-      bio: 'Crafting intuitive user interfaces, cohesive design systems, and conversion-focused product flows.',
+      bio: 'Designs clear navigation, accessible interfaces and reusable components.',
       initials: 'SB',
     },
     {
       name: 'Raja Mustafa',
       role: 'Product Strategy & Growth',
       university: 'CUST — Capital University of Science and Technology, Islamabad',
-      bio: 'Aligning technical execution with business goals through product positioning, analytics, and growth engineering.',
+      bio: 'Helps teams define their audience and track the results of product changes.',
       initials: 'RM',
     },
   ]
@@ -128,11 +128,11 @@ export default function AboutPage() {
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-white max-w-4xl leading-[1.1] mb-8">
-            We Engineer Digital Systems That Move Businesses Forward.
+            A software studio in Islamabad
           </h1>
 
           <p className="text-lg md:text-xl text-[#94A3B8] max-w-3xl leading-relaxed mb-10">
-            We are a four-engineer software studio turning ambitious product ideas into fast, reliable digital systems. From custom Next.js applications to production automation — we architect, build, and maintain. Every engagement gets direct partner focus, clean execution, and long-term accountability.
+            We are four partners based in Islamabad, Pakistan. We design, build and maintain websites and business software. You work directly with our team from the first conversation through launch.
           </p>
 
           <div className="flex flex-wrap items-center gap-4">
@@ -157,7 +157,7 @@ export default function AboutPage() {
             <span className="text-xs font-mono text-[#22D3EE] tracking-widest uppercase">Our Methodology</span>
             <h2 className="text-3xl font-bold text-white mt-2">The Four Fronts Framework</h2>
             <p className="text-[#94A3B8] text-sm md:text-base mt-2 max-w-2xl">
-              Every system we engineer progresses through four tightly integrated disciplines to guarantee operational impact.
+              Our process connects design, development, automation and ongoing support.
             </p>
           </div>
 
@@ -256,10 +256,10 @@ export default function AboutPage() {
         {/* Call to Action */}
         <section className="max-w-4xl mx-auto px-6 py-16 text-center">
           <h2 className="text-3xl md:text-4xl font-extrabold text-white mb-4">
-            Ready to Deconstruct Your Next Digital Challenge?
+            What would you like to build?
           </h2>
           <p className="text-[#94A3B8] max-w-xl mx-auto mb-8 text-sm md:text-base">
-            Book an introductory architecture consultation directly with our engineering leads. No sales pitches—just practical technical solutions.
+            Tell us about your goals and any constraints. We’ll help you decide where to start.
           </p>
           <Link
             href="/contact"

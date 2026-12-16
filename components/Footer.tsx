@@ -247,7 +247,7 @@ export default function Footer() {
                 }`}
               >
                 <span className={`font-mono text-xs uppercase tracking-[0.18em] font-bold ${isDark ? 'text-[#f0ede8]' : 'text-[#121316]'}`}>
-                  DIRECT DISPATCH
+                  CONTACT US
                 </span>
                 <span
                   className={`flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded border font-bold ${
@@ -257,13 +257,13 @@ export default function Footer() {
                   }`}
                 >
                   <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${isDark ? 'bg-[#c8f542]' : 'bg-[#687D3B]'}`} />
-                  ONLINE
+                  EMAIL OR WHATSAPP
                 </span>
               </div>
 
               {/* Description */}
               <p className={`text-[13px] leading-[1.65] font-normal mb-5 ${isDark ? 'text-[#9DA1A8]' : 'text-[#454950]'}`}>
-                We engineer digital flagships and autonomous software for ambitious teams worldwide.
+                Websites, custom software and automation for growing teams.
               </p>
             </div>
 
@@ -365,7 +365,7 @@ export default function Footer() {
                   SITE NAVIGATION
                 </span>
                 <span className={`font-mono text-[10px] uppercase tracking-wider font-semibold ${isDark ? 'text-[#8E929A]' : 'text-[#767A82]'}`}>
-                  [ 04 ROUTES ]
+                  [ MENU ]
                 </span>
               </div>
 
@@ -373,8 +373,8 @@ export default function Footer() {
               <div className="space-y-2">
                 {[
                   { num: '01', name: 'Selected Work', href: '/#work' },
-                  { num: '02', name: 'Capabilities & Stack', href: '/#services' },
-                  { num: '03', name: 'Collective Spec', href: '/#about' },
+                  { num: '02', name: 'Services', href: '/#services' },
+                  { num: '03', name: 'Our team', href: '/#about' },
                   { num: '04', name: 'Start a Project', href: '/#contact' },
                 ].map((route) => (
                   <Link
@@ -511,7 +511,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* ─── CARD 4: STUDIO TELEMETRY ─── */}
+          {/* ─── CARD 4: OUR STUDIO ─── */}
           <div
             className={`rounded-2xl backdrop-blur-md p-5 sm:p-6 flex flex-col justify-between transition-all duration-300 ${
               isDark
@@ -527,7 +527,7 @@ export default function Footer() {
                 }`}
               >
                 <span className={`font-mono text-xs uppercase tracking-[0.18em] font-bold ${isDark ? 'text-[#f0ede8]' : 'text-[#121316]'}`}>
-                  STUDIO TELEMETRY
+                  OUR STUDIO
                 </span>
                 <span className={`font-mono text-[10px] uppercase tracking-wider font-semibold ${isDark ? 'text-[#8E929A]' : 'text-[#767A82]'}`}>
                   [ ISB ]
@@ -562,18 +562,18 @@ export default function Footer() {
                 <div className="flex items-center justify-between font-mono text-[10.5px]">
                   <span className={`flex items-center gap-1.5 font-semibold ${isDark ? 'text-[#8E929A]' : 'text-[#555860]'}`}>
                     <ShieldCheck className="w-3.5 h-3.5" />
-                    IP OWNERSHIP:
+                    TIME ZONE:
                   </span>
-                  <span className={`font-bold ${isDark ? 'text-[#f0ede8]' : 'text-[#121316]'}`}>100% CLIENT</span>
+                  <span className={`font-bold ${isDark ? 'text-[#f0ede8]' : 'text-[#121316]'}`}>UTC+5</span>
                 </div>
 
                 {/* Pipeline */}
                 <div className="flex items-center justify-between font-mono text-[10.5px]">
                   <span className={`flex items-center gap-1.5 font-semibold ${isDark ? 'text-[#8E929A]' : 'text-[#555860]'}`}>
                     <Globe className="w-3.5 h-3.5" />
-                    PIPELINE:
+                    COUNTRY:
                   </span>
-                  <span className={`font-bold ${isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'}`}>OPEN FOR Q4</span>
+                  <span className={`font-bold ${isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'}`}>PAKISTAN</span>
                 </div>
               </div>
             </div>
@@ -588,7 +588,7 @@ export default function Footer() {
             isDark ? 'border-[#222730] text-[#8E929A]' : 'border-[#D4D7D1] text-[#555860]'
           }`}
         >
-          <p>© {currentYear} Four Front Lab. Engineered with Next.js 14.</p>
+          <p>© {currentYear} Four Front Lab. All rights reserved.</p>
           <div className="flex items-center gap-6">
             <Link href="/privacy" className={`transition-colors ${isDark ? 'hover:text-white' : 'hover:text-[#121316]'}`}>
               Privacy Policy

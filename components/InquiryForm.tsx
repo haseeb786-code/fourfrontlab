@@ -18,6 +18,7 @@ const serviceOptions = [
 ]
 
 const budgetOptions = [
+  'Not sure yet',
   'Under $10,000',
   '$10,000 - $25,000',
   '$25,000 - $50,000',
@@ -41,8 +42,8 @@ export default function InquiryForm({
     phone: '',
     company: '',
     service: initialService,
-    budget: '$10,000 - $25,000',
-    timeline: '1 - 2 Months',
+    budget: 'Not sure yet',
+    timeline: 'Flexible / Planning',
     message: '',
   })
 
@@ -110,10 +111,10 @@ export default function InquiryForm({
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <h3 className="text-2xl font-bold text-white mb-2">
-          Inquiry Successfully Dispatched!
+          Thanks for getting in touch.
         </h3>
         <p className="text-slate-300 text-sm max-w-md mx-auto mb-8 leading-relaxed">
-          Thank you, <span className="text-brand-cyan font-medium">{formData.name}</span>. Our lead architects have received your requirements and will review feasibility within 4 hours.
+          Thank you, <span className="text-brand-cyan font-medium">{formData.name}</span>. We received your inquiry. Our team will review the details and follow up by email.
         </p>
 
         <div className="p-5 rounded-2xl bg-white/5 border border-white/10 max-w-md mx-auto mb-8 text-left">
@@ -135,7 +136,7 @@ export default function InquiryForm({
             className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-emerald-500 to-teal-400 text-black shadow-lg shadow-emerald-500/20 hover:scale-105 transition-all"
           >
             <MessageSquare className="w-4 h-4" />
-            Fast-Track on WhatsApp
+            Continue on WhatsApp
           </a>
           <button
             onClick={() => {
@@ -146,8 +147,8 @@ export default function InquiryForm({
                 phone: '',
                 company: '',
                 service: initialService,
-                budget: '$10,000 - $25,000',
-                timeline: '1 - 2 Months',
+                budget: 'Not sure yet',
+                timeline: 'Flexible / Planning',
                 message: '',
               })
             }}
@@ -259,7 +260,7 @@ export default function InquiryForm({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="inquiry-budget" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
-            Target Investment Range
+            Estimated budget (USD)
           </label>
           <select
             id="inquiry-budget"
@@ -296,7 +297,7 @@ export default function InquiryForm({
       {/* Project Description Message */}
       <div>
         <label htmlFor="inquiry-message" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
-          Project Goals & System Requirements *
+          Project details *
         </label>
         <textarea
           required
@@ -304,7 +305,7 @@ export default function InquiryForm({
           id="inquiry-message"
           value={formData.message}
           onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-          placeholder="Describe your current bottleneck, desired features, integrations, or specific 3D/AI capabilities you need..."
+          placeholder="What would you like to build or improve? Who will use it?"
           className="w-full px-4 py-3 rounded-xl bg-[#090d15] border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-brand-cyan focus:ring-1 focus:ring-brand-cyan transition-all text-sm resize-none"
         />
       </div>
@@ -318,18 +319,18 @@ export default function InquiryForm({
         {loading ? (
           <>
             <span className="w-5 h-5 border-2 border-black border-t-transparent rounded-full animate-spin"></span>
-            <span>Encrypting & Dispatching...</span>
+            <span>Sending…</span>
           </>
         ) : (
           <>
-            <span>Submit Project Architecture Request</span>
+            <span>Send inquiry</span>
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
           </>
         )}
       </button>
 
       <p className="text-center text-xs text-slate-500">
-        Strict NDA guaranteed. We never outsource client projects or compromise proprietary code.
+        We use these details to respond to your inquiry. Please leave out passwords and confidential information.
       </p>
     </form>
   )

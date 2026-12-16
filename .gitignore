@@ -46,3 +46,6 @@ render-video/
 /prisma/test-*.db
 /prisma/schema.postgresql.prisma
 /.audit-npm-cache/
+
+.env*
+!.env.example
