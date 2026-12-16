@@ -1,320 +1,52 @@
 'use client'
 
-import LiveWorkCard, { hasLivePreview } from './LiveWorkCard'
-import React, { useRef } from 'react'
-import Image from 'next/image'
+import React from 'react'
 import Link from 'next/link'
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-  useMotionTemplate,
-} from 'framer-motion'
-import { ArrowUpRight } from 'lucide-react'
-import { useTheme } from './ThemeProvider'
+import { ArrowRight } from 'lucide-react'
+import LiveWorkCard from './LiveWorkCard'
 
-type CmsProject = Pick<import('@prisma/client').Project,
-  'title' | 'slug' | 'client' | 'industry' | 'coverImage' | 'liveUrl' | 'overview' | 'createdAt'>
-
-interface Project {
-  num: string
-  title: string
-  slug: string
-  client: string
-  scope: string
-  year: string
-  image: string
-}
-
-
-// ─────────────────────────────────────────────────────────────────────────────
-// 3D MAGNETIC PARALLAX CARD WITH SPOTLIGHT & LASER SCANLINE
-// ─────────────────────────────────────────────────────────────────────────────
-
-function ProjectCard({ project, isDark }: { project: Project; isDark: boolean }) {
-  const reduceMotion = useReducedMotion()
-  const cardRef = useRef<HTMLDivElement>(null)
-
-  // 3D tilt motion values
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-
-  // Dynamic cursor radial spotlight coords
-  const spotlightX = useMotionValue(-500)
-  const spotlightY = useMotionValue(-500)
-
-  const springConfig = { damping: 22, stiffness: 140 }
-  const rotateX = useSpring(useTransform(y, [-0.5, 0.5], [3.5, -3.5]), springConfig)
-  const rotateY = useSpring(useTransform(x, [-0.5, 0.5], [-3.5, 3.5]), springConfig)
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (reduceMotion || !cardRef.current) return
-    const rect = cardRef.current.getBoundingClientRect()
-    const mouseX = e.clientX - rect.left
-    const mouseY = e.clientY - rect.top
-
-    x.set(mouseX / rect.width - 0.5)
-    y.set(mouseY / rect.height - 0.5)
-
-    spotlightX.set(mouseX)
-    spotlightY.set(mouseY)
-  }
-
-  const handleMouseLeave = () => {
-    x.set(0)
-    y.set(0)
-  }
-
-  const spotlightBg = useMotionTemplate`radial-gradient(420px circle at ${spotlightX}px ${spotlightY}px, ${
-    isDark ? 'rgba(200, 245, 66, 0.12)' : 'rgba(18, 19, 22, 0.05)'
-  }, transparent 75%)`
-
-  return (
-    <Link href={`/portfolio/${project.slug}`} className="block group">
-      <motion.div
-        ref={cardRef}
-        onMouseMove={handleMouseMove}
-        onMouseLeave={handleMouseLeave}
-        style={{
-          rotateX,
-          rotateY,
-          transformStyle: 'preserve-3d',
-        }}
-        className={`relative flex flex-col justify-between border rounded-2xl overflow-hidden transition-all duration-400 select-none cursor-pointer ${
-          isDark
-            ? 'border-[#262626] bg-[#0c0d12] shadow-[0_20px_50px_rgba(0,0,0,0.6)] group-hover:border-[#c8f542]/70 group-hover:shadow-[0_24px_60px_rgba(0,0,0,0.8)]'
-            : 'border-[#E2E8F0] bg-[#FFFFFF] shadow-[0_12px_36px_rgba(0,0,0,0.06)] group-hover:border-[#0F172A] group-hover:shadow-[0_24px_50px_rgba(15,23,42,0.14)]'
-        }`}
-      >
-        {/* Dynamic Cursor Spotlight Overlay */}
-        <motion.div
-          className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-400 z-20"
-          style={{ background: spotlightBg }}
-        />
-
-        {/* ─── IMAGE SHOWCASE AREA (Clear, Bright & Visible) ─── */}
-        <div
-          className={`relative w-full h-[280px] sm:h-[340px] overflow-hidden ${
-            isDark ? 'bg-[#080808]' : 'bg-[#F8FAFC]'
-          }`}
-        >
-          {/* Main Showcase Image - 100% visible, crystal-clear 2K asset */}
-          <Image
-            src={project.image}
-            alt={project.title}
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            className="object-cover object-center brightness-[1.0] contrast-[1.02] transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-          />
-
-          {/* Laser Scanline Sweep on Card Hover */}
-          <div
-            className={`absolute inset-x-0 h-24 pointer-events-none -translate-y-full group-hover:translate-y-[450px] transition-transform duration-1000 ease-in-out opacity-0 group-hover:opacity-100 ${
-              isDark
-                ? 'bg-gradient-to-b from-transparent via-[#c8f542]/25 to-transparent'
-                : 'bg-gradient-to-b from-transparent via-[#0F172A]/10 to-transparent'
-            }`}
-          />
-
-          {/* Top-Left Telemetry Tag with Live Beacon */}
-          <div
-            className={`absolute top-4 left-4 z-10 flex items-center gap-2 px-3 py-1.5 rounded-full backdrop-blur-md transition-colors ${
-              isDark
-                ? 'border border-[#262626] bg-[#0c0d12]/95 group-hover:border-[#c8f542]/50'
-                : 'border border-[#CBD5E1] bg-[#FFFFFF]/95 group-hover:border-[#0F172A] shadow-xs'
-            }`}
-          >
-            <span className="relative flex h-2 w-2">
-              <span
-                className={`animate-ping absolute inline-flex h-full w-full rounded-full opacity-75 ${
-                  isDark ? 'bg-[#c8f542]' : 'bg-[#10b981]'
-                }`}
-              />
-              <span
-                className={`relative inline-flex rounded-full h-2 w-2 ${
-                  isDark ? 'bg-[#c8f542]' : 'bg-[#10b981]'
-                }`}
-              />
-            </span>
-            <span
-              className={`font-mono text-[10px] uppercase tracking-wider transition-colors font-bold ${
-                isDark
-                  ? 'text-[#D1D5DB] group-hover:text-white'
-                  : 'text-[#1F2937] group-hover:text-black'
-              }`}
-            >
-              {project.scope}
-            </span>
-          </div>
-
-          {/* Top-Right CTA Square Button matching blueprint mockup */}
-          <div className="absolute top-4 right-4 z-10">
-            <div
-              className={`flex items-center justify-center w-8 h-8 rounded-md transition-all duration-300 ${
-                isDark
-                  ? 'bg-[#0c0d12]/95 border border-[#262626] text-[#c8f542] group-hover:border-[#c8f542] group-hover:shadow-[0_0_12px_rgba(200,245,66,0.35)]'
-                  : 'bg-[#0F172A] text-white group-hover:bg-black shadow-xs'
-              }`}
-            >
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
-          </div>
-        </div>
-
-        {/* ─── METADATA CONTAINER (High Contrast & Clear Visibility) ─── */}
-        <div
-          className={`p-6 sm:p-8 flex flex-col justify-between flex-1 border-t transition-colors ${
-            isDark
-              ? 'bg-[#0c0d12] border-[#262626]'
-              : 'bg-[#FFFFFF] border-[#E2E8F0]'
-          }`}
-        >
-          <div>
-            {/* Top Index & Year Row */}
-            <div
-              className={`flex items-center justify-between font-mono text-[11px] tracking-widest uppercase mb-3 ${
-                isDark ? 'text-[#9CA3AF]' : 'text-[#64748B]'
-              }`}
-            >
-              <span className={`font-semibold ${isDark ? 'group-hover:text-white' : 'group-hover:text-[#0F172A]'}`}>
-                [{project.num}] {project.client}
-              </span>
-              <span
-                className={`transition-colors font-bold font-mono ${
-                  isDark
-                    ? 'text-[#c8f542]'
-                    : 'text-[#0F172A]'
-                }`}
-              >
-                {project.year}
-              </span>
-            </div>
-
-            {/* Project Title - High Legibility */}
-            <h3
-              className={`font-editorial text-2xl sm:text-3xl font-medium mb-2.5 transition-colors ${
-                isDark
-                  ? 'text-white'
-                  : 'text-[#0F172A]'
-              }`}
-            >
-              {project.title}
-            </h3>
-
-            {/* Scope of Work Description */}
-            <p
-              className={`text-sm leading-relaxed mb-6 transition-colors ${
-                isDark
-                  ? 'text-[#9CA3AF] group-hover:text-[#E5E7EB]'
-                  : 'text-[#475569] group-hover:text-[#1E293B]'
-              }`}
-            >
-              {project.scope}
-            </p>
-          </div>
-
-          <span className="inline-block mt-4 underline underline-offset-4">View project</span>
-        </div>
-      </motion.div>
-    </Link>
-  )
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// MAIN SECTION: PortfolioEditorial ("Proven platforms. Built to scale.")
-// ─────────────────────────────────────────────────────────────────────────────
+type CmsProject = Pick<
+  import('@prisma/client').Project,
+  'title' | 'slug' | 'client' | 'industry' | 'coverImage' | 'liveUrl' | 'overview' | 'createdAt'
+>
 
 export default function PortfolioEditorial({ projects }: { projects: CmsProject[] }) {
-  const { theme, mounted } = useTheme()
-
-
-  const isDark = mounted ? theme === 'dark' : false
-
   return (
     <section
       id="work"
-      className={`relative w-full py-28 sm:py-36 px-6 lg:px-10 border-b select-none transition-colors duration-300 overflow-hidden ${
-        isDark
-          ? 'bg-[#080808] text-[#f5f5f0] border-[#1f1f1f]'
-          : 'bg-[#F8F9FA] text-[#0F172A] border-[#E2E8F0]'
-      }`}
+      aria-labelledby="work-heading"
+      className="relative w-full py-20 sm:py-28 px-5 sm:px-10 border-b border-[var(--dm-border)] bg-[var(--dm-bg)] text-[var(--dm-text)] transition-colors duration-300"
     >
-      {/* ─────────────────────────────────────────────────────────────────────
-          BACKGROUND: Professional architectural software engineering blueprints.
-          Light mode: Perimeter CAD blueprint drafting schematics & precision grid.
-          Dark mode: Deep obsidian chassis with subtle telemetry circuitry.
-          The center area is kept 100% clean & clear for perfect foreground readability.
-      ───────────────────────────────────────────────────────────────────── */}
-      {!isDark && (
-        <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden bg-[#F8F9FA]">
-          {/* Subtle Perimeter Architectural CAD Blueprint Schematics in crisp 2K */}
-          <Image
-            src="/images/portfolio-blueprint-light.jpg"
-            alt="Four Front Lab Architectural Software Engineering Blueprint"
-            fill
-            sizes="100vw"
-            className="object-cover object-top pointer-events-none opacity-85 transition-opacity duration-700"
-          />
-          {/* Bottom Blending Wash */}
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#F8F9FA] to-transparent pointer-events-none" />
-        </div>
-      )}
+      <div className="max-w-7xl mx-auto">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-[var(--dm-accent)] mb-3">
+              Selected Work
+            </p>
+            <h2
+              id="work-heading"
+              className="font-editorial text-4xl sm:text-6xl tracking-tight leading-[1.08]"
+            >
+              A closer look at our work
+            </h2>
+            <p className="mt-4 text-base sm:text-lg text-[var(--dm-text-muted)] leading-relaxed">
+              Visit live websites we have launched for clients, or explore sample online stores and business dashboards showing how we solve everyday workflow problems.
+            </p>
+          </div>
 
-      {isDark && (
-        <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden bg-[#080808]">
-          {/* Dedicated Dark Mode High-Tech Infrastructure Chassis with Wave, Radar, and Grid in crisp 2K */}
-          <Image
-            src="/images/portfolio-blueprint-dark.jpg"
-            alt="Four Front Lab Architectural High-Tech Infrastructure Chassis"
-            fill
-            sizes="100vw"
-            className="object-cover object-top pointer-events-none opacity-95 transition-opacity duration-700"
-          />
-          {/* Subtle Bottom Section Blend Wash */}
-          <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#080808] to-transparent pointer-events-none" />
-        </div>
-      )}
-
-      {/* ─────────────────────────────────────────────────────────────────────
-          CONTENT CONTAINER (Relative z-10 for absolute foreground clarity)
-      ───────────────────────────────────────────────────────────────────── */}
-      <div className="relative z-10 max-w-[1240px] mx-auto">
-        {/* Section Headline & Description matching exact design in screenshot */}
-        <div className="max-w-3xl mb-16 sm:mb-20">
-          <h2
-            className={`font-editorial text-[clamp(36px,5.5vw,72px)] font-normal leading-[1.08] tracking-[-0.02em] mb-6 transition-colors ${
-              isDark ? 'text-[#f5f5f0]' : 'text-[#0F172A]'
-            }`}
+          <Link
+            href="/portfolio"
+            prefetch={false}
+            className="inline-flex min-h-[44px] shrink-0 items-center gap-2 rounded-full border border-[var(--dm-border)] bg-[var(--dm-surface)] px-5 py-2.5 text-sm font-semibold hover:border-[var(--dm-accent)] transition-colors self-start md:self-auto"
           >
-            A closer look
-            <br />
-            at our work.
-          </h2>
-          <p
-            className={`text-base sm:text-lg leading-[1.7] max-w-2xl transition-colors ${
-              isDark ? 'text-[#9CA3AF]' : 'text-[#475569]'
-            }`}
-          >
-            Visit Reflection Elite and TraceClient, or browse our concept projects below.
-          </p>
+            <span>View all projects</span>
+            <ArrowRight aria-hidden size={16} />
+          </Link>
         </div>
 
-        {/* Featured projects */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {projects.map((project, index) => hasLivePreview(project) ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-7 lg:gap-9">
+          {projects.map((project) => (
             <LiveWorkCard key={project.slug} project={project} />
-          ) : (
-            <ProjectCard key={project.slug} isDark={isDark} project={{
-              num: String(index + 1).padStart(2, '0'),
-              slug: project.slug,
-              title: project.title,
-              client: project.client,
-              scope: project.industry,
-              year: String(project.createdAt.getUTCFullYear()),
-              image: project.coverImage || '/images/portfolio-default.jpg',
-            }} />
           ))}
         </div>
       </div>

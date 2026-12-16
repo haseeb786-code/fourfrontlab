@@ -7,19 +7,11 @@ import Footer from '@/components/Footer'
 import InquiryForm from '@/components/InquiryForm'
 import { prisma } from '@/lib/prisma'
 import { getCurrentAdmin } from '@/lib/auth'
-import { 
-  ArrowLeft, 
-  ExternalLink, 
-  Sparkles, 
-  ArrowRight,
-  TrendingUp,
-  Cpu,
-  Layers,
-} from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react'
 import type { Metadata } from 'next'
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
-
 import { fallbackCaseStudies } from '@/lib/fallback-case-studies'
+import { normalizeWork } from '@/lib/work-presentation'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,10 +23,10 @@ const getProject = cache(async (slug: string) => {
       include: { category: true },
     })
     if (dbProj) {
-      if (!dbProj.published && !await getCurrentAdmin()) return null
+      if (!dbProj.published && !(await getCurrentAdmin())) return null
       project = dbProj
     }
-  } catch (e) {}
+  } catch {}
   return project
 })
 
@@ -44,22 +36,23 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  const project = await getProject(slug)
+  const raw = await getProject(slug)
 
-  if (!project) return { title: 'Case Study | Four Front Lab' }
+  if (!raw) return { title: 'Project Overview | Four Front Lab' }
+  const work = normalizeWork({ ...raw, slug })
 
   return {
-    title: `${project.title} | Four Front Lab Case Study`,
-    description: project.overview.slice(0, 150),
-    robots: project.published === false ? { index: false, follow: false } : undefined,
+    title: `${work.title} | Four Front Lab`,
+    description: work.overview.slice(0, 155),
+    robots: raw.published === false ? { index: false, follow: false } : undefined,
     alternates: {
       canonical: `https://fourfrontlab.tech/portfolio/${slug}`,
     },
     openGraph: {
-      title: `${project.title} | Four Front Lab`,
-      description: project.overview.slice(0, 150),
+      title: `${work.title} | Four Front Lab`,
+      description: work.overview.slice(0, 155),
       url: `https://fourfrontlab.tech/portfolio/${slug}`,
-      images: [{ url: project.coverImage || '/og-image.png', alt: project.title }],
+      images: [{ url: work.coverImage || '/og-image.png', alt: work.title }],
     },
   }
 }
@@ -70,21 +63,13 @@ export default async function CaseStudyDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
-  const project = await getProject(slug)
+  const raw = await getProject(slug)
 
-  if (!project) {
+  if (!raw) {
     notFound()
   }
 
-  let parsedResults: Record<string, string> = {}
-  try {
-    parsedResults = typeof project.results === 'string' ? JSON.parse(project.results) : project.results
-  } catch (e) {}
-
-  let parsedTech: string[] = []
-  try {
-    parsedTech = typeof project.techStack === 'string' ? JSON.parse(project.techStack) : project.techStack
-  } catch (e) {}
+  const work = normalizeWork({ ...raw, slug })
 
   return (
     <>
@@ -92,177 +77,157 @@ export default async function CaseStudyDetailPage({
         items={[
           { name: 'Home', url: '/' },
           { name: 'Portfolio', url: '/portfolio' },
-          { name: project.title, url: `/portfolio/${slug}` },
+          { name: work.title, url: `/portfolio/${slug}` },
         ]}
       />
       <Navbar />
 
-      <main className="flex-1 pt-32 pb-24 bg-[#07090e]">
-        {/* Back Link */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8">
+      <main className="flex-1 pt-28 sm:pt-32 pb-24 bg-[var(--dm-bg)] text-[var(--dm-text)] transition-colors duration-300">
+        <div className="max-w-5xl mx-auto px-5 sm:px-8 mb-8">
           <Link
             href="/portfolio"
-            className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-brand-cyan transition-colors"
+            className="inline-flex min-h-[44px] items-center gap-2 text-sm font-medium text-[var(--dm-text-muted)] hover:text-[var(--dm-text)] transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5" />
+            <ArrowLeft className="w-4 h-4" />
             <span>Back to all projects</span>
           </Link>
         </div>
 
-        {/* Hero Banner */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-          <div className="p-8 sm:p-14 rounded-3xl bg-[#0b0f19] border border-white/10 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-96 h-96 bg-brand-cyan/10 rounded-full blur-3xl pointer-events-none"></div>
+        {/* Project Summary Header */}
+        <section className="max-w-5xl mx-auto px-5 sm:px-8 mb-10">
+          <div className="flex flex-wrap items-center gap-3 mb-4">
+            <span
+              className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
+                work.isLiveSite
+                  ? 'bg-[#c8f542] text-[#141910]'
+                  : 'bg-[var(--dm-surface)] text-[var(--dm-text-muted)] border border-[var(--dm-border)]'
+              }`}
+            >
+              {work.isLiveSite ? 'Live client website' : 'Sample concept project'}
+            </span>
+            <span className="text-xs font-semibold uppercase tracking-wider text-[var(--dm-accent)]">
+              {work.industry}
+            </span>
+          </div>
 
-            <div className="relative z-10 max-w-4xl">
-              <div className="flex flex-wrap items-center gap-3 mb-6">
-                <span className="px-3 py-1 rounded-full text-xs font-mono bg-brand-cyan/10 text-brand-cyan border border-brand-cyan/30">
-                  {project.category?.name || 'Case Study'}
-                </span>
-                <span className="text-xs font-mono text-slate-400">
-                  Project: <strong className="text-white">{project.client}</strong>
-                </span>
-                <span className="text-slate-600">•</span>
-                <span className="text-xs font-mono text-slate-400">
-                  Industry: <strong className="text-white">{project.industry}</strong>
-                </span>
-              </div>
+          <h1 className="font-editorial text-4xl sm:text-5xl lg:text-6xl tracking-tight mb-5">
+            {work.title}
+          </h1>
 
-              <h1 className="text-3xl sm:text-5xl font-black text-white tracking-tight mb-6">
-                {project.title}
-              </h1>
+          <p className="text-base sm:text-xl text-[var(--dm-text-muted)] leading-relaxed max-w-3xl mb-7">
+            {work.overview}
+          </p>
 
-              <p className="text-base sm:text-xl text-slate-300 leading-relaxed mb-8">
-                {project.overview}
-              </p>
-
-              {project.liveUrl && (
-                <a
-                  href={project.liveUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-brand-cyan to-brand-blue text-black shadow-glow-cyan hover:scale-105 transition-all"
-                >
-                  <span>Visit site</span>
-                  <ExternalLink className="w-4 h-4" />
-                </a>
-              )}
-            </div>
+          <div className="flex flex-wrap items-center gap-4">
+            {work.isLiveSite && work.liveUrl && (
+              <a
+                href={work.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#c8f542] text-[#141910] px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
+              >
+                <span>Visit live website ({work.liveHost})</span>
+                <ArrowUpRight className="w-4 h-4" />
+              </a>
+            )}
+            <a
+              href="#inquiry"
+              className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--dm-border)] bg-[var(--dm-surface)] px-6 py-3 text-sm font-semibold hover:border-[var(--dm-accent)] transition-colors"
+            >
+              Request something similar
+            </a>
           </div>
         </section>
 
-        {project.coverImage && project.liveUrl?.startsWith("https://") && (
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="block mx-auto max-w-5xl px-5 mb-16">
-            <Image src={project.coverImage} width={1440} height={900} alt={project.title + " homepage"} sizes="(max-width: 1024px) 95vw, 980px" className="rounded-xl w-full h-auto shadow-xl" />
-          </a>
-        )}
-
-        {/* Quantifiable Results Banner */}
-        {Object.entries(parsedResults).length > 0 && (
-          <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-16">
-            <div className="p-8 rounded-3xl bg-[#090d15] border border-brand-cyan/20">
-              <div className="text-xs font-mono uppercase tracking-wider text-brand-cyan mb-6 font-semibold flex items-center gap-2">
-                <TrendingUp className="w-4 h-4" />
-                <span>Illustrative project metrics</span>
+        {/* Full Clear Screenshot Preview */}
+        <section className="max-w-5xl mx-auto px-5 sm:px-8 mb-14">
+          <div className="rounded-2xl overflow-hidden border border-[var(--dm-border)] bg-[var(--dm-surface)] shadow-lg">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[var(--dm-border)] bg-[var(--dm-bg)]/80 text-xs text-[var(--dm-text-muted)] font-mono">
+              <div className="flex items-center gap-1.5" aria-hidden="true">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-400/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-amber-400/70" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#687D3B] dark:bg-[#c8f542]" />
               </div>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                {Object.entries(parsedResults).map(([key, val]) => (
-                  <div key={key} className="p-4 rounded-2xl bg-white/5 border border-white/5">
-                    <div className="text-xl sm:text-2xl font-bold font-mono text-brand-cyan mb-1">
-                      {val}
-                    </div>
-                    <div className="text-xs text-slate-400">
-                      {key}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
-
-        {/* The Challenge & Solution Deep Dive */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-8 space-y-12">
-              {/* The Problem */}
-              <div className="p-8 sm:p-10 rounded-3xl bg-[#0b0f19] border border-white/10">
-                <h2 className="text-2xl font-bold text-white mb-4 text-gradient">
-                  The challenge
-                </h2>
-                <p className="text-slate-300 text-base leading-relaxed">
-                  {project.problem}
-                </p>
-              </div>
-
-              {/* The Solution */}
-              <div className="p-8 sm:p-10 rounded-3xl bg-[#0b0f19] border border-brand-cyan/30">
-                <h2 className="text-2xl font-bold text-white mb-4 text-gradient-cyan">
-                  How it works
-                </h2>
-                <p className="text-slate-300 text-base leading-relaxed mb-6">
-                  {project.solution}
-                </p>
-
-              </div>
+              <span>{work.isLiveSite ? work.liveHost : work.client}</span>
+              <span className="w-10" />
             </div>
 
-            {/* Tech Stack & Metadata Sidebar */}
-            <div className="lg:col-span-4 space-y-6">
-              {parsedTech.length > 0 && <div className="p-6 rounded-3xl bg-[#0b0f19] border border-white/10">
-                <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
-                  <Cpu className="w-4 h-4 text-brand-cyan" />
-                  Technical Stack
-                </h3>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {parsedTech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-3 py-1.5 rounded-lg text-xs font-mono font-medium bg-[#090d15] text-brand-cyan border border-brand-cyan/20"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+            {work.isLiveSite && work.liveUrl ? (
+              <a href={work.liveUrl} target="_blank" rel="noopener noreferrer" className="block">
+                <Image
+                  src={work.coverImage}
+                  width={1440}
+                  height={900}
+                  priority
+                  alt={`${work.title} preview`}
+                  sizes="(max-width: 1024px) 95vw, 980px"
+                  className="w-full h-auto"
+                />
+              </a>
+            ) : (
+              <Image
+                src={work.coverImage}
+                width={1440}
+                height={900}
+                priority
+                alt={`${work.title} preview`}
+                sizes="(max-width: 1024px) 95vw, 980px"
+                className="w-full h-auto"
+              />
+            )}
+          </div>
+        </section>
 
-              </div>}
+        {/* Plain-English Breakdown */}
+        <section className="max-w-5xl mx-auto px-5 sm:px-8 mb-20">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div className="p-7 sm:p-8 rounded-2xl bg-[var(--dm-surface)] border border-[var(--dm-border)]">
+              <h2 className="text-xl font-semibold mb-3">What the business needed</h2>
+              <p className="text-sm sm:text-base text-[var(--dm-text-muted)] leading-relaxed">
+                {work.problem}
+              </p>
+            </div>
 
-              {/* Inquiry prompt */}
-              <div className="p-6 rounded-3xl bg-gradient-to-br from-[#0e1726] to-[#120f26] border border-brand-cyan/40">
-                <h4 className="text-base font-bold text-white mb-2">
-                  Need a Similar Platform?
-                </h4>
-                <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-                  Tell us what your customers need and we can discuss the options.
-                </p>
-                <a
-                  href="#inquiry"
-                  className="inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white transition-colors"
+            <div className="p-7 sm:p-8 rounded-2xl bg-[var(--dm-surface)] border border-[var(--dm-border)]">
+              <h2 className="text-xl font-semibold mb-3">How we solved it</h2>
+              <p className="text-sm sm:text-base text-[var(--dm-text-muted)] leading-relaxed">
+                {work.solution}
+              </p>
+            </div>
+          </div>
+
+          <div className="p-7 sm:p-8 rounded-2xl bg-[var(--dm-surface)] border border-[var(--dm-border)]">
+            <h2 className="text-xl font-semibold mb-4">What&apos;s included</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {work.highlights.map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 p-4 rounded-xl bg-[var(--dm-bg)] border border-[var(--dm-border)] text-sm leading-snug"
                 >
-                  <span>Discuss your idea</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
-                </a>
-              </div>
-            </div>
+                  <Check aria-hidden className="w-4 h-4 text-[var(--dm-accent)] shrink-0 mt-0.5" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 
         {/* Project Inquiry Section */}
-        <section id="inquiry" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="p-8 sm:p-12 rounded-3xl bg-[#0b0f19] border border-brand-cyan/40 shadow-2xl backdrop-blur-xl">
+        <section id="inquiry" className="max-w-4xl mx-auto px-5 sm:px-8">
+          <div className="p-8 sm:p-12 rounded-3xl bg-[#0b0f19] border border-white/10 shadow-2xl text-white">
             <div className="text-center max-w-xl mx-auto mb-8">
               <span className="text-xs font-mono text-brand-cyan uppercase tracking-wider block mb-2 font-semibold">
                 Get in touch
               </span>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
-                Discuss a similar project
-              </h3>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
+                Want something similar for your business?
+              </h2>
               <p className="text-xs sm:text-sm text-slate-400">
-                Tell us what you need and we’ll help you plan the next steps.
+                Tell us what you sell or what workflow you want to simplify, and we&apos;ll reply with clear next steps.
               </p>
             </div>
 
-            <InquiryForm initialService={project.category?.name || 'Custom Business Solutions'} />
+            <InquiryForm initialService="Website Development" />
           </div>
         </section>
       </main>
