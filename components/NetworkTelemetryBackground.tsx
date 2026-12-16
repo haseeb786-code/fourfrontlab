@@ -208,7 +208,7 @@ export default function NetworkTelemetryBackground() {
     let height = 0
 
     const handleResize = () => {
-      const dpr = window.devicePixelRatio || 1
+      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       width = window.innerWidth
       height = window.innerHeight
       canvas.width = width * dpr
@@ -259,12 +259,14 @@ export default function NetworkTelemetryBackground() {
     }
 
     // Scroll fade-out detection: Active in start & middle, fades out at the end
+    let active = true
     const handleScroll = () => {
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
       if (docHeight <= 0) return
       const scrollFraction = window.scrollY / docHeight
       // When scroll passes 75% (entering Contact/Footer area), fade out completely
-      setIsVisible(scrollFraction < 0.76)
+      active = scrollFraction < 0.76
+      setIsVisible(active)
     }
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true })
@@ -275,7 +277,11 @@ export default function NetworkTelemetryBackground() {
     // Animation variables
     let globalTime = 0
 
-    const render = () => {
+    let lastFrame = 0
+    const render = (now: number) => {
+      animFrameId.current = requestAnimationFrame(render)
+      if (!active || now - lastFrame < 32) return
+      lastFrame = now
       s.frame++
       globalTime += 0.02
       ctx.clearRect(0, 0, width, height)
@@ -376,13 +382,6 @@ export default function NetworkTelemetryBackground() {
         ctx.stroke()
         ctx.setLineDash([])
 
-        // Telemetry Stream Tag on backbone
-        const mx = (hub.x + core.x) / 2
-        const my = (hub.y + core.y) / 2
-        ctx.font = 'bold 7px monospace'
-        ctx.fillStyle = `rgba(${palette.gold.r}, ${palette.gold.g}, ${palette.gold.b}, 0.22)`
-        ctx.textAlign = 'center'
-        ctx.fillText('LIVE TELEMETRY STREAM', mx, my - 6)
       }
 
       // ─────────────────────────────────────────────────────────────────────
@@ -421,16 +420,6 @@ export default function NetworkTelemetryBackground() {
         ctx.lineWidth = 0.6
         ctx.stroke()
 
-        // Node Label
-        ctx.font = `bold ${8 + (mouseProximity > 0 ? 1 : 0)}px monospace`
-        ctx.fillStyle = `rgba(${color.r}, ${color.g}, ${color.b}, ${Math.min(alpha * 1.2, 0.95)})`
-        ctx.textAlign = 'center'
-        ctx.fillText(node.name, node.x, node.y - node.size * scale - 5)
-
-        // Protocol badge
-        ctx.font = 'bold 6px monospace'
-        ctx.fillStyle = isDark ? 'rgba(156, 163, 175, 0.4)' : 'rgba(71, 85, 105, 0.5)'
-        ctx.fillText(node.conn.toUpperCase(), node.x, node.y + node.size * scale + 8)
       }
 
       // ─────────────────────────────────────────────────────────────────────
@@ -476,11 +465,6 @@ export default function NetworkTelemetryBackground() {
           ctx.fill()
         }
 
-        // Hub Label
-        ctx.font = 'bold 9px monospace'
-        ctx.fillStyle = `rgba(${palette.gold.r}, ${palette.gold.g}, ${palette.gold.b}, 0.75)`
-        ctx.textAlign = 'center'
-        ctx.fillText(hub.label, hub.x, hub.y + radarR + 18)
       }
 
       // ─────────────────────────────────────────────────────────────────────
@@ -565,21 +549,12 @@ export default function NetworkTelemetryBackground() {
       ctx.fillStyle = coreGlow
       ctx.fill()
 
-      // Core Typography Labels
-      ctx.font = 'bold 12px monospace'
-      ctx.fillStyle = `rgba(${palette.primary.r}, ${palette.primary.g}, ${palette.primary.b}, 0.65)`
-      ctx.textAlign = 'center'
-      ctx.fillText('FOUR FRONT LAB', cx, cy + 36 + 32)
-
-      ctx.font = 'bold 7px monospace'
-      ctx.fillStyle = `rgba(${palette.gold.r}, ${palette.gold.g}, ${palette.gold.b}, 0.45)`
-      ctx.fillText('TELEMETRY CORE ENGINE', cx, cy + 36 + 44)
 
       // ─────────────────────────────────────────────────────────────────────
       // 7. SPAWN DATA PACKETS ("FIRING BALLS")
       // ─────────────────────────────────────────────────────────────────────
-      // Every 45 frames, spawn a new packet from a live node to its Hub
-      if (s.frame % 42 === 0) {
+      // Every 18 frames, spawn a new packet from a live node to its Hub
+      if (s.frame % 18 === 1) {
         const liveNodes = sensors.filter((n) => n.alive)
         if (liveNodes.length > 0) {
           const originNode = liveNodes[Math.floor(Math.random() * liveNodes.length)]
@@ -637,19 +612,19 @@ export default function NetworkTelemetryBackground() {
         const py = pkt.fy + (pkt.ty - pkt.fy) * pkt.p
 
         // Tail position (trailing 4% behind)
-        const tailP = Math.max(0, pkt.p - 0.05)
+        const tailP = Math.max(0, pkt.p - 0.10)
         const tailX = pkt.fx + (pkt.tx - pkt.fx) * tailP
         const tailY = pkt.fy + (pkt.ty - pkt.fy) * tailP
 
         const pktColor = pkt.stage === 'hub-core' ? palette.gold : palette.primary
-        const pktRadius = pkt.stage === 'hub-core' ? 4 : 3
+        const pktRadius = pkt.stage === 'hub-core' ? 5 : 4
 
         // Glowing packet aura
-        const aura = ctx.createRadialGradient(px, py, 0, px, py, pktRadius + 4)
+        const aura = ctx.createRadialGradient(px, py, 0, px, py, pktRadius + 9)
         aura.addColorStop(0, `rgba(${pktColor.r}, ${pktColor.g}, ${pktColor.b}, 0.8)`)
         aura.addColorStop(1, `rgba(${pktColor.r}, ${pktColor.g}, ${pktColor.b}, 0)`)
         ctx.beginPath()
-        ctx.arc(px, py, pktRadius + 4, 0, Math.PI * 2)
+        ctx.arc(px, py, pktRadius + 9, 0, Math.PI * 2)
         ctx.fillStyle = aura
         ctx.fill()
 
@@ -731,10 +706,10 @@ export default function NetworkTelemetryBackground() {
       if (packets.length > 35) packets.splice(0, packets.length - 35)
       if (blasts.length > 12) blasts.splice(0, blasts.length - 12)
 
-      animFrameId.current = requestAnimationFrame(render)
     }
 
-    render()
+    handleScroll()
+    animFrameId.current = requestAnimationFrame(render)
 
     return () => {
       window.removeEventListener('resize', handleResize)
@@ -749,8 +724,8 @@ export default function NetworkTelemetryBackground() {
   return (
     <canvas
       ref={canvasRef}
-      className={`fixed inset-0 z-0 h-screen w-screen transition-opacity duration-700 pointer-events-none select-none ${
-        isVisible ? (isDark ? 'opacity-90' : 'opacity-70') : 'opacity-0'
+      className={`fixed inset-0 z-[1] h-screen w-screen transition-opacity duration-700 pointer-events-none select-none ${
+        isVisible ? (isDark ? 'opacity-75' : 'opacity-60') : 'opacity-0'
       }`}
       aria-hidden="true"
     />

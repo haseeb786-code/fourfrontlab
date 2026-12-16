@@ -1,4 +1,5 @@
 import React, { cache } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import Navbar from '@/components/Navbar'
@@ -9,10 +10,8 @@ import { getCurrentAdmin } from '@/lib/auth'
 import { 
   ArrowLeft, 
   ExternalLink, 
-  CheckCircle2, 
   Sparkles, 
   ArrowRight,
-  ShieldCheck,
   TrendingUp,
   Cpu,
   Layers,
@@ -60,7 +59,7 @@ export async function generateMetadata({
       title: `${project.title} | Four Front Lab`,
       description: project.overview.slice(0, 150),
       url: `https://fourfrontlab.tech/portfolio/${slug}`,
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: project.title }],
+      images: [{ url: project.coverImage || '/og-image.png', alt: project.title }],
     },
   }
 }
@@ -106,7 +105,7 @@ export default async function CaseStudyDetailPage({
             className="inline-flex items-center gap-2 text-xs font-mono text-slate-400 hover:text-brand-cyan transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to Case Studies</span>
+            <span>Back to all projects</span>
           </Link>
         </div>
 
@@ -121,7 +120,7 @@ export default async function CaseStudyDetailPage({
                   {project.category?.name || 'Case Study'}
                 </span>
                 <span className="text-xs font-mono text-slate-400">
-                  Project example: <strong className="text-white">{project.client}</strong>
+                  Project: <strong className="text-white">{project.client}</strong>
                 </span>
                 <span className="text-slate-600">•</span>
                 <span className="text-xs font-mono text-slate-400">
@@ -144,13 +143,19 @@ export default async function CaseStudyDetailPage({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl font-bold text-sm bg-gradient-to-r from-brand-cyan to-brand-blue text-black shadow-glow-cyan hover:scale-105 transition-all"
                 >
-                  <span>Launch Live Platform</span>
+                  <span>Visit site</span>
                   <ExternalLink className="w-4 h-4" />
                 </a>
               )}
             </div>
           </div>
         </section>
+
+        {project.coverImage && project.liveUrl?.startsWith("https://") && (
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="block mx-auto max-w-5xl px-5 mb-16">
+            <Image src={project.coverImage} width={1440} height={900} alt={project.title + " homepage"} sizes="(max-width: 1024px) 95vw, 980px" className="rounded-xl w-full h-auto shadow-xl" />
+          </a>
+        )}
 
         {/* Quantifiable Results Banner */}
         {Object.entries(parsedResults).length > 0 && (
@@ -183,7 +188,7 @@ export default async function CaseStudyDetailPage({
               {/* The Problem */}
               <div className="p-8 sm:p-10 rounded-3xl bg-[#0b0f19] border border-white/10">
                 <h2 className="text-2xl font-bold text-white mb-4 text-gradient">
-                  The Operational Challenge
+                  The challenge
                 </h2>
                 <p className="text-slate-300 text-base leading-relaxed">
                   {project.problem}
@@ -193,27 +198,18 @@ export default async function CaseStudyDetailPage({
               {/* The Solution */}
               <div className="p-8 sm:p-10 rounded-3xl bg-[#0b0f19] border border-brand-cyan/30">
                 <h2 className="text-2xl font-bold text-white mb-4 text-gradient-cyan">
-                  The Engineered Solution
+                  How it works
                 </h2>
                 <p className="text-slate-300 text-base leading-relaxed mb-6">
                   {project.solution}
                 </p>
-                <div className="space-y-3 pt-4 border-t border-white/10">
-                  <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Engineered from scratch without templates or technical debt</span>
-                  </div>
-                  <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                    <span>Delivered on global edge CDN with 99.8% uptime SLA</span>
-                  </div>
-                </div>
+
               </div>
             </div>
 
             {/* Tech Stack & Metadata Sidebar */}
             <div className="lg:col-span-4 space-y-6">
-              <div className="p-6 rounded-3xl bg-[#0b0f19] border border-white/10">
+              {parsedTech.length > 0 && <div className="p-6 rounded-3xl bg-[#0b0f19] border border-white/10">
                 <h3 className="text-base font-bold text-white mb-4 flex items-center gap-2">
                   <Cpu className="w-4 h-4 text-brand-cyan" />
                   Technical Stack
@@ -228,12 +224,8 @@ export default async function CaseStudyDetailPage({
                     </span>
                   ))}
                 </div>
-                <div className="pt-4 border-t border-white/5 space-y-2 text-xs text-slate-400">
-                  <div><strong className="text-white">Architecture:</strong> Edge Microservices</div>
-                  <div><strong className="text-white">Security:</strong> Role-Based Auth + Encrypted VPC</div>
-                  <div><strong className="text-white">Deployment:</strong> Automated CI/CD</div>
-                </div>
-              </div>
+
+              </div>}
 
               {/* Inquiry prompt */}
               <div className="p-6 rounded-3xl bg-gradient-to-br from-[#0e1726] to-[#120f26] border border-brand-cyan/40">
@@ -241,13 +233,13 @@ export default async function CaseStudyDetailPage({
                   Need a Similar Platform?
                 </h4>
                 <p className="text-xs text-slate-300 mb-4 leading-relaxed">
-                  Our engineering leads can scope an identical architecture tailored to your business operations.
+                  Tell us what your customers need and we can discuss the options.
                 </p>
                 <a
                   href="#inquiry"
                   className="inline-flex items-center gap-2 text-xs font-bold text-brand-cyan hover:text-white transition-colors"
                 >
-                  <span>Request Scoping Consultation</span>
+                  <span>Discuss your idea</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -260,7 +252,7 @@ export default async function CaseStudyDetailPage({
           <div className="p-8 sm:p-12 rounded-3xl bg-[#0b0f19] border border-brand-cyan/40 shadow-2xl backdrop-blur-xl">
             <div className="text-center max-w-xl mx-auto mb-8">
               <span className="text-xs font-mono text-brand-cyan uppercase tracking-wider block mb-2 font-semibold">
-                Direct Engineering Scoping
+                Get in touch
               </span>
               <h3 className="text-2xl sm:text-3xl font-extrabold text-white mb-2">
                 Discuss a similar project

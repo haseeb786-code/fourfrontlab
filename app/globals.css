@@ -729,3 +729,17 @@ body.exploded-3d .layer-z-30 {
     scroll-behavior: auto !important;
   }
 }
+
+@keyframes work-arrival {
+  from { transform: translateY(20px); opacity: .5; }
+  to { transform: translateY(0); opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .live-work {
+      animation: work-arrival linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}

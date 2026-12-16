@@ -54,6 +54,10 @@ async function main() {
   ])
   const catMap = Object.fromEntries(categories.map((c) => [c.slug, c.id]))
 
+  for (const { categorySlug, ...data } of require('./live-projects.json')) {
+    await prisma.project.create({ data: { ...data, categoryId: catMap[categorySlug] } })
+  }
+
   // 4. Projects (Rich Case Studies)
   await prisma.project.create({
     data: {

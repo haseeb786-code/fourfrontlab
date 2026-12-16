@@ -1,0 +1,36 @@
+[
+  {
+    "title": "Reflection Elite",
+    "slug": "reflection-elite",
+    "industry": "Online mirror store · India",
+    "overview": "An Indian mirror shop where shoppers can explore handcrafted mirrors and see how each style looks in a room.",
+    "problem": "Choosing a mirror online is easier when you can see the frame, proportions and surrounding furniture together.",
+    "solution": "The storefront pairs room photography with a browsable collection, product search and a shopping cart.",
+    "categorySlug": "ecommerce",
+    "liveUrl": "https://reflectionelite.com",
+    "order": -2,
+    "client": "Reflection Elite",
+    "coverImage": "/images/reflection-elite-site.webp",
+    "results": "{}",
+    "techStack": "[]",
+    "published": true,
+    "featured": true
+  },
+  {
+    "title": "TraceClient",
+    "slug": "traceclient",
+    "industry": "Client discovery · SaaS",
+    "overview": "A search tool for freelancers and agencies looking for local businesses without a website listed.",
+    "problem": "Finding businesses to approach can mean opening dozens of listings and keeping a separate list of contacts.",
+    "solution": "Search by location and business type, review contact details, save promising leads and prepare a personalized introduction.",
+    "categorySlug": "web-apps",
+    "liveUrl": "https://traceclient.tech",
+    "order": -1,
+    "client": "TraceClient",
+    "coverImage": "/images/traceclient-site.webp",
+    "results": "{}",
+    "techStack": "[]",
+    "published": true,
+    "featured": true
+  }
+]

@@ -12,7 +12,7 @@ const offerings = [
 
 export default function ServicesEditorial() {
   return (
-    <section id="services" aria-labelledby="services-heading" className="scroll-mt-20 mx-auto max-w-7xl px-5 sm:px-10 py-14 md:py-24">
+    <section id="services" aria-labelledby="services-heading" className="relative z-10 scroll-mt-20 mx-auto max-w-7xl px-5 sm:px-10 py-14 md:py-24">
       <h2 id="services-heading" className="font-editorial text-5xl md:text-7xl mb-8 tracking-tight">How we can help</h2>
       <VariantDesk />
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-4">

@@ -1,5 +1,6 @@
 'use client'
 
+import LiveWorkCard, { hasLivePreview } from './LiveWorkCard'
 import React, { useRef } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
@@ -15,7 +16,7 @@ import { ArrowUpRight } from 'lucide-react'
 import { useTheme } from './ThemeProvider'
 
 type CmsProject = Pick<import('@prisma/client').Project,
-  'title' | 'slug' | 'client' | 'industry' | 'coverImage' | 'createdAt'>
+  'title' | 'slug' | 'client' | 'industry' | 'coverImage' | 'liveUrl' | 'overview' | 'createdAt'>
 
 interface Project {
   num: string
@@ -296,13 +297,15 @@ export default function PortfolioEditorial({ projects }: { projects: CmsProject[
               isDark ? 'text-[#9CA3AF]' : 'text-[#475569]'
             }`}
           >
-            Explore project examples from finance, healthcare, logistics and retail. See the design decisions and technology behind each one.
+            Visit Reflection Elite and TraceClient, or browse our concept projects below.
           </p>
         </div>
 
-        {/* 2x2 Interactive 3D Portfolio Grid */}
+        {/* Featured projects */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
-          {projects.map((project, index) => (
+          {projects.map((project, index) => hasLivePreview(project) ? (
+            <LiveWorkCard key={project.slug} project={project} />
+          ) : (
             <ProjectCard key={project.slug} isDark={isDark} project={{
               num: String(index + 1).padStart(2, '0'),
               slug: project.slug,

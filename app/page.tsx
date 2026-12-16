@@ -1,5 +1,6 @@
 import React from 'react'
 import Navbar from '@/components/Navbar'
+import DeferredTelemetry from '@/components/DeferredTelemetry'
 import HeroEditorial from '@/components/HeroEditorial'
 import ServicesEditorial from '@/components/ServicesEditorial'
 import PortfolioEditorial from '@/components/PortfolioEditorial'
@@ -35,10 +36,10 @@ export default async function HomePage() {
     prisma.project.findMany({
       where: { published: true, featured: true },
       orderBy: [{ order: 'asc' }, { createdAt: 'desc' }],
-      take: 4,
+      take: 6,
       select: {
         title: true, slug: true, client: true, industry: true,
-        coverImage: true, createdAt: true,
+        coverImage: true, liveUrl: true, overview: true, createdAt: true,
       },
     }).catch(() => []),
     prisma.testimonial.findMany({
@@ -61,6 +62,7 @@ export default async function HomePage() {
 
       {/* 02. Architectural Blueprint Hero (High-Contrast Serif H1 + Olive Accent + 3D Isometric Tablet Showcase) */}
       <HeroEditorial />
+      <DeferredTelemetry />
 
 
       {/* 04. Service links */}

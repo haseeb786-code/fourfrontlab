@@ -1,5 +1,6 @@
 'use client'
 
+import LiveWorkCard, { hasLivePreview } from './LiveWorkCard'
 import React, { useState } from 'react'
 import Navbar from '@/components/Navbar'
 import Footer from '@/components/Footer'
@@ -70,7 +71,7 @@ export default function PortfolioIndex({ projects, categories }: {
             Selected <span className="text-gradient-cyan">projects</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Explore examples of web applications, automation and AI tools. Concept projects illustrate possible approaches and outcomes.
+            Visit our live sites or explore concept projects across different industries.
           </p>
         </div>
 
@@ -99,7 +100,7 @@ export default function PortfolioIndex({ projects, categories }: {
               <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
               <input
                 type="text"
-                placeholder="Search projects, client, tech..."
+                placeholder="Search by project or industry"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-[#0d121c] border border-white/10 text-white placeholder-slate-500 text-xs focus:outline-none focus:border-brand-cyan transition-all"
@@ -126,6 +127,7 @@ export default function PortfolioIndex({ projects, categories }: {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProjects.map((proj) => {
+                if (hasLivePreview(proj)) return <LiveWorkCard key={proj.slug} project={proj} />
                 let parsedResults: Record<string, string> = {}
                 try {
                   parsedResults = typeof proj.results === 'string' ? JSON.parse(proj.results) : proj.results

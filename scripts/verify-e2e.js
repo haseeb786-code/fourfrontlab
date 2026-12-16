@@ -97,6 +97,15 @@ async function runTests() {
     })
     assert(resPortfolio.statusCode === 200, '/portfolio status 200')
 
+    for (const work of require('../prisma/live-projects.json')) {
+      const detail = await request({ path: '/portfolio/' + work.slug, method: 'GET' })
+      for (const page of [resHome, resPortfolio, detail]) {
+        assert(page.body.includes('href="' + work.liveUrl + '"'), work.title + ' links to the live website')
+      }
+      const preview = await request({ path: work.coverImage, method: 'GET' })
+      assert(preview.statusCode === 200, work.title + ' screenshot loads')
+    }
+
     // 5. Portfolio Detail
     const resCaseStudy = await request({
 
