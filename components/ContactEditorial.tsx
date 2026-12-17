@@ -2,6 +2,7 @@
 
 import React, { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
+import StudioScene from './StudioScene'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { useTheme } from './ThemeProvider'
 import {
@@ -235,7 +236,7 @@ export default function ContactEditorial() {
         ───────────────────────────────────────────────────────────── */}
         <div className="relative w-full border-b border-[#E0E2DE] dark:border-[#1F2228] overflow-hidden bg-[#F4F4F2] dark:bg-[#0B0C0E]">
           {/* Panoramic Container */}
-          <div className="relative w-full min-h-[360px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[500px] flex flex-col items-center justify-center px-6 py-14 sm:py-16 select-none overflow-hidden">
+          <div className="relative w-full min-h-[360px] sm:min-h-[420px] md:min-h-[460px] lg:min-h-[500px] flex flex-col lg:flex-row items-center justify-center px-6 py-14 sm:py-16 select-none overflow-hidden">
             {/* Dark Mode High-Tech Titanium Wireframe Chassis */}
             <Image
               src="/images/contact-cta-tech-dark.webp"
@@ -272,8 +273,8 @@ export default function ContactEditorial() {
               </span>
             </div>
 
-            {/* Center Content Stack: Unobstructed, Professional & Bold */}
-            <div className="relative z-10 flex flex-col items-center text-center max-w-[850px] mx-auto mt-6 sm:mt-4">
+            <StudioScene name="workstation" />
+            <div className="relative z-10 flex flex-col items-center text-center max-w-[700px] lg:w-1/2 mt-6 sm:mt-4">
               {/* Ready Badge with Live Ping Beacon */}
               <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/90 dark:bg-[#13161B]/90 backdrop-blur-md shadow-xs mb-5 sm:mb-6">
                 <span className="relative flex h-2 w-2">
@@ -286,7 +287,7 @@ export default function ContactEditorial() {
               </div>
 
               {/* Main Headline: Bold, High-Contrast & Authoritative */}
-              <h2 className="font-serif font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-[74px] leading-[1.06] tracking-tight text-[#121316] dark:text-[#FFFFFF] mb-6 sm:mb-8">
+              <h2 className="font-serif font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl leading-[1.06] tracking-tight text-[#121316] dark:text-[#FFFFFF] mb-6 sm:mb-8">
                 <span>Have a </span>
                 <span className="relative inline-block text-[#121316] dark:text-[#FFFFFF]">
                   new

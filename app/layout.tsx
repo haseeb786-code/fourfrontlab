@@ -29,6 +29,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://fourfrontlab.tech'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
+  icons: { icon: '/logo.webp' },
   title: {
     default: 'Four Front Lab | Next.js & AI Automation Agency Pakistan',
     template: '%s | Four Front Lab',

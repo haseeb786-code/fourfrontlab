@@ -28,7 +28,7 @@ export default function Navbar() {
           <span className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--dm-text)] font-bold group-hover:text-[var(--dm-accent)] transition-colors">
             FOUR FRONT LAB
           </span>
-          <span className="font-mono text-[10px] uppercase tracking-widest text-[var(--dm-text-muted)] font-semibold">
+          <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-[var(--dm-text-muted)] font-semibold">
             / 2026
           </span>
         </Link>

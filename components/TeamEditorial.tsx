@@ -148,7 +148,7 @@ function TeamCard({
 }) {
   return (
     <div
-      className={`group relative flex flex-col justify-between rounded-2xl p-4 sm:p-5 border transition-all duration-300 w-full select-none ${
+      className={`team-portrait group relative flex flex-col justify-between rounded-2xl p-4 sm:p-5 border transition-all duration-300 w-full select-none ${
         isDark
           ? 'bg-[#0E1117] border-[#1F242D] hover:border-[#c8f542]/50 shadow-[0_16px_40px_rgba(0,0,0,0.5)]'
           : 'bg-[#FFFFFF] border-[#E0E2DE] hover:border-[#687D3B]/50 shadow-[0_10px_30px_rgba(0,0,0,0.05)]'

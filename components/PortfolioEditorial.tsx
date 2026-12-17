@@ -15,7 +15,7 @@ export default function PortfolioEditorial({ projects }: { projects: CmsProject[
     <section
       id="work"
       aria-labelledby="work-heading"
-      className="relative w-full py-20 sm:py-28 px-5 sm:px-10 border-b border-[var(--dm-border)] bg-[var(--dm-bg)] text-[var(--dm-text)] transition-colors duration-300"
+      className="relative z-10 w-full py-20 sm:py-28 px-5 sm:px-10 border-b border-[var(--dm-border)] bg-[var(--dm-bg)] text-[var(--dm-text)] transition-colors duration-300"
     >
       <div className="max-w-7xl mx-auto">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">

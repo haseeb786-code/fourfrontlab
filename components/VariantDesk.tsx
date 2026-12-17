@@ -5,9 +5,9 @@ import { ArrowUpRight, CheckCircle2, AlertTriangle } from 'lucide-react'
 import { motion, useReducedMotion } from 'framer-motion'
 
 const diffRows = [
-  { sku: 'SKU-1042', label: 'Missing size XL', status: 'warn' },
-  { sku: 'SKU-2091', label: 'Duplicate variant', status: 'warn' },
-  { sku: 'SKU-3308', label: 'Price $48.00 verified', status: 'ok' },
+  { sku: 'Navy shirt', label: 'Missing size XL', status: 'warn' },
+  { sku: 'Red shirt', label: 'Duplicate item', status: 'warn' },
+  { sku: 'Linen shirt', label: 'Price matches', status: 'ok' },
 ]
 
 export default function VariantDesk() {
@@ -17,7 +17,7 @@ export default function VariantDesk() {
     <Link
       href="/services/shopify-catalog-check"
       prefetch={false}
-      className="group grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-2xl bg-[#c8f542] text-[#141910] p-6 sm:p-9 focus-visible:outline-offset-4 overflow-hidden relative transition-transform duration-300 hover:-translate-y-0.5"
+      className="group grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-2xl bg-[#c8f542] text-[#141910] p-4 sm:p-9 focus-visible:outline-offset-4 overflow-hidden relative transition-transform duration-300 hover:-translate-y-0.5"
     >
       <div className="lg:col-span-7">
         <p className="text-xs font-bold uppercase tracking-widest">Variant Desk</p>
@@ -33,8 +33,8 @@ export default function VariantDesk() {
       </div>
 
       {/* Animated Workstation Preview */}
-      <div className="lg:col-span-5" aria-hidden="true">
-        <div className="rounded-xl bg-[#11150e] text-[#f5f5f0] border border-[#2a3322] shadow-2xl overflow-hidden">
+      <div className="lg:col-span-5 monitor-stage" aria-hidden="true">
+        <div className="monitor-screen rounded-xl bg-[#11150e] text-[#f5f5f0] border border-[#2a3322] shadow-2xl overflow-hidden">
           {/* Monitor Top Bar */}
           <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/10 bg-[#181d14]">
             <div className="flex items-center gap-1.5">
@@ -43,12 +43,12 @@ export default function VariantDesk() {
               <span className="w-2 h-2 rounded-full bg-[#c8f542]" />
             </div>
             <span className="font-mono text-[10px] uppercase tracking-wider text-white/60">
-              variant-desk // qa-scan
+              Sample catalog check
             </span>
           </div>
 
           {/* Scanning Body */}
-          <div className="relative p-3.5 space-y-2 font-mono text-[11px]">
+          <div className="relative p-2 sm:p-3.5 space-y-2 font-mono text-[11px]">
             {!reduceMotion && (
               <motion.div
                 className="pointer-events-none absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-[#c8f542]/15 to-transparent"

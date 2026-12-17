@@ -743,3 +743,58 @@ body.exploded-3d .layer-z-30 {
     }
   }
 }
+
+/* Dimensional service illustrations. Keep all text outside the drawing surface. */
+.studio-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: clamp(158px, 14vw, 200px);
+  border-radius: 12px;
+  margin-bottom: 1.3rem;
+  background: radial-gradient(ellipse at 50% 95%, #254050 0, transparent 72%), #0c1119;
+}
+.studio-scene::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#bfd9ee13 1px,transparent 1px),linear-gradient(90deg,#bfd9ee13 1px,transparent 1px);
+  background-size: 24px 24px;
+  mask-image: linear-gradient(transparent,black);
+}
+.studio-scene[data-scene="business-automation"] { background: radial-gradient(ellipse at bottom,#372e58,#0c1019 80%) }
+.studio-scene[data-scene="custom-software"] { background: radial-gradient(ellipse at bottom,#563427,#121215 80%) }
+.studio-scene[data-scene="digital-marketing"], .studio-scene[data-scene="contact"] { background: radial-gradient(ellipse at bottom,#214839,#0c1015 80%) }
+.studio-scene[data-scene="workstation"] {
+  height: auto;
+  aspect-ratio: 1.4;
+  width: min(100%,520px);
+  background: radial-gradient(ellipse at 50% 80%,#577b9344,transparent 64%);
+  margin: 0;
+  z-index: 2;
+}
+.studio-scene[data-scene="workstation"]::before { display:none }
+.monitor-stage { position:relative; perspective:900px; padding-bottom:34px }
+.monitor-stage::before,.monitor-stage::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  background:linear-gradient(90deg,#303a38,#758073,#252c2a);
+}
+.monitor-stage::before { bottom:3px; width:18%; height:40px }
+.monitor-stage::after { bottom:0; width:44%; height:6px; border-radius:6px 6px 2px 2px; box-shadow:0 6px 10px #121b0933 }
+.monitor-screen { position:relative; box-shadow:0 5px 0 #303a32, 0 18px 24px #1e29082b }
+@media (prefers-reduced-motion:no-preference) {
+  .monitor-screen { animation: monitor-turn 7s ease-in-out infinite alternate }
+  .team-portrait:hover, .team-portrait:focus-within { transform: perspective(950px) rotateY(-4deg) translateY(-6px) }
+  .studio-scene canvas { transition:transform .45s ease }
+  a:hover .studio-scene canvas, a:focus-visible .studio-scene canvas { transform:scale(1.06) }
+}
+@keyframes monitor-turn {
+  from { transform:rotateY(-7deg) rotateX(3deg) }
+  to { transform:rotateY(6deg) rotateX(-2deg) }
+}
+@media(min-width:1024px) {
+  .studio-scene[data-scene="workstation"] { width:min(43vw,540px) }
+}
