@@ -17,16 +17,16 @@ import {
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
 
 export const metadata = {
-  title: 'About Us | Next.js Web Development Agency Islamabad',
+  title: 'About our Islamabad studio',
   description:
-    'Learn about Four Front Lab, a four-engineer Next.js web development and AI automation studio in Islamabad, Pakistan.',
+    'Learn about Four Front Lab, a four-person website and software studio in Islamabad, Pakistan.',
   alternates: {
     canonical: 'https://fourfrontlab.tech/about',
   },
   openGraph: {
-    title: 'About Four Front Lab | Next.js Agency Islamabad',
+    title: 'About Four Front Lab',
     description:
-      'Learn about Four Front Lab, a four-engineer Next.js web development and AI automation studio in Islamabad, Pakistan.',
+      'Learn about Four Front Lab, a four-person website and software studio in Islamabad, Pakistan.',
     url: 'https://fourfrontlab.tech/about',
     images: [{ url: '/four-front-lab-workstation.jpg', width: 1200, height: 630, alt: 'About Four Front Lab' }],
   },

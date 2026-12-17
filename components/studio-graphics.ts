@@ -21,7 +21,8 @@ export function drawScene(c: CanvasRenderingContext2D, scene: number, t: number,
   }
   function rect(x:number,y:number,w:number,d:number,color:string,r=0) {
     c.beginPath()
-    c.roundRect(x,y,w,d,r)
+    if (typeof c.roundRect === 'function') c.roundRect(x,y,w,d,r)
+    else c.rect(x,y,w,d)
     c.fillStyle=color
     c.fill()
   }

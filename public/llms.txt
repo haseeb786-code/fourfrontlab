@@ -1,0 +1,25 @@
+# Four Front Lab
+
+> Four Front Lab (FourFrontLab) is a four-person software studio in Islamabad, Pakistan. The team builds websites, online stores and custom software and helps businesses automate recurring work.
+
+## Company
+
+- [Official website](https://fourfrontlab.tech/): Four Front Lab
+- [About the studio](https://fourfrontlab.tech/about): Team and approach
+- [Services](https://fourfrontlab.tech/services): Website development, Shopify catalog checks, automation and software
+- [Pricing](https://fourfrontlab.tech/pricing): Starting prices in USD, scope, payment examples and support
+- [Portfolio](https://fourfrontlab.tech/portfolio): Live projects and separately labeled sample concepts
+- [Contact](https://fourfrontlab.tech/contact): fourfrontlab@gmail.com
+- [Consultation](https://fourfrontlab.tech/consultation): Request a free 15-minute call, subject to confirmation
+
+## Live work
+
+- [Reflection Elite](https://fourfrontlab.tech/portfolio/reflection-elite): Online mirror store in India
+- [TraceClient](https://fourfrontlab.tech/portfolio/traceclient): Software for finding local business leads
+
+## Resources
+
+- [Shopify catalog review](https://fourfrontlab.tech/services/shopify-catalog-check): Includes a sample report using fictional data
+- [Company profile](https://fourfrontlab.tech/four-front-lab.pdf)
+- [Full AI service & pricing reference](https://fourfrontlab.tech/llms-full.txt)
+- [Public sitemap](https://fourfrontlab.tech/sitemap.xml)

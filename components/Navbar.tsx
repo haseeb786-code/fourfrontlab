@@ -1,15 +1,16 @@
 'use client'
 
 import React, { useState } from 'react'
+import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
 import DarkModeToggle from './DarkModeToggle'
 
 const navLinks = [
-  { name: 'Work', href: '/portfolio' },
+  { name: 'Portfolio', href: '/portfolio' },
   { name: 'Services', href: '/services' },
-  { name: 'Pricing', href: '/#pricing' },
+  { name: 'Pricing', href: '/pricing' },
   { name: 'Team', href: '/#team' },
   { name: 'About', href: '/about' },
   { name: 'Contact', href: '/contact' },
@@ -24,12 +25,17 @@ export default function Navbar() {
       <div className="max-w-[1320px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
         {/* Brand Lockup */}
         <Link href="/" className="flex items-center gap-2.5 group whitespace-nowrap shrink-0 min-h-[44px]">
-          {/* Active Accent Dot */}
-          <span className="w-1.5 h-1.5 rounded-full bg-[var(--dm-accent)] shrink-0" />
+          <Image
+            src="/favicon.png"
+            alt=""
+            width={24}
+            height={24}
+            className="w-6 h-6 rounded-md shrink-0"
+          />
           <span className="font-mono text-xs uppercase tracking-[0.22em] text-[var(--dm-text)] font-bold group-hover:text-[var(--dm-accent)] transition-colors">
             FOUR FRONT LAB
           </span>
-          <span className="hidden sm:inline font-mono text-[10px] uppercase tracking-widest text-[var(--dm-text-muted)] font-semibold">
+          <span className="hidden xl:inline font-mono text-[10px] uppercase tracking-widest text-[var(--dm-text-muted)] font-semibold">
             / 2026
           </span>
         </Link>

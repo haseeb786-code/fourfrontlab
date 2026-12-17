@@ -372,10 +372,12 @@ export default function Footer() {
               {/* Navigation Items (4 clean, unique routes) */}
               <div className="space-y-2">
                 {[
-                  { num: '01', name: 'Selected Work', href: '/#work' },
-                  { num: '02', name: 'Services', href: '/#services' },
-                  { num: '03', name: 'Our team', href: '/#team' },
-                  { num: '04', name: 'Start a Project', href: '/#contact' },
+                  { num: '01', name: 'Portfolio', href: '/portfolio' },
+                  { num: '02', name: 'Services', href: '/services' },
+                  { num: '03', name: 'Pricing', href: '/pricing' },
+                  { num: '04', name: 'About us', href: '/about' },
+                  { num: '05', name: 'Contact', href: '/contact' },
+                  { num: '06', name: 'Free consultation', href: '/consultation' },
                 ].map((route) => (
                   <Link
                     key={route.num}

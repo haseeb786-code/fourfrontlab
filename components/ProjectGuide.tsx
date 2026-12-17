@@ -31,7 +31,8 @@ const questions = [
   ['Can we work remotely?', 'Yes. Our four partners work from Islamabad. Choose a preferred call time in your time zone and we’ll confirm by email.'],
   ['What should I send?', 'A link, your goal and a rough deadline are enough. Leave out passwords and customer records. We can discuss confidentiality before reviewing files.'],
 ]
-export default function ProjectGuide() {
+export default function ProjectGuide({ standalone = false }: { standalone?: boolean }) {
+  const Heading = standalone ? 'h1' : 'h2'
   const plans: {title: string; price: string; summary: string; href: string}[] = offerKeys.map(key => ({ ...offers[key], href: '/' + key }))
   plans.splice(3, 0, { title: 'Shopify catalog check', price: '$99', summary: 'Compare up to 100 rows and recheck corrections.', href: '/services/shopify-catalog-check' })
   return <div className="relative z-10 bg-[var(--dm-bg)] text-[var(--dm-text)]">
@@ -39,7 +40,7 @@ export default function ProjectGuide() {
       <div className="price-intro">
         <div>
           <p className="guide-label">Starting prices · USD</p>
-          <h2 id="price-title">What does it <em>cost?</em></h2>
+          <Heading id="price-title">{standalone ? <>Plans and <em>pricing</em></> : <>What does it <em>cost?</em></>}</Heading>
           <p className="guide-note">We confirm the scope and price in writing before you commit. Hosting, subscriptions and paid licenses are separate.</p>
         </div>
         <PricingArt />

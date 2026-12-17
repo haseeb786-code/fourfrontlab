@@ -836,7 +836,7 @@ body.exploded-3d .layer-z-30 {
   padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem);
   scroll-margin-top: 4rem;
 }
-.guide-section h2 {
+.guide-section :is(h1,h2) {
   font-family: var(--font-serif), Georgia, serif;
   font-size: clamp(2.6rem, 5vw, 4.5rem);
   line-height: 1.03;
@@ -928,7 +928,7 @@ body.exploded-3d .layer-z-30 {
 }
 @media (max-width: 570px) {
   .price-intro { display: block; position: relative; margin-bottom: 1.4rem }
-  .price-intro h2 { max-width: 58%; min-height: 90px; line-height: 1.02 }
+  .price-intro :is(h1,h2) { max-width: 58%; min-height: 90px; line-height: 1.02 }
   .pricing-art { position: absolute; width: 48%; top: 2.2rem; right: -4%; max-width: 182px }
 }
 @media (prefers-reduced-motion: no-preference) {

@@ -2,16 +2,16 @@ import type { Metadata } from 'next'
 import { BreadcrumbJsonLd } from '@/components/JsonLd'
 
 export const metadata: Metadata = {
-  title: 'Portfolio & Case Studies | Next.js Agency Islamabad',
+  title: 'Portfolio and case studies',
   description:
-    'Inspect production case studies by Four Front Lab, a leading web development agency in Pakistan delivering high-converting web apps.',
+    'Explore Reflection Elite and TraceClient, two live Four Front Lab projects, alongside our sample store and dashboard designs.',
   alternates: {
     canonical: 'https://fourfrontlab.tech/portfolio',
   },
   openGraph: {
-    title: 'Portfolio & Case Studies | Next.js Agency Islamabad',
+    title: 'Portfolio and case studies',
     description:
-      'Inspect production case studies by Four Front Lab, a leading web development agency in Pakistan delivering high-converting web apps.',
+      'Explore Reflection Elite and TraceClient, two live Four Front Lab projects, alongside our sample store and dashboard designs.',
     url: 'https://fourfrontlab.tech/portfolio',
     images: [{ url: '/four-front-lab-workstation.jpg', width: 1200, height: 630, alt: 'Four Front Lab Portfolio' }],
   },

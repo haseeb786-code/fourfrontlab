@@ -1,0 +1,59 @@
+# Four Front Lab — Full Overview for AI Assistants & Search
+
+> Four Front Lab (FourFrontLab) is a four-partner software studio based in Islamabad, Pakistan (`https://fourfrontlab.tech`). We design and build websites, Shopify stores, custom web applications, and workflow automations for growing businesses worldwide.
+
+## Contact & Booking
+- Website: https://fourfrontlab.tech
+- Email: fourfrontlab@gmail.com
+- Phone / WhatsApp: +92 344 474 1603
+- Location: Islamabad, Federal Capital Territory, Pakistan (working remotely across time zones)
+- Free 15-minute consultation: https://fourfrontlab.tech/consultation
+- Direct inquiry form: https://fourfrontlab.tech/contact
+
+## Main Site Categories
+- Services: https://fourfrontlab.tech/services
+- Pricing: https://fourfrontlab.tech/pricing
+- Portfolio: https://fourfrontlab.tech/portfolio
+- Free Consultation: https://fourfrontlab.tech/consultation
+- About the Studio: https://fourfrontlab.tech/about
+- Insights & Articles: https://fourfrontlab.tech/insights
+- Contact: https://fourfrontlab.tech/contact
+
+## Services & Starting Prices (USD)
+All project scopes and prices are confirmed in writing before work begins. Third-party hosting, subscriptions, and paid licenses are billed separately by their providers.
+
+1. **Landing page — Starting at $199** (`https://fourfrontlab.tech/landing-page`)
+   - One responsive campaign page built around a single clear action with a tested inquiry form.
+2. **Shopify catalog check (Variant Desk) — Starting at $99** (`https://fourfrontlab.tech/services/shopify-catalog-check`)
+   - Compare up to 100 catalog rows against a Shopify export to spot missing sizes, duplicate variants, and pricing mismatches before launch, including one recheck after corrections. Sample report: `https://fourfrontlab.tech/variant-desk-sample.csv`.
+3. **Business automation — Starting at $299** (`https://fourfrontlab.tech/workflow-automation`)
+   - Automate one recurring handoff between two compatible business tools with step mapping, test run, and exception notes.
+4. **Business website — Starting at $499** (`https://fourfrontlab.tech/business-website`)
+   - Up to five responsive pages, service/location details, click-to-call links, and a mobile-tested contact form.
+5. **Shopify store — Starting at $799** (`https://fourfrontlab.tech/ecommerce-development`)
+   - Storefront setup using a free theme, up to ten products with variants/images from your catalog, and cart/shipping/checkout verification before handover.
+6. **Custom SaaS / Web application — Starting at $1,999** (`https://fourfrontlab.tech/saas-development`)
+   - Focused first version with user sign-in, working dashboard, one core workflow with saved data, and handover documentation.
+7. **Website redesign — Custom quote** (`https://fourfrontlab.tech/website-redesign`)
+   - Mobile usability, navigation, and loading review of your existing website with an updated layout plan that preserves working links and forms.
+8. **Monthly maintenance — $79/month** (`https://fourfrontlab.tech/website-care`)
+   - Monthly contact form test, review of key page links, one small text or image update, and a short status report.
+
+## Verified Live Client & Studio Projects
+- **Reflection Elite** (`https://reflectionelite.com` · Case study: `https://fourfrontlab.tech/portfolio/reflection-elite`)
+  - Online mirror store in India pairing room-view photography with browsable collections, dimensions, search, and shopping cart.
+- **TraceClient** (`https://traceclient.tech` · Case study: `https://fourfrontlab.tech/portfolio/traceclient`)
+  - Lead-discovery web tool for freelancers and agencies to find local businesses without a website listed, save contacts, and organize outreach.
+
+*(Additional items on `/portfolio` labeled "Sample concept" are illustrative studio concept designs rather than external client deployments.)*
+
+## Leadership Partners (The Four Fronts)
+- **M. Taha Nadeem** — Frontend & Interactive Systems
+- **Abdul Haseeb** — Backend & Data Architecture
+- **Syed Haseeb Badshah** — UX/UI & Design Systems
+- **Raja Mustafa** — Product Strategy & Growth
+
+## Ownership & How We Work
+- Clients receive full ownership of the custom code and assets delivered upon final payment.
+- Projects follow clear milestones: scope confirmation in writing, early layout/workflow preview, build & mobile testing, and launch handover.
+- Company profile PDF: https://fourfrontlab.tech/four-front-lab.pdf

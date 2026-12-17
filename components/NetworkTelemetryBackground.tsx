@@ -285,7 +285,8 @@ export default function NetworkTelemetryBackground() {
     const makeGlow = ({ r, g, b }: typeof palette.primary) => {
       const tile = document.createElement('canvas')
       tile.width = tile.height = 64
-      const brush = tile.getContext('2d')!
+      const brush = tile.getContext('2d')
+      if (!brush) return tile
       const gradient = brush.createRadialGradient(32, 32, 0, 32, 32, 32)
       gradient.addColorStop(0, 'rgb(' + [r, g, b].join(',') + ')')
       gradient.addColorStop(1, 'rgba(' + [r, g, b, 0].join(',') + ')')

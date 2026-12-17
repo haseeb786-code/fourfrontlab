@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { Cormorant_Garamond, Inter, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import WhatsAppButton from '@/components/WhatsAppButton'
-import { OrganizationJsonLd, WebSiteJsonLd } from '@/components/JsonLd'
+import { OrganizationJsonLd, WebSiteJsonLd, SiteNavigationJsonLd } from '@/components/JsonLd'
 import { ThemeProvider } from '@/components/ThemeProvider'
 
 const cormorant = Cormorant_Garamond({
@@ -39,7 +39,14 @@ const previewImage = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  icons: { icon: '/logo.webp' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: 'any' },
+      { url: '/favicon.png', sizes: '192x192', type: 'image/png' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+  },
   title: {
     default: previewTitle,
     template: '%s | Four Front Lab',
@@ -104,6 +111,8 @@ export default function RootLayout({
       <head>
         <OrganizationJsonLd />
         <WebSiteJsonLd />
+        <SiteNavigationJsonLd />
+        <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM Overview" />
         {/* Anti-flash: apply saved theme before first paint */}
         <script
           dangerouslySetInnerHTML={{

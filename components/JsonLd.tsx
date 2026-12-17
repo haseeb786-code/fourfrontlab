@@ -10,7 +10,15 @@ export function OrganizationJsonLd() {
     name: 'Four Front Lab',
     alternateName: ['FourFrontLab', 'Four Front Lab Agency'],
     url: baseUrl,
-    logo: `${baseUrl}/logo.webp`,
+    logo: {
+      '@type': 'ImageObject',
+      '@id': `${baseUrl}/#logo`,
+      url: `${baseUrl}/four-front-lab-logo.png`,
+      contentUrl: `${baseUrl}/four-front-lab-logo.png`,
+      width: 512,
+      height: 512,
+      caption: 'Four Front Lab',
+    },
     image: `${baseUrl}/four-front-lab-workstation.jpg`,
     description:
       'Four Front Lab is a four-person studio in Islamabad building websites, online stores and custom software for growing businesses.',
@@ -20,6 +28,7 @@ export function OrganizationJsonLd() {
       addressRegion: 'Federal Capital Territory',
       addressCountry: 'PK',
     },
+    email: 'fourfrontlab@gmail.com',
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: '+923444741603',
@@ -50,13 +59,70 @@ export function WebSiteJsonLd() {
     '@type': 'WebSite',
     '@id': `${baseUrl}/#website`,
     name: 'Four Front Lab',
+    alternateName: 'FourFrontLab',
     url: baseUrl,
     description:
-      'Premier Next.js development and AI automation agency in Islamabad, Pakistan.',
+      'Websites, e-commerce and custom software by Four Front Lab in Islamabad, Pakistan.',
     publisher: {
       '@id': `${baseUrl}/#organization`,
     },
-    inLanguage: 'en-US',
+      inLanguage: 'en-US',
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  )
+}
+
+export function SiteNavigationJsonLd() {
+  const navItems = [
+    {
+      name: 'Services',
+      url: `${baseUrl}/services`,
+      description: 'Website design, Shopify catalog checks, workflow automation and custom software.',
+    },
+    {
+      name: 'Pricing',
+      url: `${baseUrl}/pricing`,
+      description: 'Transparent starting prices in USD, scope details, milestones and monthly care.',
+    },
+    {
+      name: 'Portfolio',
+      url: `${baseUrl}/portfolio`,
+      description: 'Live client websites including Reflection Elite and TraceClient alongside sample concepts.',
+    },
+    {
+      name: 'Free Consultation',
+      url: `${baseUrl}/consultation`,
+      description: 'Request a free 15-minute call to discuss your website or software project.',
+    },
+    {
+      name: 'About Us',
+      url: `${baseUrl}/about`,
+      description: 'Meet the four partners behind Four Front Lab in Islamabad, Pakistan.',
+    },
+    {
+      name: 'Contact',
+      url: `${baseUrl}/contact`,
+      description: 'Send a project brief or reach us directly at fourfrontlab@gmail.com.',
+    },
+  ]
+
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    '@id': `${baseUrl}/#navigation`,
+    name: 'Four Front Lab Main Categories',
+    itemListElement: navItems.map((item, idx) => ({
+      '@type': 'SiteNavigationElement',
+      position: idx + 1,
+      name: item.name,
+      description: item.description,
+      url: item.url,
+    })),
   }
 
   return (
@@ -68,8 +134,8 @@ export function WebSiteJsonLd() {
 }
 
 export function ServiceJsonLd({
-  name = 'Custom Next.js Web Development & AI Automation',
-  description = 'High-performance Next.js web development, autonomous workflow automation, custom AI integrations, and conversion architecture.',
+  name = 'Websites, online stores and custom software',
+  description = 'Website design, Shopify catalog reviews, workflow automation and software development.',
   serviceType = 'Web Development Agency',
 }: {
   name?: string

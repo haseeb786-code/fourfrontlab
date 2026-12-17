@@ -8,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://fourfrontlab.tech').replace(/\/+$/, '')
   const staticRoutes = [
-    '', '/consultation', ...offerKeys.map(key => '/' + key), '/about', '/services', '/services/website-development',
+    '', '/pricing', '/consultation', ...offerKeys.map(key => '/' + key), '/about', '/services', '/services/website-development',
     '/services/shopify-catalog-check', '/services/business-automation', '/services/ai-solutions',
     '/services/digital-marketing', '/services/custom-software',
     '/portfolio', '/insights', '/contact', '/privacy', '/terms',
