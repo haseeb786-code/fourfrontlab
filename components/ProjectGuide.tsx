@@ -1,6 +1,19 @@
 import Link from 'next/link'
 import { ArrowUpRight, Download, Plus } from 'lucide-react'
 import { offerKeys, offers } from '@/lib/offers'
+import PricingArt from './PricingArt'
+import { PanelsTopLeft, PenTool, ShoppingBag, ListChecks, Layers, MousePointer2, Workflow, Wrench, type LucideIcon } from 'lucide-react'
+
+const visuals: Record<string, [LucideIcon, string]> = {
+  '/business-website': [PanelsTopLeft, 'lime'],
+  '/website-redesign': [PenTool, 'violet'],
+  '/ecommerce-development': [ShoppingBag, 'aqua'],
+  '/services/shopify-catalog-check': [ListChecks, 'apricot'],
+  '/saas-development': [Layers, 'violet'],
+  '/landing-page': [MousePointer2, 'lime'],
+  '/workflow-automation': [Workflow, 'apricot'],
+  '/website-care': [Wrench, 'aqua'],
+}
 
 const steps = [
   ['Free consultation', 'Tell us what customers need to do and what gets in their way. We’ll identify a practical first step.'],
@@ -22,15 +35,25 @@ export default function ProjectGuide() {
   const plans: {title: string; price: string; summary: string; href: string}[] = offerKeys.map(key => ({ ...offers[key], href: '/' + key }))
   plans.splice(3, 0, { title: 'Shopify catalog check', price: '$99', summary: 'Compare up to 100 rows and recheck corrections.', href: '/services/shopify-catalog-check' })
   return <div className="relative z-10 bg-[var(--dm-bg)] text-[var(--dm-text)]">
-    <section id="pricing" className="guide-section">
-      <p className="guide-label">Project estimates · USD</p>
-      <h2>What does it cost?</h2>
-      <p className="guide-note">Starting prices cover the work listed below. We confirm scope and cost in writing before you commit. Hosting, subscriptions and paid licenses are separate.</p>
-      <div className="grid lg:grid-cols-2 lg:gap-x-12 mt-9">
-        {plans.map(plan => <Link key={plan.href} href={plan.href} prefetch={false} className="plan-link group">
-          <div><h3 className="font-semibold text-lg">{plan.title}</h3><p className="text-sm mt-1 text-[var(--dm-text-muted)]">{plan.summary}</p></div>
-          <span className="font-semibold text-right">{plan.price}</span><ArrowUpRight size={18} aria-hidden className="motion-safe:group-hover:-translate-y-1 transition-transform"/>
-        </Link>)}
+    <section id="pricing" aria-labelledby="price-title" className="guide-section">
+      <div className="price-intro">
+        <div>
+          <p className="guide-label">Starting prices · USD</p>
+          <h2 id="price-title">What does it <em>cost?</em></h2>
+          <p className="guide-note">We confirm the scope and price in writing before you commit. Hosting, subscriptions and paid licenses are separate.</p>
+        </div>
+        <PricingArt />
+      </div>
+      <div className="plan-grid">
+        {plans.map(plan => {
+          const [Icon, tone] = visuals[plan.href]
+          return <Link key={plan.href} href={plan.href} prefetch={false} className={'plan-link ' + tone}>
+            <span className="plan-icon"><Icon aria-hidden size={23} strokeWidth={1.75}/></span>
+            <div className="plan-copy"><h3>{plan.title}</h3><p>{plan.summary}</p></div>
+            <span className="plan-price">{plan.price}</span>
+            <span className="plan-arrow"><ArrowUpRight size={17} aria-hidden /></span>
+          </Link>
+        })}
       </div>
     </section>
     <section id="process" className="bg-[#11150f] text-[#f4f4ed]">

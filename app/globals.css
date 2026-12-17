@@ -848,21 +848,117 @@ body.exploded-3d .layer-z-30 {
   text-transform: uppercase;
   letter-spacing: .13em;
 }
-.guide-note { max-width: 42rem; margin-top: 1.2rem; line-height: 1.65 }
+#pricing {
+  --lime: #557100;
+  --violet: #6942ba;
+  --aqua: #007478;
+  --apricot: #a34710;
+  --paper: #fff;
+  padding-block: clamp(3rem, 5vw, 4.5rem);
+}
+.dark #pricing {
+  --lime: #c8f542;
+  --violet: #c4a4ff;
+  --aqua: #59e3dc;
+  --apricot: #ffae71;
+  --paper: #121519;
+}
+.price-intro {
+  display: grid;
+  grid-template-columns: 1fr 35%;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+}
+.price-intro .guide-label { display: flex; align-items: center; gap: .7rem; color: var(--lime) }
+.price-intro .guide-label::before { content: ''; width: 2rem; height: 2px; background: currentColor }
+.price-intro em { color: var(--lime) }
+.price-intro .guide-note { max-width: 38rem; color: var(--dm-text-muted); line-height: 1.55; margin-top: 1rem }
+.pricing-art {
+  width: 100%;
+  background: radial-gradient(ellipse, color-mix(in srgb,var(--aqua) 12%,transparent), transparent 66%);
+}
+.plan-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px 18px }
+.plan-link.lime { --tone: var(--lime) }
+.plan-link.violet { --tone: var(--violet) }
+.plan-link.apricot { --tone: var(--apricot) }
+.plan-link.aqua { --tone: var(--aqua) }
 .plan-link {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: auto 1fr auto auto;
+  gap: .85rem;
   align-items: center;
-  gap: .75rem;
-  padding: 1.3rem 0;
-  border-top: 1px solid var(--dm-border);
+  padding: 1.15rem;
+  border: 1px solid color-mix(in srgb,var(--tone) 16%,var(--dm-border));
+  background: radial-gradient(ellipse 55% 180% at 0 0, color-mix(in srgb,var(--tone) 10%,transparent),transparent), var(--paper);
+  border-radius: 18px;
+  position: relative;
+  isolation: isolate;
 }
-.plan-link:hover h3 { text-decoration: underline; text-underline-offset: .2em }
-@media (max-width: 480px) {
-  .plan-link { grid-template-columns: 1fr auto }
-  .plan-link div { grid-column: span 2 }
-  .plan-link span { text-align: left }
+.plan-icon, .plan-arrow {
+  display: grid;
+  place-items: center;
+  color: var(--tone);
+  border: 1px solid color-mix(in srgb,var(--tone) 28%,transparent);
 }
+.plan-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: color-mix(in srgb,var(--tone) 11%,var(--paper));
+  box-shadow: inset 0 1px 0 #ffffff20, 0 4px 0 color-mix(in srgb,var(--tone) 20%,var(--paper));
+}
+.plan-arrow { width: 30px; height: 30px; border-radius: 50% }
+.plan-copy h3 { font: inherit; font-weight: 650; line-height: 1.25; font-size: 1.08rem }
+.plan-copy p { margin-top: .35rem; font-size: .88rem; color: var(--dm-text-muted); line-height: 1.45 }
+.plan-price { font-weight: 650; color: var(--tone); font-size: 1.14rem; letter-spacing: -.025em }
+.plan-link:is(:hover,:focus-visible) { border-color: var(--tone) }
+.plan-link:is(:hover,:focus-visible) .plan-arrow { background: var(--tone); color: var(--paper) }
+.plan-link:focus-visible { outline: 2px solid var(--tone); outline-offset: 3px }
+@media (max-width: 1060px) {
+  .plan-link { grid-template-columns: auto 1fr auto; gap: .65rem .95rem }
+  .plan-copy { grid-column: 2 / 4 }
+  .plan-icon { align-self: start; grid-row: 1 / 3 }
+  .plan-price { grid-column: 2 }
+}
+@media (max-width: 760px) {
+  .plan-grid { grid-template-columns: 1fr }
+  .plan-link { padding: 1rem }
+  .plan-icon { width: 39px; height: 39px; border-radius: 11px }
+}
+@media (max-width: 570px) {
+  .price-intro { display: block; position: relative; margin-bottom: 1.4rem }
+  .price-intro h2 { max-width: 58%; min-height: 90px; line-height: 1.02 }
+  .pricing-art { position: absolute; width: 48%; top: 2.2rem; right: -4%; max-width: 182px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .price-sheet { animation: sheet-float 4s ease-in-out infinite alternate }
+  .sheet-0 { animation-delay: -3.2s }
+  .sheet-1 { animation-delay: -1.6s }
+  .price-orbit { animation: orbit-shift 6s ease-in-out infinite alternate; transform-origin: center }
+  .plan-link { transition: transform .32s ease, border-color .3s, box-shadow .32s }
+  .plan-icon, .plan-arrow { transition: transform .35s ease, background .25s, color .25s }
+  .plan-link:active { transform: scale(.985) }
+  @media (hover:hover) {
+    .plan-link:hover {
+      transform: perspective(900px) translateY(-4px) rotateX(3deg);
+      box-shadow: 0 12px 26px -12px color-mix(in srgb,var(--tone) 36%,transparent);
+    }
+    .plan-link:hover .plan-icon { transform: translateY(-4px) rotate(-9deg) scale(1.08) }
+    .plan-link:hover .plan-arrow { transform: rotate(45deg) }
+  }
+  @supports (animation-timeline: view()) {
+    .plan-link {
+      animation: plan-enter linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    .plan-link:nth-child(even) { animation-range: entry 10% entry 115% }
+  }
+}
+@keyframes sheet-float { from { transform: translateY(-7px) } to { transform: translateY(7px) } }
+@keyframes orbit-shift { from { transform: rotate(-4deg) } to { transform: rotate(5deg) } }
+@keyframes plan-enter { from { opacity: .55; translate: 0 18px } to { opacity: 1; translate: 0 0 } }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
     .process-stop {
