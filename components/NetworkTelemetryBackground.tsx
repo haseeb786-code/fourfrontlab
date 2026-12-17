@@ -208,9 +208,9 @@ export default function NetworkTelemetryBackground() {
     let height = 0
 
     const handleResize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
       width = Math.max(window.innerWidth || 0, 1)
       height = Math.max(window.innerHeight || 0, 1)
+      const dpr = Math.min(window.devicePixelRatio || 1, width < 768 ? 1.25 : 1.5, Math.sqrt(2500000 / (width * height)))
       canvas.width = width * dpr
       canvas.height = height * dpr
       canvas.style.width = `${width}px`
@@ -265,7 +265,11 @@ export default function NetworkTelemetryBackground() {
       if (docHeight <= 0) return
       const scrollFraction = window.scrollY / docHeight
       // When scroll passes 75% (entering Contact/Footer area), fade out completely
-      active = scrollFraction < 0.76
+      const next = scrollFraction < 0.76
+      if (next === active) return
+      active = next
+      if (active) animFrameId.current = requestAnimationFrame(render)
+      else cancelAnimationFrame(animFrameId.current)
       setIsVisible(active)
     }
 
@@ -277,6 +281,21 @@ export default function NetworkTelemetryBackground() {
     // Animation variables
     let globalTime = 0
 
+    // Reuse each soft glow across nodes and moving packets.
+    const makeGlow = ({ r, g, b }: typeof palette.primary) => {
+      const tile = document.createElement('canvas')
+      tile.width = tile.height = 64
+      const brush = tile.getContext('2d')!
+      const gradient = brush.createRadialGradient(32, 32, 0, 32, 32, 32)
+      gradient.addColorStop(0, 'rgb(' + [r, g, b].join(',') + ')')
+      gradient.addColorStop(1, 'rgba(' + [r, g, b, 0].join(',') + ')')
+      brush.fillStyle = gradient
+      brush.fillRect(0, 0, 64, 64)
+      return tile
+    }
+    const primaryGlow = makeGlow(palette.primary)
+    const cyanGlow = makeGlow(palette.cyan)
+    const goldGlow = makeGlow(palette.gold)
     let lastFrame = 0
     const render = (now: number) => {
       animFrameId.current = requestAnimationFrame(render)
@@ -403,13 +422,10 @@ export default function NetworkTelemetryBackground() {
 
         // Glowing outer aura
         const auraRadius = (node.size + 4) * scale
-        const grad = ctx.createRadialGradient(node.x, node.y, 0, node.x, node.y, auraRadius * 2)
-        grad.addColorStop(0, `rgba(${color.r}, ${color.g}, ${color.b}, ${alpha * 0.45})`)
-        grad.addColorStop(1, `rgba(${color.r}, ${color.g}, ${color.b}, 0)`)
-        ctx.beginPath()
-        ctx.arc(node.x, node.y, auraRadius * 2, 0, Math.PI * 2)
-        ctx.fillStyle = grad
-        ctx.fill()
+        const radius = auraRadius * 2
+        ctx.globalAlpha = alpha * 0.45
+        ctx.drawImage(node.conn === 'ai' ? primaryGlow : cyanGlow, node.x - radius, node.y - radius, radius * 2, radius * 2)
+        ctx.globalAlpha = 1
 
         // Solid core node
         ctx.beginPath()
@@ -620,13 +636,10 @@ export default function NetworkTelemetryBackground() {
         const pktRadius = pkt.stage === 'hub-core' ? 5 : 4
 
         // Glowing packet aura
-        const aura = ctx.createRadialGradient(px, py, 0, px, py, pktRadius + 9)
-        aura.addColorStop(0, `rgba(${pktColor.r}, ${pktColor.g}, ${pktColor.b}, 0.8)`)
-        aura.addColorStop(1, `rgba(${pktColor.r}, ${pktColor.g}, ${pktColor.b}, 0)`)
-        ctx.beginPath()
-        ctx.arc(px, py, pktRadius + 9, 0, Math.PI * 2)
-        ctx.fillStyle = aura
-        ctx.fill()
+        const glowRadius = pktRadius + 9
+        ctx.globalAlpha = 0.8
+        ctx.drawImage(pkt.stage === 'hub-core' ? goldGlow : primaryGlow, px - glowRadius, py - glowRadius, glowRadius * 2, glowRadius * 2)
+        ctx.globalAlpha = 1
 
         // Solid packet head
         ctx.beginPath()
@@ -709,7 +722,7 @@ export default function NetworkTelemetryBackground() {
     }
 
     handleScroll()
-    animFrameId.current = requestAnimationFrame(render)
+    if (active) animFrameId.current = requestAnimationFrame(render)
 
     return () => {
       window.removeEventListener('resize', handleResize)

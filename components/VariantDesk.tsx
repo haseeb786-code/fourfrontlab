@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { ArrowUpRight, CheckCircle2, AlertTriangle } from 'lucide-react'
-import { motion, useReducedMotion } from 'framer-motion'
+import { useEffect, useRef } from 'react'
 
 const diffRows = [
   { sku: 'Navy shirt', label: 'Missing size XL', status: 'warn' },
@@ -11,7 +11,16 @@ const diffRows = [
 ]
 
 export default function VariantDesk() {
-  const reduceMotion = useReducedMotion()
+  const monitor = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const stage = monitor.current
+    if (!stage) return
+    const observer = new IntersectionObserver(([entry]) => {
+      stage.toggleAttribute('data-active', entry.isIntersecting)
+    })
+    observer.observe(stage)
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <Link
@@ -33,7 +42,7 @@ export default function VariantDesk() {
       </div>
 
       {/* Animated Workstation Preview */}
-      <div className="lg:col-span-5 monitor-stage" aria-hidden="true">
+      <div ref={monitor} className="lg:col-span-5 monitor-stage" aria-hidden="true">
         <div className="monitor-screen rounded-xl bg-[#11150e] text-[#f5f5f0] border border-[#2a3322] shadow-2xl overflow-hidden">
           {/* Monitor Top Bar */}
           <div className="flex items-center justify-between px-3.5 py-2 border-b border-white/10 bg-[#181d14]">
@@ -49,21 +58,13 @@ export default function VariantDesk() {
 
           {/* Scanning Body */}
           <div className="relative p-2 sm:p-3.5 space-y-2 font-mono text-[11px]">
-            {!reduceMotion && (
-              <motion.div
-                className="pointer-events-none absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-[#c8f542]/15 to-transparent"
-                animate={{ y: [-12, 108, -12] }}
-                transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
-              />
-            )}
+            <div className="catalog-beam pointer-events-none absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-[#c8f542]/15 to-transparent" />
 
             {diffRows.map((row, idx) => (
-              <motion.div
+              <div
                 key={row.sku}
-                initial={reduceMotion ? false : { opacity: 0.7, x: -4 }}
-                whileInView={reduceMotion ? undefined : { opacity: 1, x: 0 }}
-                transition={{ delay: idx * 0.12, duration: 0.35 }}
-                className="flex items-center justify-between gap-2 rounded-lg bg-white/5 px-2.5 py-1.5 border border-white/5"
+                style={{ animationDelay: idx * 120 + "ms" }}
+                className="catalog-row flex items-center justify-between gap-2 rounded-lg bg-white/5 px-2.5 py-1.5 border border-white/5"
               >
                 <span className="text-white/70">{row.sku}</span>
                 <span className="truncate text-white/90">{row.label}</span>
@@ -72,7 +73,7 @@ export default function VariantDesk() {
                 ) : (
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 )}
-              </motion.div>
+              </div>
             ))}
           </div>
         </div>

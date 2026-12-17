@@ -28,8 +28,8 @@ export default function HeroEditorial() {
           src="/images/hero-bg-theme.png"
           alt="Ethereal Anti-Gravity Wave & Bokeh Theme"
           fill
-          priority
-          sizes="100vw"
+          preload
+          sizes="(max-width: 1024px) 100vw, 1024px"
           className={`object-cover object-center transition-opacity duration-700 ${
             isDark
               ? 'opacity-25 invert-[0.9] hue-rotate-180 brightness-[0.7] contrast-[1.2]'

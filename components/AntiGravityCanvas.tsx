@@ -1,7 +1,6 @@
 'use client'
 
 import React, { useEffect, useRef } from 'react'
-import { useReducedMotion } from 'framer-motion'
 
 interface Particle {
   x: number
@@ -19,13 +18,12 @@ interface Particle {
 }
 
 export default function AntiGravityCanvas() {
-  const reduceMotion = useReducedMotion()
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const mouseRef = useRef<{ x: number; y: number; active: boolean }>({ x: -1000, y: -1000, active: false })
   const animFrameRef = useRef<number | undefined>(undefined)
 
   useEffect(() => {
-    if (reduceMotion) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
     const canvas = canvasRef.current
     if (!canvas) return
 
@@ -112,9 +110,9 @@ export default function AntiGravityCanvas() {
         for (let j = i + 1; j < particles.length; j++) {
           const dx = particles[i].x - particles[j].x
           const dy = particles[i].y - particles[j].y
-          const dist = Math.sqrt(dx * dx + dy * dy)
-
-          if (dist < 75) {
+          const squared = dx * dx + dy * dy
+          if (squared < 75 * 75) {
+            const dist = Math.sqrt(squared)
             const lineAlpha = (1 - dist / 75) * 0.18
             ctx.strokeStyle = `rgba(229, 169, 60, ${lineAlpha})`
             ctx.lineWidth = 0.75
@@ -193,24 +191,23 @@ export default function AntiGravityCanvas() {
       }
     }
 
-    let isVisible = true
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        isVisible = entry.isIntersecting
-        if (isVisible) {
-          if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
-          animFrameRef.current = requestAnimationFrame(render)
-        } else if (animFrameRef.current) {
-          cancelAnimationFrame(animFrameRef.current)
-        }
-      },
-      { threshold: 0.05 }
-    )
-
+    let isVisible = false
+    const sync = () => {
+      if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
+      if (reduced.matches) ctx.clearRect(0, 0, width, height)
+      else if (isVisible && !document.hidden) animFrameRef.current = requestAnimationFrame(render)
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting
+      sync()
+    })
     observer.observe(canvas)
-    render()
+    reduced.addEventListener('change', sync)
+    document.addEventListener('visibilitychange', sync)
 
     return () => {
+      reduced.removeEventListener('change', sync)
+      document.removeEventListener('visibilitychange', sync)
       observer.disconnect()
       window.removeEventListener('resize', handleResize)
       if (parent) {
@@ -219,7 +216,7 @@ export default function AntiGravityCanvas() {
       }
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
     }
-  }, [reduceMotion])
+  }, [])
 
   return (
     <canvas

@@ -3,7 +3,6 @@
 import React, { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
 import StudioScene from './StudioScene'
-import { motion, useScroll, useTransform } from 'framer-motion'
 import { useTheme } from './ThemeProvider'
 import {
   ArrowUpRight,
@@ -76,13 +75,19 @@ export default function ContactEditorial() {
   const [error, setError] = useState('')
 
   const sectionRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start end', 'end start'],
-  })
-
-  // Subtle parallax depth translation for the workstation background image
-  const bgY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%'])
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section || CSS.supports('animation-timeline: view()')) return
+    const update = () => {
+      const { top, height } = section.getBoundingClientRect()
+      if (top > innerHeight || top + height < 0) return
+      const progress = (innerHeight - top) / (innerHeight + height)
+      section.style.setProperty('--drift', (progress * 12 - 6) + '%')
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    return () => window.removeEventListener('scroll', update)
+  }, [])
 
   const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null)
   const isMountedRef = useRef(true)
@@ -195,9 +200,7 @@ export default function ContactEditorial() {
           dark contrast, parallax drift, and seamless vignette blending
       ───────────────────────────────────────────────────────────── */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden select-none z-0">
-        <motion.div
-          style={{ y: bgY }}
-          className="relative w-full h-[120%] -top-[10%]"
+        <div className="contact-drift relative w-full h-[120%] -top-[10%]"
         >
           <Image
             src="/images/contact-hardware-bg.webp"
@@ -206,7 +209,7 @@ export default function ContactEditorial() {
             sizes="100vw"
             className="object-cover object-center grayscale contrast-125 brightness-[0.18] opacity-40 transition-all duration-700"
           />
-        </motion.div>
+        </div>
 
         {/* Multi-layered dark vignette masks to melt image into pure #080808 */}
         <div className="absolute inset-0 bg-gradient-to-b from-[#080808] via-transparent to-[#080808]" />

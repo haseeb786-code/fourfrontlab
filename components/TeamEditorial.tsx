@@ -107,7 +107,6 @@ function MemberPortrait({
           fill
           sizes="(max-width: 640px) 100vw, 360px"
           className="object-cover object-top filter grayscale contrast-110 brightness-95 group-hover:grayscale-0 group-hover:brightness-105 group-hover:scale-105 transition-all duration-400 ease-out"
-          priority={member.id === '01' || member.id === '02'}
           onError={() => {
             if (imgSrc !== member.fallbackAvatarUrl) {
               setImgSrc(member.fallbackAvatarUrl)

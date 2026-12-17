@@ -1,8 +1,7 @@
 'use client'
 
-import React, { useState, useRef, useCallback } from 'react'
+import React, { useEffect, useRef } from 'react'
 import Image from 'next/image'
-import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'framer-motion'
 import AntiGravityCanvas from './AntiGravityCanvas'
 
 interface HeroSplitShowcaseProps {
@@ -10,86 +9,50 @@ interface HeroSplitShowcaseProps {
 }
 
 export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
-  const reduceMotion = useReducedMotion()
   const containerRef = useRef<HTMLDivElement>(null)
-  const [sliderPos, setSliderPos] = useState<number>(50)
-  const [isHovered, setIsHovered] = useState<boolean>(false)
-  const [isDragging, setIsDragging] = useState<boolean>(false)
-
-  // 3D Parallax Tilt
-  const mouseX = useMotionValue(0)
-  const mouseY = useMotionValue(0)
-  const springConfig = { damping: 25, stiffness: 120 }
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [6, -6]), springConfig)
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), springConfig)
-
-  // Update slider position from clientX
-  const updateSliderFromClientX = useCallback((clientX: number) => {
-    if (!containerRef.current) return
-    const rect = containerRef.current.getBoundingClientRect()
-    const rawPos = ((clientX - rect.left) / rect.width) * 100
-    const clampedPos = Math.max(8, Math.min(92, rawPos))
-    setSliderPos(clampedPos)
+  useEffect(() => {
+    const el = containerRef.current
+    if (!el) return
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let frame = 0
+    let pointer: PointerEvent
+    const move = (event: PointerEvent) => {
+      pointer = event
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        const rect = el.getBoundingClientRect()
+        const x = (pointer.clientX - rect.left) / rect.width
+        const y = (pointer.clientY - rect.top) / rect.height
+        el.style.setProperty('--split', Math.max(8, Math.min(92, x * 100)) + '%')
+        if (!reduced.matches && pointer.pointerType === 'mouse') {
+          el.style.setProperty('--pitch', (0.5 - y) * 12 + 'deg')
+          el.style.setProperty('--yaw', (x - 0.5) * 16 + 'deg')
+        }
+      })
+    }
+    const reset = () => {
+      cancelAnimationFrame(frame)
+      frame = 0
+      el.style.removeProperty('--pitch')
+      el.style.removeProperty('--yaw')
+    }
+    el.addEventListener('pointermove', move)
+    el.addEventListener('pointerdown', move)
+    el.addEventListener('pointerleave', reset)
+    return () => {
+      reset()
+      el.removeEventListener('pointermove', move)
+      el.removeEventListener('pointerdown', move)
+      el.removeEventListener('pointerleave', reset)
+    }
   }, [])
-
-  // Mouse move handler (tracks 3D tilt + slider position)
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!containerRef.current) return
-    const rect = containerRef.current.getBoundingClientRect()
-    const x = (e.clientX - rect.left) / rect.width - 0.5
-    const y = (e.clientY - rect.top) / rect.height - 0.5
-    if (!reduceMotion) {
-      mouseX.set(x)
-      mouseY.set(y)
-    }
-
-    updateSliderFromClientX(e.clientX)
-  }
-
-  const handleMouseEnter = () => {
-    setIsHovered(true)
-  }
-
-  const handleMouseLeave = () => {
-    setIsHovered(false)
-    setIsDragging(false)
-    mouseX.set(0)
-    mouseY.set(0)
-  }
-
-  const handleMouseDown = (e: React.MouseEvent) => {
-    setIsDragging(true)
-    updateSliderFromClientX(e.clientX)
-  }
-
-  // Touch move handlers for mobile devices
-  const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (e.touches.length > 0) {
-      setIsHovered(true)
-      updateSliderFromClientX(e.touches[0].clientX)
-    }
-  }
-
-  const handleTouchEnd = () => {
-    setIsHovered(false)
-    setIsDragging(false)
-  }
 
   return (
     <div className="relative w-full perspective-[1200px] select-none">
-      <motion.div
+      <div
         ref={containerRef}
-        style={{ rotateX, rotateY, transformStyle: 'preserve-3d' }}
-        onMouseMove={handleMouseMove}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
-        onMouseDown={handleMouseDown}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-        initial={{ opacity: 0, y: 15 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className={`relative w-full aspect-[509/456] rounded-xl overflow-hidden cursor-ew-resize transition-all duration-300 ${
+        className={`relative w-full hero-comparison aspect-[509/456] rounded-xl overflow-hidden cursor-ew-resize ${
           isDark
             ? 'border border-[#2A2F3A] bg-[#0E1014] shadow-[0_20px_50px_rgba(0,0,0,0.65)]'
             : 'border border-[#E0E2DE]/90 bg-[#EFEFEA]/50 shadow-2xl'
@@ -106,8 +69,8 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
             src="/images/antigravity_hero_concept.jpg"
             alt="Architectural Anti-Gravity Workspace Draft"
             fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            preload
+            sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1320px) 46vw, 580px"
             className={`object-cover object-center ${
               isDark
                 ? 'grayscale contrast-[1.6] brightness-[0.55] invert-[0.1]'
@@ -167,7 +130,7 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
         <div
           className="absolute inset-0 overflow-hidden pointer-events-none will-change-[clip-path]"
           style={{
-            clipPath: `inset(0 0 0 ${sliderPos}%)`,
+            clipPath: 'inset(0 0 0 var(--split, 50%))',
           }}
         >
           {/* Full Color Vibrant Render */}
@@ -175,8 +138,8 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
             src="/images/antigravity_hero_concept.jpg"
             alt="Elite Anti-Gravity Production Workspace"
             fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
+            loading="eager"
+            sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1320px) 46vw, 580px"
             className="object-cover object-center transition-transform duration-700"
           />
 
@@ -262,7 +225,7 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
         ───────────────────────────────────────────────────────────── */}
         <div
           className="absolute top-0 bottom-0 pointer-events-none z-30 flex items-center justify-center -translate-x-1/2 will-change-[left]"
-          style={{ left: `${sliderPos}%` }}
+          style={{ left: 'var(--split, 50%)' }}
         >
           {/* Laser-Sharp Vertical Divider Line */}
           <div
@@ -323,7 +286,7 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
             DESIGN &amp; DEVELOPMENT
           </span>
         </div>
-      </motion.div>
+      </div>
     </div>
   )
 }

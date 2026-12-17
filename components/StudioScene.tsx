@@ -38,7 +38,7 @@ export default function StudioScene({ name }: { name: typeof scenes[number] }) {
       if (visible && !document.hidden) paint(performance.now())
     }
     const resize = new ResizeObserver(([entry]) => {
-      const ratio = Math.min(devicePixelRatio, 2)
+      const ratio = Math.min(devicePixelRatio, window.innerWidth < 768 ? 1.5 : 2)
       canvas.width = Math.round(entry.contentRect.width * ratio)
       canvas.height = Math.round(entry.contentRect.height * ratio)
       sync()

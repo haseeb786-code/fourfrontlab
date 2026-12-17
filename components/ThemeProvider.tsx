@@ -2,7 +2,6 @@
 
 import React, { createContext, useContext, useEffect, useState } from 'react'
 
-import { MotionConfig } from 'framer-motion'
 
 type Theme = 'light' | 'dark'
 
@@ -78,7 +77,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme, setTheme, mounted }}>
-      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+      {children}
     </ThemeContext.Provider>
   )
 }
