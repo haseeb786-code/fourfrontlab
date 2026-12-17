@@ -76,6 +76,29 @@ export default function AntiGravityCanvas() {
       })
     }
 
+    // Rasterize the soft shadows once. Only position and opacity change per frame.
+    const sprites = particles.map(p => {
+      if (p.type === 'dot') return null
+      const tile = document.createElement('canvas')
+      tile.width = p.glyph ? 72 : 32
+      tile.height = 32
+      const brush = tile.getContext('2d')
+      if (!brush) return null
+      brush.fillStyle = p.color + '1)'
+      if (p.glyph) {
+        brush.font = '600 10px monospace'
+        brush.shadowColor = p.color + '0.6)'
+        brush.shadowBlur = 6
+        brush.fillText(p.glyph, 16, 16)
+      } else {
+        brush.shadowColor = p.color + '0.8)'
+        brush.shadowBlur = 8
+        brush.arc(16, 16, p.size, 0, Math.PI * 2)
+        brush.fill()
+      }
+      return tile
+    })
+
     const handleMouseMove = (e: MouseEvent) => {
       const rect = canvas.getBoundingClientRect()
       mouseRef.current = {
@@ -168,23 +191,11 @@ export default function AntiGravityCanvas() {
         const currentAlpha = p.baseAlpha + Math.sin(time * 2 + p.pulseOffset) * 0.2
         const safeAlpha = Math.max(0.1, Math.min(1, currentAlpha))
 
-        if (p.type === 'glyph' && p.glyph) {
-          // Render floating code tag
-          ctx.font = '600 10px var(--font-mono), monospace'
-          ctx.fillStyle = p.color + safeAlpha + ')'
-          ctx.shadowColor = p.color + '0.6)'
-          ctx.shadowBlur = 6
-          ctx.fillText(p.glyph, p.x, p.y)
-          ctx.shadowBlur = 0
-        } else if (p.type === 'node') {
-          // Render glowing circuit node
-          ctx.beginPath()
-          ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2)
-          ctx.fillStyle = p.color + safeAlpha + ')'
-          ctx.shadowColor = p.color + '0.8)'
-          ctx.shadowBlur = 8
-          ctx.fill()
-          ctx.shadowBlur = 0
+        const sprite = sprites[i]
+        if (sprite) {
+          ctx.globalAlpha = safeAlpha
+          ctx.drawImage(sprite, p.x - 16, p.y - 16)
+          ctx.globalAlpha = 1
         } else {
           // Render digital debris dot
           ctx.beginPath()

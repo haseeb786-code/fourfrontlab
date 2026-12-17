@@ -31,7 +31,9 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
         }
       })
     }
-    const reset = () => {
+    const reset = (event?: PointerEvent) => {
+      // A quick tap can end before the frame that applies its split position.
+      if (event?.pointerType === 'touch') return
       cancelAnimationFrame(frame)
       frame = 0
       el.style.removeProperty('--pitch')
