@@ -262,14 +262,14 @@ export default function ContactEditorial() {
             <div className="absolute inset-0 bg-gradient-to-t from-[#F4F4F2]/30 via-transparent to-[#F4F4F2]/20 dark:from-[#0B0C0E]/50 dark:via-transparent dark:to-[#0B0C0E]/40 pointer-events-none" />
 
             {/* Corner HUD Telemetry - Crisp Technical Brackets */}
-            <div className="absolute top-4 sm:top-6 left-5 sm:left-8 md:left-12 flex items-center gap-2 px-3 py-1 rounded-md border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/85 dark:bg-[#13161B]/85 backdrop-blur-md shadow-xs z-10">
+            <div className="absolute top-4 sm:top-6 left-5 sm:left-8 md:left-12 flex items-center gap-2 px-3 py-1 rounded-md border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/85 dark:bg-[#13161B]/85 md:backdrop-blur-md shadow-xs z-10">
               <span className="text-[#687D3B] dark:text-[#c8f542] font-mono font-bold text-xs">&gt;_</span>
               <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] font-semibold tracking-wider text-[#121316] dark:text-[#F5F5F0]">
                 FOUR FRONT LAB
               </span>
             </div>
 
-            <div className="absolute top-4 sm:top-6 right-5 sm:right-8 md:right-12 hidden xs:flex items-center gap-2 px-3 py-1 rounded-md border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/85 dark:bg-[#13161B]/85 backdrop-blur-md shadow-xs z-10">
+            <div className="absolute top-4 sm:top-6 right-5 sm:right-8 md:right-12 hidden xs:flex items-center gap-2 px-3 py-1 rounded-md border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/85 dark:bg-[#13161B]/85 md:backdrop-blur-md shadow-xs z-10">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10b981] animate-pulse" />
               <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] font-semibold tracking-wider text-[#121316] dark:text-[#F5F5F0]">
                 ISLAMABAD, PAKISTAN
@@ -279,7 +279,7 @@ export default function ContactEditorial() {
             <StudioScene name="workstation" />
             <div className="relative z-10 flex flex-col items-center text-center max-w-[700px] lg:w-1/2 mt-6 sm:mt-4">
               {/* Ready Badge with Live Ping Beacon */}
-              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/90 dark:bg-[#13161B]/90 backdrop-blur-md shadow-xs mb-5 sm:mb-6">
+              <div className="inline-flex items-center gap-2.5 px-3.5 sm:px-4 py-1.5 rounded-full border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/90 dark:bg-[#13161B]/90 md:backdrop-blur-md shadow-xs mb-5 sm:mb-6">
                 <span className="relative flex h-2 w-2">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#10b981] opacity-75" />
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#10b981]" />
@@ -345,7 +345,7 @@ export default function ContactEditorial() {
               </div>
 
               {/* Sharp Channel List */}
-              <div className="border-t border-[#1f1f1f] bg-[#0c0c0c]/80 backdrop-blur-sm border-l border-r">
+              <div className="border-t border-[#1f1f1f] bg-[#0c0c0c]/80 md:backdrop-blur-sm border-l border-r">
                 {channels.map((ch) => {
                   const isCopied = copiedKey === ch.id
                   return (
@@ -398,7 +398,7 @@ export default function ContactEditorial() {
               </div>
 
               {/* Station SLA Metric Strip */}
-              <div className="p-4 border border-[#1f1f1f] bg-[#0c0c0c]/80 backdrop-blur-sm flex items-center justify-between font-mono text-[10px] text-[#a3a3a3]">
+              <div className="p-4 border border-[#1f1f1f] bg-[#0c0c0c]/80 md:backdrop-blur-sm flex items-center justify-between font-mono text-[10px] text-[#a3a3a3]">
                 <div className="flex items-center gap-2">
                   <Activity className="w-3.5 h-3.5 text-[#c8f542]" />
                   <span>ISLAMABAD</span>
@@ -408,7 +408,7 @@ export default function ContactEditorial() {
             </div>
 
             {/* Right Column (7 cols): Sharp Brief Form with Backdrop Filter */}
-            <div className="lg:col-span-7 bg-[#0c0c0c]/90 backdrop-blur-md border border-[#1f1f1f] p-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+            <div className="lg:col-span-7 bg-[#0c0c0c]/90 md:backdrop-blur-md border border-[#1f1f1f] p-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
               <h3 className="font-editorial text-2xl sm:text-3xl font-normal text-[#f5f5f0] mb-2">
                 Tell us about your project
               </h3>

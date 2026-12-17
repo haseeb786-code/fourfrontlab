@@ -19,7 +19,7 @@ export default function Navbar() {
   const pathname = usePathname()
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--dm-navbar-bg)] backdrop-blur-md border-b border-[var(--dm-border)] transition-colors duration-300">
+    <header className="fixed top-0 left-0 right-0 z-50 bg-[var(--dm-navbar-bg)] md:backdrop-blur-md border-b border-[var(--dm-border)] transition-colors duration-300">
       <div className="max-w-[1320px] mx-auto px-6 lg:px-12 h-16 flex items-center justify-between">
         {/* Brand Lockup */}
         <Link href="/" className="flex items-center gap-2.5 group whitespace-nowrap shrink-0 min-h-[44px]">

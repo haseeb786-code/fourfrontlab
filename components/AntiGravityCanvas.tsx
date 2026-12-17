@@ -99,8 +99,16 @@ export default function AntiGravityCanvas() {
 
     let time = 0
 
-    const render = () => {
-      time += 0.02
+    // Keep the same drift speed on high-refresh screens and slower phones.
+    const mobile = window.matchMedia('(max-width: 767px)')
+    let last = 0
+    const render = (now: number) => {
+      animFrameRef.current = requestAnimationFrame(render)
+      const delta = now - last
+      if (last && delta < (mobile.matches ? 32 : 16)) return
+      const step = last ? Math.min(delta * 0.06, 3) : 1
+      last = now
+      time += 0.02 * step
       ctx.clearRect(0, 0, width, height)
 
       const mouse = mouseRef.current
@@ -129,8 +137,8 @@ export default function AntiGravityCanvas() {
         const p = particles[i]
 
         // Zero-gravity brownian floating motion
-        p.x += p.vx + Math.sin(time + p.pulseOffset) * 0.2
-        p.y += p.vy + Math.cos(time + p.pulseOffset) * 0.15
+        p.x += (p.vx + Math.sin(time + p.pulseOffset) * 0.2) * step
+        p.y += (p.vy + Math.cos(time + p.pulseOffset) * 0.15) * step
 
         // Zero-gravity physical mouse interaction: gentle repulsion on hover
         if (mouse.active) {
@@ -141,8 +149,8 @@ export default function AntiGravityCanvas() {
 
           if (mdist < maxDist && mdist > 0) {
             const force = (1 - mdist / maxDist) * 1.8
-            p.x += (mdx / mdist) * force
-            p.y += (mdy / mdist) * force
+            p.x += (mdx / mdist) * force * step
+            p.y += (mdy / mdist) * force * step
           }
         }
 
@@ -185,14 +193,11 @@ export default function AntiGravityCanvas() {
           ctx.fill()
         }
       }
-
-      if (isVisible) {
-        animFrameRef.current = requestAnimationFrame(render)
-      }
     }
 
     let isVisible = false
     const sync = () => {
+      last = 0
       if (animFrameRef.current) cancelAnimationFrame(animFrameRef.current)
       if (reduced.matches) ctx.clearRect(0, 0, width, height)
       else if (isVisible && !document.hidden) animFrameRef.current = requestAnimationFrame(render)
