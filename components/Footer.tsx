@@ -172,8 +172,8 @@ export default function Footer() {
       <div className="absolute left-3 lg:left-4 top-1/2 -translate-y-1/2 flex flex-col items-center gap-5 z-20 hidden lg:flex">
         {/* Accent double-dash '=' */}
         <div className="flex flex-col gap-1 select-none">
-          <span className={`w-3.5 h-[2px] rounded-full ${isDark ? 'bg-[#c8f542]' : 'bg-[#687D3B]'}`} />
-          <span className={`w-3.5 h-[2px] rounded-full ${isDark ? 'bg-[#c8f542]' : 'bg-[#687D3B]'}`} />
+          <span className={`w-3.5 h-[2px] rounded-full ${isDark ? 'bg-[#a9c8eb]' : 'bg-[#365e84]'}`} />
+          <span className={`w-3.5 h-[2px] rounded-full ${isDark ? 'bg-[#a9c8eb]' : 'bg-[#365e84]'}`} />
         </div>
 
         {/* Minimal Social Links */}
@@ -209,7 +209,7 @@ export default function Footer() {
           <circle cx="140" cy="140" r="85" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.10' : '0.14'} strokeWidth="1" />
           <circle cx="140" cy="140" r="55" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.12' : '0.16'} strokeWidth="1" />
           <circle cx="140" cy="140" r="28" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.14' : '0.18'} strokeWidth="1" />
-          <circle cx="140" cy="140" r="4" fill={isDark ? '#c8f542' : '#687D3B'} fillOpacity="0.4" />
+          <circle cx="140" cy="140" r="4" fill={isDark ? '#a9c8eb' : '#365e84'} fillOpacity="0.4" />
           <line x1="15" y1="140" x2="265" y2="140" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.08' : '0.12'} strokeWidth="1" />
           <line x1="140" y1="15" x2="140" y2="265" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.08' : '0.12'} strokeWidth="1" />
           <path d="M100 100 L115 85 M120 100 L135 85 M100 120 L115 105 M140 100 L155 85 M160 140 L185 115 M170 150 L195 125 M180 160 L205 135" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.10' : '0.15'} strokeWidth="1" />
@@ -252,11 +252,11 @@ export default function Footer() {
                 <span
                   className={`flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-wider px-2 py-0.5 rounded border font-bold ${
                     isDark
-                      ? 'text-[#c8f542] bg-[#c8f542]/10 border-[#c8f542]/30'
-                      : 'text-[#687D3B] bg-[#687D3B]/10 border-[#687D3B]/30'
+                      ? 'text-[#a9c8eb] bg-[#a9c8eb]/10 border-[#a9c8eb]/30'
+                      : 'text-[#365e84] bg-[#365e84]/10 border-[#365e84]/30'
                   }`}
                 >
-                  <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${isDark ? 'bg-[#c8f542]' : 'bg-[#687D3B]'}`} />
+                  <span className={`w-1.5 h-1.5 rounded-full animate-pulse ${isDark ? 'bg-[#a9c8eb]' : 'bg-[#365e84]'}`} />
                   EMAIL OR WHATSAPP
                 </span>
               </div>
@@ -296,7 +296,7 @@ export default function Footer() {
                   title="Copy Gmail"
                 >
                   {copiedKey === 'mail' ? (
-                    <span className={`flex items-center gap-1 ${isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'}`}>
+                    <span className={`flex items-center gap-1 ${isDark ? 'text-[#a9c8eb]' : 'text-[#365e84]'}`}>
                       <Check className="w-2.5 h-2.5" /> COPIED
                     </span>
                   ) : (
@@ -335,7 +335,7 @@ export default function Footer() {
                   title="Copy WhatsApp"
                 >
                   {copiedKey === 'wa' ? (
-                    <span className={`flex items-center gap-1 ${isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'}`}>
+                    <span className={`flex items-center gap-1 ${isDark ? 'text-[#a9c8eb]' : 'text-[#365e84]'}`}>
                       <Check className="w-2.5 h-2.5" /> COPIED
                     </span>
                   ) : (
@@ -392,8 +392,8 @@ export default function Footer() {
                       <span
                         className={`font-mono text-[11px] font-semibold transition-colors ${
                           isDark
-                            ? 'text-[#8E929A] group-hover:text-[#c8f542]'
-                            : 'text-[#767A82] group-hover:text-[#687D3B]'
+                            ? 'text-[#8E929A] group-hover:text-[#a9c8eb]'
+                            : 'text-[#767A82] group-hover:text-[#365e84]'
                         }`}
                       >
                         [{route.num}]
@@ -409,7 +409,7 @@ export default function Footer() {
                     <ArrowUpRight
                       className={`w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all ${
                         isDark
-                          ? 'text-[#8E929A] group-hover:text-[#c8f542]'
+                          ? 'text-[#8E929A] group-hover:text-[#a9c8eb]'
                           : 'text-[#767A82] group-hover:text-[#121316]'
                       }`}
                     />
@@ -485,8 +485,8 @@ export default function Footer() {
                       <span
                         className={`transition-colors ${
                           isDark
-                            ? 'text-[#f0ede8] group-hover:text-[#c8f542]'
-                            : 'text-[#121316] group-hover:text-[#687D3B]'
+                            ? 'text-[#f0ede8] group-hover:text-[#a9c8eb]'
+                            : 'text-[#121316] group-hover:text-[#365e84]'
                         }`}
                       >
                         {social.icon}
@@ -545,7 +545,7 @@ export default function Footer() {
                 {/* Studio Time */}
                 <div className="flex items-center justify-between font-mono text-[10.5px]">
                   <span className={`flex items-center gap-1.5 font-semibold ${isDark ? 'text-[#8E929A]' : 'text-[#555860]'}`}>
-                    <Clock className={`w-3.5 h-3.5 ${isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'}`} />
+                    <Clock className={`w-3.5 h-3.5 ${isDark ? 'text-[#a9c8eb]' : 'text-[#365e84]'}`} />
                     STUDIO TIME:
                   </span>
                   <StudioClock isDark={isDark} />
@@ -575,7 +575,7 @@ export default function Footer() {
                     <Globe className="w-3.5 h-3.5" />
                     COUNTRY:
                   </span>
-                  <span className={`font-bold ${isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'}`}>PAKISTAN</span>
+                  <span className={`font-bold ${isDark ? 'text-[#a9c8eb]' : 'text-[#365e84]'}`}>PAKISTAN</span>
                 </div>
               </div>
             </div>

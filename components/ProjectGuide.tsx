@@ -60,14 +60,14 @@ export default function ProjectGuide({ standalone = false }: { standalone?: bool
     <section id="process" className="bg-[#11150f] text-[#f4f4ed]">
       <div className="guide-section grid md:grid-cols-2 gap-10">
         <div className="md:sticky md:top-28 self-start">
-          <p className="guide-label text-[#c8f542]">Working together</p>
+          <p className="guide-label text-[#a9c8eb]">Working together</p>
           <h2>From first call<br/>to handover.</h2>
-          <a className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#c8f542] px-5 py-3 font-semibold text-[#11150f]" href="/consultation">Free 15-minute call <ArrowUpRight size={18}/></a>
+          <a className="mt-8 inline-flex items-center gap-2 rounded-full bg-[#a9c8eb] px-5 py-3 font-semibold text-[#11150f]" href="/consultation">Free 15-minute call <ArrowUpRight size={18}/></a>
           <a className="mt-6 flex w-fit items-center gap-2 underline underline-offset-4 text-sm" href="/four-front-lab.pdf" download><Download size={16}/> Company profile (PDF)</a>
         </div>
         <ol className="ml-4 border-l border-white/25">
           {steps.map(([name, detail], i) => <li className="process-stop relative pl-9 pb-9 last:pb-0" key={name}>
-            <span className="absolute -left-4 top-0 rounded-full bg-[#c8f542] text-[#11150f] text-sm font-semibold size-8 grid place-items-center">{i+1}</span>
+            <span className="absolute -left-4 top-0 rounded-full bg-[#a9c8eb] text-[#11150f] text-sm font-semibold size-8 grid place-items-center">{i+1}</span>
             <h3 className="text-xl font-semibold">{name}</h3><p className="mt-2 leading-relaxed text-[#c5cbbb]">{detail}</p>
           </li>)}
         </ol>

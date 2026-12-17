@@ -79,7 +79,7 @@ export default function HeroEditorial() {
           <circle cx="110" cy="110" r="90" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.09' : '0.14'} strokeDasharray="3 3" strokeWidth="1" />
           <circle cx="110" cy="110" r="64" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.07' : '0.10'} strokeWidth="1" />
           <circle cx="110" cy="110" r="38" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.05' : '0.08'} strokeDasharray="2 4" strokeWidth="1" />
-          <circle cx="110" cy="110" r="4" fill={isDark ? '#c8f542' : '#687D3B'} fillOpacity="0.45" />
+          <circle cx="110" cy="110" r="4" fill={isDark ? '#a9c8eb' : '#365e84'} fillOpacity="0.45" />
           {/* Crosshairs */}
           <line x1="10" y1="110" x2="210" y2="110" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.08' : '0.12'} strokeWidth="1" />
           <line x1="110" y1="10" x2="110" y2="210" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.08' : '0.12'} strokeWidth="1" />
@@ -96,8 +96,8 @@ export default function HeroEditorial() {
       <div className="absolute left-3 lg:left-4 top-1/2 -translate-y-1/2 flex flex-col items-center gap-6 z-20 hidden lg:flex">
         {/* Accent double-dash '=' */}
         <div className="flex flex-col gap-1 select-none">
-          <span className={`w-3.5 h-[2px] rounded-full ${isDark ? 'bg-[#c8f542]' : 'bg-[#687D3B]'}`} />
-          <span className={`w-3.5 h-[2px] rounded-full ${isDark ? 'bg-[#c8f542]' : 'bg-[#687D3B]'}`} />
+          <span className={`w-3.5 h-[2px] rounded-full ${isDark ? 'bg-[#a9c8eb]' : 'bg-[#365e84]'}`} />
+          <span className={`w-3.5 h-[2px] rounded-full ${isDark ? 'bg-[#a9c8eb]' : 'bg-[#365e84]'}`} />
         </div>
 
         {/* Minimal Social Links */}
@@ -139,7 +139,7 @@ export default function HeroEditorial() {
           <circle cx="140" cy="140" r="85" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.10' : '0.14'} strokeWidth="1" />
           <circle cx="140" cy="140" r="55" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.12' : '0.16'} strokeWidth="1" />
           <circle cx="140" cy="140" r="28" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.14' : '0.18'} strokeWidth="1" />
-          <circle cx="140" cy="140" r="4" fill={isDark ? '#c8f542' : '#687D3B'} fillOpacity="0.4" />
+          <circle cx="140" cy="140" r="4" fill={isDark ? '#a9c8eb' : '#365e84'} fillOpacity="0.4" />
           <line x1="15" y1="140" x2="265" y2="140" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.08' : '0.12'} strokeWidth="1" />
           <line x1="140" y1="15" x2="140" y2="265" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.08' : '0.12'} strokeWidth="1" />
           <path d="M100 100 L115 85 M120 100 L135 85 M100 120 L115 105 M140 100 L155 85 M160 140 L185 115 M170 150 L195 125 M180 160 L205 135" stroke={isDark ? '#f0ede8' : '#121316'} strokeOpacity={isDark ? '0.10' : '0.15'} strokeWidth="1" />
@@ -164,7 +164,7 @@ export default function HeroEditorial() {
             <div>
               <h1 className={`font-editorial text-[clamp(44px,6.2vw,92px)] font-bold leading-[0.98] tracking-[-0.03em] mb-8 select-none ${isDark ? 'text-[#f0ede8]' : 'text-[#121316]'}`}>
                 Websites and software that help your business{' '}
-                <span className={isDark ? 'italic text-[#c8f542]' : 'italic text-[#687D3B]'}>grow.</span>
+                <span className={isDark ? 'italic text-[#a9c8eb]' : 'italic text-[#365e84]'}>grow.</span>
               </h1>
 
               <p className="max-w-xl text-base sm:text-lg leading-relaxed opacity-85">
@@ -178,8 +178,8 @@ export default function HeroEditorial() {
                 href="#estimate"
                 className={`font-mono text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-full font-semibold shadow-sm transition-all ${
                   isDark
-                    ? 'text-black bg-[#c8f542] hover:bg-[#d8ff4e]'
-                    : 'text-white bg-[#121316] hover:bg-[#687D3B]'
+                    ? 'text-black bg-[#a9c8eb] hover:bg-[#c2daf4]'
+                    : 'text-white bg-[#121316] hover:bg-[#365e84]'
                 }`}
               >
                 Get a free estimate
@@ -188,14 +188,14 @@ export default function HeroEditorial() {
                 href="#work"
                 className={`font-mono text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-full border shadow-sm font-semibold transition-all flex items-center gap-2 group ${
                   isDark
-                    ? 'text-[#f0ede8] hover:text-[#c8f542] bg-[#181B20] hover:bg-[#222730] border-[#2A2F3A] hover:border-[#c8f542]'
-                    : 'text-[#121316] hover:text-[#687D3B] bg-white hover:bg-[#F9F9F7] border-[#D4D7D1] hover:border-[#687D3B]'
+                    ? 'text-[#f0ede8] hover:text-[#a9c8eb] bg-[#181B20] hover:bg-[#222730] border-[#2A2F3A] hover:border-[#a9c8eb]'
+                    : 'text-[#121316] hover:text-[#365e84] bg-white hover:bg-[#F9F9F7] border-[#D4D7D1] hover:border-[#365e84]'
                 }`}
               >
                 <span>Explore our work</span>
                 <ArrowUpRight
                   className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                    isDark ? 'text-[#8E929A] group-hover:text-[#c8f542]' : 'text-[#666A73] group-hover:text-[#687D3B]'
+                    isDark ? 'text-[#8E929A] group-hover:text-[#a9c8eb]' : 'text-[#666A73] group-hover:text-[#365e84]'
                   }`}
                 />
               </Link>
@@ -225,7 +225,11 @@ export default function HeroEditorial() {
           </figure>
         </div>
 
-        <div className="relative z-10 mx-auto mt-12 w-full max-w-[630px] sm:mt-16">
+        <div className="relative z-10 mx-auto mt-12 w-full max-w-[900px] sm:mt-16">
+          <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="font-editorial text-3xl">TraceClient</h2>
+            <Link href="/portfolio/traceclient" className="text-sm underline underline-offset-4">View case study</Link>
+          </div>
           <HeroSplitShowcase isDark={isDark} />
         </div>
       </div>

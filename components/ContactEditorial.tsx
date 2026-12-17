@@ -180,7 +180,7 @@ export default function ContactEditorial() {
         />
 
         {/* Sweeping Laser Radar Beam */}
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#c8f542]/[0.02] to-transparent h-48 animate-[radar_10s_ease-in-out_infinite]" />
+        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#a9c8eb]/[0.02] to-transparent h-48 animate-[radar_10s_ease-in-out_infinite]" />
 
         {/* Subtle Tactile Dot Grid Texture */}
         <div className="absolute inset-0 bg-dot-grid opacity-25" />
@@ -219,7 +219,7 @@ export default function ContactEditorial() {
 
             {/* Corner HUD Telemetry - Crisp Technical Brackets */}
             <div className="absolute top-4 sm:top-6 left-5 sm:left-8 md:left-12 flex items-center gap-2 px-3 py-1 rounded-md border border-[#D4D7D1] dark:border-[#2A2F3A] bg-[#FFFFFF]/85 dark:bg-[#13161B]/85 md:backdrop-blur-md shadow-xs z-10">
-              <span className="text-[#687D3B] dark:text-[#c8f542] font-mono font-bold text-xs">&gt;_</span>
+              <span className="text-[#365e84] dark:text-[#a9c8eb] font-mono font-bold text-xs">&gt;_</span>
               <span className="font-mono text-[9px] sm:text-[10px] md:text-[11px] font-semibold tracking-wider text-[#121316] dark:text-[#F5F5F0]">
                 FOUR FRONT LAB
               </span>
@@ -250,7 +250,7 @@ export default function ContactEditorial() {
                 <span>Have a </span>
                 <span className="relative inline-block text-[#121316] dark:text-[#FFFFFF]">
                   new
-                  <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-[#687D3B] dark:bg-[#c8f542] rounded-full" />
+                  <span className="absolute -bottom-1 left-0 w-full h-[3px] bg-[#365e84] dark:bg-[#a9c8eb] rounded-full" />
                 </span>
                 <span> project</span>
                 <span className="block mt-1 sm:mt-2 text-[#555A64] dark:text-[#D1D5DB]">
@@ -262,7 +262,7 @@ export default function ContactEditorial() {
               <div className="relative group/btn inline-block">
                 <a
                   href="mailto:fourfrontlab@gmail.com"
-                  className="relative inline-flex items-center gap-3.5 px-8 sm:px-10 py-3.5 sm:py-4 rounded-md font-mono font-bold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 border border-[#121316] bg-[#121316] text-[#FFFFFF] hover:bg-[#22252B] dark:border-[#c8f542] dark:bg-[#c8f542] dark:text-[#0B0C0E] dark:hover:bg-[#d4fb52] dark:hover:shadow-[0_0_30px_rgba(200,245,66,0.35)]"
+                  className="relative inline-flex items-center gap-3.5 px-8 sm:px-10 py-3.5 sm:py-4 rounded-md font-mono font-bold text-xs sm:text-sm uppercase tracking-[0.14em] transition-all duration-300 shadow-md hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0 border border-[#121316] bg-[#121316] text-[#FFFFFF] hover:bg-[#22252B] dark:border-[#a9c8eb] dark:bg-[#a9c8eb] dark:text-[#0B0C0E] dark:hover:bg-[#c2daf4] dark:hover:shadow-[0_0_30px_rgba(151, 182, 218,0.35)]"
                 >
                   <span className="tracking-wider">Email our team</span>
 
@@ -285,7 +285,7 @@ export default function ContactEditorial() {
             <div className="lg:col-span-5 space-y-8">
               <div>
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#c8f542]">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#a9c8eb]">
                     05
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.15em] text-[#3a3a3a]">
@@ -326,11 +326,11 @@ export default function ContactEditorial() {
                       <div className="flex items-center gap-2">
                         <button
                           onClick={(e) => handleCopy(ch.copyValue, ch.id, e)}
-                          className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-[#1f1f1f] hover:border-[#c8f542] text-[#a3a3a3] hover:text-[#f5f5f0] transition-colors"
+                          className="font-mono text-[10px] uppercase tracking-wider px-2.5 py-1.5 border border-[#1f1f1f] hover:border-[#a9c8eb] text-[#a3a3a3] hover:text-[#f5f5f0] transition-colors"
                           title={`Copy ${ch.handle}`}
                         >
                           {isCopied ? (
-                            <span className="text-[#c8f542] flex items-center gap-1">
+                            <span className="text-[#a9c8eb] flex items-center gap-1">
                               <Check className="w-3 h-3" /> Copied
                             </span>
                           ) : (
@@ -342,7 +342,7 @@ export default function ContactEditorial() {
                           href={ch.href}
                           target={ch.href.startsWith('mailto:') ? '_self' : '_blank'}
                           rel="noopener noreferrer"
-                          className="w-7 h-7 border border-[#1f1f1f] hover:border-[#c8f542] flex items-center justify-center text-[#a3a3a3] hover:text-[#f5f5f0] transition-colors"
+                          className="w-7 h-7 border border-[#1f1f1f] hover:border-[#a9c8eb] flex items-center justify-center text-[#a3a3a3] hover:text-[#f5f5f0] transition-colors"
                           aria-label={`Open ${ch.label}`}
                         >
                           <ArrowUpRight className="w-3.5 h-3.5" />
@@ -356,7 +356,7 @@ export default function ContactEditorial() {
               {/* Station SLA Metric Strip */}
               <div className="p-4 border border-[#1f1f1f] bg-[#0c0c0c]/80 md:backdrop-blur-sm flex items-center justify-between font-mono text-[10px] text-[#a3a3a3]">
                 <div className="flex items-center gap-2">
-                  <Activity className="w-3.5 h-3.5 text-[#c8f542]" />
+                  <Activity className="w-3.5 h-3.5 text-[#a9c8eb]" />
                   <span>ISLAMABAD</span>
                 </div>
                 <span className="text-[#f5f5f0]">PAKISTAN</span>

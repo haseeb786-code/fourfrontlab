@@ -99,7 +99,7 @@ export default async function CaseStudyDetailPage({
             <span
               className={`rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-wider ${
                 work.isLiveSite
-                  ? 'bg-[#c8f542] text-[#141910]'
+                  ? 'bg-[#a9c8eb] text-[#141910]'
                   : 'bg-[var(--dm-surface)] text-[var(--dm-text-muted)] border border-[var(--dm-border)]'
               }`}
             >
@@ -124,7 +124,7 @@ export default async function CaseStudyDetailPage({
                 href={work.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#c8f542] text-[#141910] px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
+                className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-[#a9c8eb] text-[#141910] px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
               >
                 <span>Visit live website ({work.liveHost})</span>
                 <ArrowUpRight className="w-4 h-4" />
@@ -146,7 +146,7 @@ export default async function CaseStudyDetailPage({
               <div className="flex items-center gap-1.5" aria-hidden="true">
                 <span className="w-2.5 h-2.5 rounded-full bg-rose-400/70" />
                 <span className="w-2.5 h-2.5 rounded-full bg-amber-400/70" />
-                <span className="w-2.5 h-2.5 rounded-full bg-[#687D3B] dark:bg-[#c8f542]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#365e84] dark:bg-[#a9c8eb]" />
               </div>
               <span>{work.isLiveSite ? work.liveHost : work.client}</span>
               <span className="w-10" />

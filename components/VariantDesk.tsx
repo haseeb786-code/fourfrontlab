@@ -26,7 +26,7 @@ export default function VariantDesk() {
     <Link
       href="/services/shopify-catalog-check"
       prefetch={false}
-      className="group grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-2xl bg-[#c8f542] text-[#141910] p-4 sm:p-9 focus-visible:outline-offset-4 overflow-hidden relative transition-transform duration-300 hover:-translate-y-0.5"
+      className="group grid grid-cols-1 lg:grid-cols-12 gap-6 items-center rounded-2xl border border-[var(--dm-border)] bg-[var(--dm-surface)] text-[var(--dm-text)] p-4 sm:p-9 focus-visible:outline-offset-4 overflow-hidden relative transition-transform duration-300 hover:-translate-y-0.5"
     >
       <div className="lg:col-span-7">
         <p className="text-xs font-bold uppercase tracking-widest">Variant Desk</p>
@@ -49,7 +49,7 @@ export default function VariantDesk() {
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full bg-rose-400/80" />
               <span className="w-2 h-2 rounded-full bg-amber-400/80" />
-              <span className="w-2 h-2 rounded-full bg-[#c8f542]" />
+              <span className="w-2 h-2 rounded-full bg-[#a9c8eb]" />
             </div>
             <span className="font-mono text-[10px] uppercase tracking-wider text-white/60">
               Sample catalog check
@@ -58,7 +58,7 @@ export default function VariantDesk() {
 
           {/* Scanning Body */}
           <div className="relative p-2 sm:p-3.5 space-y-2 font-mono text-[11px]">
-            <div className="catalog-beam pointer-events-none absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-[#c8f542]/15 to-transparent" />
+            <div className="catalog-beam pointer-events-none absolute inset-x-0 h-6 bg-gradient-to-b from-transparent via-[#a9c8eb]/15 to-transparent" />
 
             {diffRows.map((row, idx) => (
               <div
@@ -69,7 +69,7 @@ export default function VariantDesk() {
                 <span className="text-white/70">{row.sku}</span>
                 <span className="truncate text-white/90">{row.label}</span>
                 {row.status === 'ok' ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#c8f542] shrink-0" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-[#a9c8eb] shrink-0" />
                 ) : (
                   <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />
                 )}

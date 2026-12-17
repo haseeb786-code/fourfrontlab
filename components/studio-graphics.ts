@@ -1,7 +1,7 @@
 type Point = [number, number, number]
 type Panel = () => void
 const tau = 2 * Math.PI
-const colors = ['#c8f542', '#7eeaff', '#d1abff', '#ffb378', '#95afff', '#82f6bd', '#c8f542']
+const colors = ['#a9c8eb', '#7eeaff', '#d1abff', '#ffb378', '#95afff', '#82f6bd', '#a9c8eb']
 
 // Orthographic projection. Each face has its own local drawing plane.
 export function drawScene(c: CanvasRenderingContext2D, scene: number, t: number, dx: number, dy: number) {

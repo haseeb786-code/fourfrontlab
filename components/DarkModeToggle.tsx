@@ -20,9 +20,9 @@ export default function DarkModeToggle() {
         relative w-[52px] h-[28px] rounded-full border transition-colors duration-200
         flex items-center shrink-0 cursor-pointer select-none
         before:content-[''] before:absolute before:-inset-y-2 before:-inset-x-0
-        focus:outline-none focus-visible:ring-2 focus-visible:ring-[#687D3B] dark:focus-visible:ring-[#c8f542]
+        focus:outline-none focus-visible:ring-2 focus-visible:ring-[#365e84] dark:focus-visible:ring-[#a9c8eb]
         ${isDark
-          ? 'bg-[#181B20] border-[#c8f542]/70 shadow-[0_0_12px_rgba(200,245,66,0.15)]'
+          ? 'bg-[#181B20] border-[#a9c8eb]/70 shadow-[0_0_12px_rgba(151, 182, 218,0.15)]'
           : 'bg-[#F4F4F2] border-[#121316]'
         }
       `}
@@ -38,7 +38,7 @@ export default function DarkModeToggle() {
       <span className="absolute right-1.5 flex items-center justify-center w-4 h-4 pointer-events-none">
         <Moon
           className={`w-3 h-3 transition-colors duration-200 ${
-            isDark ? 'text-[#c8f542]' : 'text-[#8E929A]'
+            isDark ? 'text-[#a9c8eb]' : 'text-[#8E929A]'
           }`}
         />
       </span>
@@ -48,7 +48,7 @@ export default function DarkModeToggle() {
         className={`
           absolute top-[3px] w-[20px] h-[20px] rounded-full shadow-md transition-transform duration-200 ease-out
           ${isDark
-            ? 'translate-x-[26px] bg-[#c8f542]'
+            ? 'translate-x-[26px] bg-[#a9c8eb]'
             : 'translate-x-[3px] bg-[#121316]'
           }
         `}

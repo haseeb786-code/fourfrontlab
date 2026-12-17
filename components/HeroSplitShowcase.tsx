@@ -54,7 +54,7 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
     <div className="relative w-full perspective-[1200px] select-none">
       <div
         ref={containerRef}
-        className={`relative w-full hero-comparison aspect-[509/456] rounded-xl overflow-hidden cursor-ew-resize ${
+        className={`relative w-full hero-comparison aspect-[16/10] rounded-xl overflow-hidden cursor-ew-resize ${
           isDark
             ? 'border border-[#2A2F3A] bg-[#0E1014] shadow-[0_20px_50px_rgba(0,0,0,0.65)]'
             : 'border border-[#E0E2DE]/90 bg-[#EFEFEA]/50 shadow-2xl'
@@ -68,12 +68,12 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           {/* Base Wireframe Image (High contrast monochrome blueprint) */}
           <Image
-            src="/images/antigravity_hero_concept.jpg"
-            alt="Architectural Anti-Gravity Workspace Draft"
+            src="/images/traceclient-site.webp"
+            alt="TraceClient homepage in monochrome"
             fill
             preload
             sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1320px) 46vw, 580px"
-            className={`object-cover object-center ${
+            className={`object-cover object-top ${
               isDark
                 ? 'grayscale contrast-[1.6] brightness-[0.55] invert-[0.1]'
                 : 'grayscale contrast-[1.3] brightness-[0.92]'
@@ -104,22 +104,22 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
             <line x1="18" y1="36" x2="54" y2="36" stroke={isDark ? '#F5F5F0' : '#121316'} strokeWidth="0.8" />
             <line x1="36" y1="18" x2="36" y2="54" stroke={isDark ? '#F5F5F0' : '#121316'} strokeWidth="0.8" />
 
-            <circle cx="120" cy="180" r="48" stroke={isDark ? '#c8f542' : '#687D3B'} strokeWidth="0.6" strokeDasharray="3 3" />
-            <circle cx="120" cy="180" r="2" fill={isDark ? '#c8f542' : '#687D3B'} />
+            <circle cx="120" cy="180" r="48" stroke={isDark ? '#a9c8eb' : '#365e84'} strokeWidth="0.6" strokeDasharray="3 3" />
+            <circle cx="120" cy="180" r="2" fill={isDark ? '#a9c8eb' : '#365e84'} />
 
             {/* Technical Measurement Axis */}
             <line x1="60" y1="410" x2="220" y2="410" stroke={isDark ? '#8E929A' : '#666A73'} strokeWidth="0.8" />
             <line x1="60" y1="405" x2="60" y2="415" stroke={isDark ? '#8E929A' : '#666A73'} strokeWidth="0.8" />
             <line x1="220" y1="405" x2="220" y2="415" stroke={isDark ? '#8E929A' : '#666A73'} strokeWidth="0.8" />
             <text x="110" y="404" fill={isDark ? '#8E929A' : '#666A73'} fontSize="8" fontFamily="monospace">
-              240.0mm // DRAFT
+
             </text>
           </svg>
 
           {/* Left Watermark Stamp */}
           <div className="absolute bottom-6 left-6 font-mono text-[9px] uppercase tracking-[0.2em] font-bold opacity-60">
             <span className={isDark ? 'text-[#8E929A]' : 'text-[#666A73]'}>
-              [ 01 // DRAFT SPEC ]
+
             </span>
           </div>
         </div>
@@ -137,16 +137,16 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
         >
           {/* Full Color Vibrant Render */}
           <Image
-            src="/images/antigravity_hero_concept.jpg"
-            alt="Elite Anti-Gravity Production Workspace"
+            src="/images/traceclient-site.webp"
+            alt="TraceClient homepage in full color"
             fill
             loading="eager"
             sizes="(max-width: 1023px) calc(100vw - 48px), (max-width: 1320px) 46vw, 580px"
-            className="object-cover object-center transition-transform duration-700"
+            className="object-cover object-top transition-transform duration-700"
           />
 
           {/* Golden Warm Rim Light on the Tablet */}
-          <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-transparent to-[#E5A93C]/20 mix-blend-screen" />
+          <div className="absolute inset-0 pointer-events-none bg-gradient-to-tr from-transparent via-transparent to-transparent mix-blend-screen" />
 
           {/* Interactive Zero-Gravity HTML5 Canvas Particle Overlay */}
           <AntiGravityCanvas />
@@ -181,8 +181,8 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
 
           {/* Right Watermark Stamp */}
           <div className="absolute bottom-6 right-6 font-mono text-[9px] uppercase tracking-[0.2em] font-bold opacity-80">
-            <span className="text-[#c8f542] drop-shadow-[0_0_8px_rgba(200,245,66,0.6)]">
-              [ 02 // FINAL DESIGN ]
+            <span className="text-[#a9c8eb] drop-shadow-[0_0_8px_rgba(151, 182, 218,0.6)]">
+
             </span>
           </div>
         </div>
@@ -196,13 +196,10 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
           <div className="flex flex-col items-start">
             <span
               className={`font-editorial text-xs sm:text-sm md:text-base tracking-[0.3em] font-semibold uppercase drop-shadow-md ${
-                isDark ? 'text-[#C5CAD4]' : 'text-[#121316]'
+                'rounded bg-[#101923]/90 px-2 py-1 text-white'
               }`}
             >
-              GENERAL
-            </span>
-            <span className="font-mono text-[8px] uppercase tracking-[0.2em] opacity-60 text-[#767A82]">
-              WIREFRAME
+              MONOCHROME
             </span>
           </div>
 
@@ -210,13 +207,10 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
           <div className="flex flex-col items-end">
             <span
               className={`font-editorial text-xs sm:text-sm md:text-base tracking-[0.3em] font-semibold uppercase drop-shadow-md ${
-                isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'
+                'rounded bg-[#101923]/90 px-2 py-1 text-white'
               }`}
             >
-              FINISHED
-            </span>
-            <span className="font-mono text-[8px] uppercase tracking-[0.2em] opacity-80 text-[#c8f542]">
-              RENDER
+              FULL COLOR
             </span>
           </div>
         </div>
@@ -231,9 +225,9 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
         >
           {/* Laser-Sharp Vertical Divider Line */}
           <div
-            className={`w-[1.5px] h-full shadow-[0_0_12px_rgba(200,245,66,0.8)] ${
+            className={`w-[1.5px] h-full shadow-[0_0_12px_rgba(151, 182, 218,0.8)] ${
               isDark
-                ? 'bg-gradient-to-b from-transparent via-[#c8f542] to-transparent'
+                ? 'bg-gradient-to-b from-transparent via-[#a9c8eb] to-transparent'
                 : 'bg-gradient-to-b from-transparent via-[#121316] to-transparent'
             }`}
           />
@@ -243,8 +237,8 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
             className="absolute inset-y-0 w-[4px] -left-[1.25px] opacity-40 blur-[2px] pointer-events-none"
             style={{
               background: isDark
-                ? 'linear-gradient(to bottom, transparent, #c8f542 50%, transparent)'
-                : 'linear-gradient(to bottom, transparent, #687D3B 50%, transparent)',
+                ? 'linear-gradient(to bottom, transparent, #a9c8eb 50%, transparent)'
+                : 'linear-gradient(to bottom, transparent, #365e84 50%, transparent)',
             }}
           />
 
@@ -252,7 +246,7 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
           <div
             className={`absolute w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center pointer-events-auto cursor-ew-resize transition-transform duration-150 hover:scale-110 active:scale-95 shadow-xl ${
               isDark
-                ? 'bg-[#0B0C0E]/95 border border-[#c8f542] text-[#c8f542] shadow-[0_0_16px_rgba(200,245,66,0.4)]'
+                ? 'bg-[#0B0C0E]/95 border border-[#a9c8eb] text-[#a9c8eb] shadow-[0_0_16px_rgba(151, 182, 218,0.4)]'
                 : 'bg-white/95 border border-[#121316] text-[#121316] shadow-[0_0_14px_rgba(0,0,0,0.18)]'
             } backdrop-blur-md`}
             title="Drag to compare the wireframe and finished design"
@@ -260,7 +254,7 @@ export default function HeroSplitShowcase({ isDark }: HeroSplitShowcaseProps) {
             {/* Outer pulsating ring */}
             <span
               className={`absolute inset-0 rounded-full animate-ping opacity-25 ${
-                isDark ? 'bg-[#c8f542]' : 'bg-[#121316]'
+                isDark ? 'bg-[#a9c8eb]' : 'bg-[#121316]'
               }`}
             />
 

@@ -122,10 +122,10 @@ export default function NetworkTelemetryBackground() {
   // Colors based on theme
   const palette = useMemo(() => isDark
     ? {
-        primary: { r: 200, g: 245, b: 66 }, // Signature Acid Green (#c8f542)
+        primary: { r: 151, g: 182, b: 218 }, // Signature Acid Green (#a9c8eb)
         cyan: { r: 56, g: 189, b: 248 },    // Electric Cyan (#38bdf8)
         gold: { r: 234, g: 179, b: 8 },     // Amber Gold (#eab308)
-        lineHub: 'rgba(200, 245, 66, 0.08)',
+        lineHub: 'rgba(151, 182, 218, 0.08)',
         lineCore: 'rgba(234, 179, 8, 0.12)',
       }
     : {
@@ -681,7 +681,7 @@ export default function NetworkTelemetryBackground() {
           ctx.beginPath()
           ctx.moveTo(b.x, b.y)
           ctx.lineTo(sx, sy)
-          ctx.strokeStyle = `rgba(200, 245, 66, ${0.6 * fade})`
+          ctx.strokeStyle = `rgba(151, 182, 218, ${0.6 * fade})`
           ctx.lineWidth = 1.2
           ctx.stroke()
 
@@ -695,7 +695,7 @@ export default function NetworkTelemetryBackground() {
         // Dual expanding shockwave rings
         ctx.beginPath()
         ctx.arc(b.x, b.y, 14 + 75 * t, 0, Math.PI * 2)
-        ctx.strokeStyle = `rgba(200, 245, 66, ${0.45 * fade})`
+        ctx.strokeStyle = `rgba(151, 182, 218, ${0.45 * fade})`
         ctx.lineWidth = 1.8
         ctx.stroke()
 
@@ -709,7 +709,7 @@ export default function NetworkTelemetryBackground() {
         const flashR = 18 + 28 * t
         const flash = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, flashR)
         flash.addColorStop(0, `rgba(255, 255, 255, ${0.5 * fade})`)
-        flash.addColorStop(1, 'rgba(200, 245, 66, 0)')
+        flash.addColorStop(1, 'rgba(151, 182, 218, 0)')
         ctx.beginPath()
         ctx.arc(b.x, b.y, flashR, 0, Math.PI * 2)
         ctx.fillStyle = flash

@@ -94,7 +94,7 @@ export default function PortfolioIndex({
                     onClick={() => setSelectedFilter(tab.id)}
                     className={`min-h-[44px] px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors ${
                       active
-                        ? 'bg-[#c8f542] text-[#141910] border border-[#c8f542]'
+                        ? 'bg-[#a9c8eb] text-[#141910] border border-[#a9c8eb]'
                         : 'bg-[var(--dm-surface)] text-[var(--dm-text-muted)] hover:text-[var(--dm-text)] border border-[var(--dm-border)]'
                     }`}
                   >
@@ -134,7 +134,7 @@ export default function PortfolioIndex({
                   setSelectedFilter('all')
                   setSearchQuery('')
                 }}
-                className="mt-4 min-h-[44px] px-5 py-2.5 rounded-full text-sm font-semibold bg-[#c8f542] text-[#141910]"
+                className="mt-4 min-h-[44px] px-5 py-2.5 rounded-full text-sm font-semibold bg-[#a9c8eb] text-[#141910]"
               >
                 Show all projects
               </button>
@@ -160,7 +160,7 @@ export default function PortfolioIndex({
             <Link
               href="/contact"
               prefetch={false}
-              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#c8f542] text-[#141910] px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
+              className="inline-flex min-h-[48px] shrink-0 items-center justify-center gap-2 rounded-full bg-[#a9c8eb] text-[#141910] px-6 py-3 text-sm font-semibold hover:opacity-90 transition-opacity"
             >
               <span>Discuss your project</span>
               <ArrowRight aria-hidden size={17} />

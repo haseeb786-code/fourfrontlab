@@ -21,11 +21,11 @@ export default function ShopifyCheck() {
       <Navbar />
       <main className="bg-[#0b0e13] text-white px-5 pt-32 pb-20">
         <div className="max-w-5xl mx-auto">
-          <p className="text-[#c8f542] font-semibold tracking-widest text-sm uppercase">Variant Desk</p>
+          <p className="text-[#a9c8eb] font-semibold tracking-widest text-sm uppercase">Variant Desk</p>
           <h1 className="text-4xl sm:text-6xl font-semibold tracking-tight mt-4 max-w-3xl">Check your Shopify catalog before launch</h1>
           <p className="text-lg leading-relaxed text-slate-300 max-w-2xl mt-6">A missing size can hide behind a duplicate product. We compare your original spreadsheet with a Shopify test export and tell you which items need attention.</p>
           <div className="flex flex-wrap gap-6 items-center my-8">
-            <a className="rounded-full px-6 py-3 font-semibold bg-[#c8f542] text-black hover:bg-white" href="#request">Request a catalog check</a>
+            <a className="rounded-full px-6 py-3 font-semibold bg-[#a9c8eb] text-black hover:bg-white" href="#request">Request a catalog check</a>
             <a className="underline underline-offset-4" href="#sample">See sample report</a>
           </div>
           <section id="sample" className="scroll-mt-24 rounded-2xl border border-slate-700 bg-[#141921] p-4 sm:p-8 mt-12">
@@ -39,7 +39,7 @@ export default function ShopifyCheck() {
                 <tr key={item} className="border-t border-slate-700">
                   <th scope="row" className="py-4 pr-2 text-left font-medium">{item}</th>
                   <td className="pr-2">{original}</td><td className="pr-2">{imported}</td>
-                  <td className={action === 'Matches' ? 'text-[#c8f542]' : 'text-amber-200'}>{action}</td>
+                  <td className={action === 'Matches' ? 'text-[#a9c8eb]' : 'text-amber-200'}>{action}</td>
                 </tr>
               ))}</tbody>
             </table>

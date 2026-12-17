@@ -118,7 +118,7 @@ function MemberPortrait({
       ) : (
         <div
           className={`w-full h-full flex flex-col items-center justify-center font-mono font-bold text-2xl ${
-            isDark ? 'bg-[#181B24] text-[#c8f542]' : 'bg-[#EAEAEA] text-[#121316]'
+            isDark ? 'bg-[#181B24] text-[#a9c8eb]' : 'bg-[#EAEAEA] text-[#121316]'
           }`}
         >
           <span>{member.initials}</span>
@@ -149,8 +149,8 @@ function TeamCard({
     <div
       className={`team-portrait group relative flex flex-col justify-between rounded-2xl p-4 sm:p-5 border transition-all duration-300 w-full select-none ${
         isDark
-          ? 'bg-[#0E1117] border-[#1F242D] hover:border-[#c8f542]/50 shadow-[0_16px_40px_rgba(0,0,0,0.5)]'
-          : 'bg-[#FFFFFF] border-[#E0E2DE] hover:border-[#687D3B]/50 shadow-[0_10px_30px_rgba(0,0,0,0.05)]'
+          ? 'bg-[#0E1117] border-[#1F242D] hover:border-[#a9c8eb]/50 shadow-[0_16px_40px_rgba(0,0,0,0.5)]'
+          : 'bg-[#FFFFFF] border-[#E0E2DE] hover:border-[#365e84]/50 shadow-[0_10px_30px_rgba(0,0,0,0.05)]'
       }`}
     >
       <div>
@@ -162,8 +162,8 @@ function TeamCard({
           <div
             className={`absolute top-2.5 right-2.5 px-2 py-0.5 rounded font-mono text-[9px] uppercase tracking-wider font-bold border backdrop-blur-md ${
               isDark
-                ? 'bg-[#0E1117]/90 text-[#c8f542] border-[#c8f542]/30'
-                : 'bg-white/90 text-[#687D3B] border-[#687D3B]/30'
+                ? 'bg-[#0E1117]/90 text-[#a9c8eb] border-[#a9c8eb]/30'
+                : 'bg-white/90 text-[#365e84] border-[#365e84]/30'
             }`}
           >
             {member.specCode}
@@ -188,7 +188,7 @@ function TeamCard({
         {/* Role Micro-Label in Accent Color */}
         <span
           className={`block font-mono text-[10px] tracking-[0.14em] uppercase font-bold mb-2.5 ${
-            isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'
+            isDark ? 'text-[#a9c8eb]' : 'text-[#365e84]'
           }`}
         >
           {member.role}
@@ -235,7 +235,7 @@ function TeamCard({
             rel="noopener noreferrer"
             className={`min-h-[44px] min-w-[44px] flex items-center justify-center rounded transition-colors ${
               isDark
-                ? 'text-[#7E8594] hover:text-[#c8f542]'
+                ? 'text-[#7E8594] hover:text-[#a9c8eb]'
                 : 'text-[#666A73] hover:text-[#121316]'
             }`}
             title={`${member.name} on LinkedIn`}
@@ -290,7 +290,7 @@ export default function TeamEditorial() {
           <div className="inline-flex items-center gap-2 mb-3">
             <span
               className={`font-mono text-[11px] uppercase tracking-[0.15em] font-bold ${
-                isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'
+                isDark ? 'text-[#a9c8eb]' : 'text-[#365e84]'
               }`}
             >
               06

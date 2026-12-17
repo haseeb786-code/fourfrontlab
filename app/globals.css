@@ -10,7 +10,7 @@
   --text-primary: #f5f5f0;
   --text-muted: #6b6b6b;
   --text-dim: #3a3a3a;
-  --accent: #c8f542; /* acid green */
+  --accent: #a9c8eb; /* muted blue */
   --white: #fafaf8;
 
   /* Architectural Blueprint Theme Variables */
@@ -22,7 +22,7 @@
   --blueprint-text: #121316;
   --blueprint-text-muted: #666A73;
   --blueprint-text-dim: #9DA1A8;
-  --blueprint-accent: #687D3B;
+  --blueprint-accent: #365e84;
   --blueprint-gold: #E5A93C;
 
   /* Semantic tokens (light defaults) */
@@ -35,7 +35,7 @@
   --dm-text: #121316;
   --dm-text-muted: #666A73;
   --dm-text-dim: #9DA1A8;
-  --dm-accent: #687D3B;
+  --dm-accent: #365e84;
   --dm-navbar-bg: rgba(244, 244, 242, 0.95);
 }
 
@@ -49,7 +49,7 @@
   --blueprint-text: #F5F5F0;
   --blueprint-text-muted: #8E929A;
   --blueprint-text-dim: #555A64;
-  --blueprint-accent: #c8f542;
+  --blueprint-accent: #a9c8eb;
   --blueprint-gold: #E5A93C;
 
   --dm-bg: #0B0C0E;
@@ -61,7 +61,7 @@
   --dm-text: #F5F5F0;
   --dm-text-muted: #8E929A;
   --dm-text-dim: #555A64;
-  --dm-accent: #c8f542;
+  --dm-accent: #a9c8eb;
   --dm-navbar-bg: rgba(11, 12, 14, 0.95);
 }
 
@@ -484,10 +484,10 @@ body {
 /* Text Effects & Colors Keyframes */
 @keyframes neonGlowPulse {
   0%, 100% {
-    filter: drop-shadow(0 0 10px rgba(200, 245, 66, 0.35)) drop-shadow(0 0 25px rgba(200, 245, 66, 0.15));
+    filter: drop-shadow(0 0 10px rgba(151, 182, 218, 0.35)) drop-shadow(0 0 25px rgba(151, 182, 218, 0.15));
   }
   50% {
-    filter: drop-shadow(0 0 25px rgba(200, 245, 66, 0.75)) drop-shadow(0 0 50px rgba(200, 245, 66, 0.35));
+    filter: drop-shadow(0 0 25px rgba(151, 182, 218, 0.75)) drop-shadow(0 0 50px rgba(151, 182, 218, 0.35));
   }
 }
 
@@ -857,7 +857,7 @@ body.exploded-3d .layer-z-30 {
   padding-block: clamp(3rem, 5vw, 4.5rem);
 }
 .dark #pricing {
-  --lime: #c8f542;
+  --lime: #a9c8eb;
   --violet: #c4a4ff;
   --aqua: #59e3dc;
   --apricot: #ffae71;

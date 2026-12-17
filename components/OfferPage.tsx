@@ -24,7 +24,7 @@ export default function OfferPage({ name }: { name: Offer }) {
           <ul className="mt-6 mb-8 divide-y divide-[var(--dm-border)]">
             {plan.items.map(item => <li className="py-3 flex gap-3" key={item}><span aria-hidden>✓</span>{item}</li>)}
           </ul>
-          <a href="#estimate" className="inline-block rounded-full bg-[#c8f542] text-[#10150a] px-6 py-4 font-semibold">Get a free estimate ↗</a>
+          <a href="#estimate" className="inline-block rounded-full bg-[#a9c8eb] text-[#10150a] px-6 py-4 font-semibold">Get a free estimate ↗</a>
         </div>
         <figure className="rounded-2xl overflow-hidden border border-[var(--dm-border)] bg-[var(--dm-surface)]">
           <Image src={'/images/' + slug + '-site.webp'} width={880} height={550} sizes="(max-width: 1024px) 95vw, 520px" alt={app ? 'TraceClient' : 'Reflection Elite'} className="w-full object-cover object-top aspect-[8/5]"/>

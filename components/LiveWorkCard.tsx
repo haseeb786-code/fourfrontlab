@@ -17,7 +17,7 @@ export default function LiveWorkCard({ project }: { project: RawWorkInput }) {
           <span
             aria-hidden
             className={`h-2 w-2 rounded-full shrink-0 ${
-              work.isLiveSite ? 'bg-[#687D3B] dark:bg-[#c8f542]' : 'bg-[var(--dm-text-muted)]/60'
+              work.isLiveSite ? 'bg-[#365e84] dark:bg-[#a9c8eb]' : 'bg-[var(--dm-text-muted)]/60'
             }`}
           />
           <span className="font-mono text-[11px] truncate text-[var(--dm-text-muted)]">
@@ -27,7 +27,7 @@ export default function LiveWorkCard({ project }: { project: RawWorkInput }) {
         <span
           className={`shrink-0 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${
             work.isLiveSite
-              ? 'bg-[#c8f542] text-[#141910]'
+              ? 'bg-[#a9c8eb] text-[#141910]'
               : 'bg-[var(--dm-card-bg)] text-[var(--dm-text-muted)] border border-[var(--dm-border)]'
           }`}
         >
@@ -96,7 +96,7 @@ export default function LiveWorkCard({ project }: { project: RawWorkInput }) {
                 href={work.liveUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#c8f542] text-[#141910] px-5 py-2.5 hover:opacity-90 transition-opacity"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#a9c8eb] text-[#141910] px-5 py-2.5 hover:opacity-90 transition-opacity"
               >
                 Visit live site <ArrowUpRight aria-hidden size={16} />
               </a>
