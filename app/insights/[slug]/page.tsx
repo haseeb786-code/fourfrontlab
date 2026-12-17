@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       title: post.title,
       description: post.excerpt.slice(0, 150),
       url: `https://fourfrontlab.tech/insights/${slug}`,
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: post.title }],
+      images: [{ url: '/four-front-lab-workstation.jpg', width: 1200, height: 630, alt: post.title }],
     },
   }
 }

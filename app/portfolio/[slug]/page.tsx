@@ -52,7 +52,7 @@ export async function generateMetadata({
       title: `${work.title} | Four Front Lab`,
       description: work.overview.slice(0, 155),
       url: `https://fourfrontlab.tech/portfolio/${slug}`,
-      images: [{ url: work.coverImage || '/og-image.png', alt: work.title }],
+      images: [{ url: work.coverImage || '/four-front-lab-workstation.jpg', alt: work.title }],
     },
   }
 }

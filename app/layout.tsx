@@ -27,15 +27,24 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://fourfrontlab.tech'
 
+const previewTitle = 'Four Front Lab | Websites and Custom Software'
+const previewDescription = 'Work directly with our four-person team to launch a website, build an online store or simplify everyday tasks. Explore our projects and starting prices.'
+const previewImage = {
+  url: '/four-front-lab-workstation.jpg',
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'Four Front Lab — Websites and software that help your business grow. A 3D workstation with lime-green lighting.',
+}
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   icons: { icon: '/logo.webp' },
   title: {
-    default: 'Four Front Lab | Next.js & AI Automation Agency Pakistan',
+    default: previewTitle,
     template: '%s | Four Front Lab',
   },
-  description:
-    'Next.js web development agency in Islamabad, Pakistan. We build high-performance web apps, AI automation workflows, and custom digital software for startups.',
+  description: previewDescription,
   keywords: [
     'web development agency Pakistan',
     'Next.js agency Islamabad',
@@ -53,29 +62,20 @@ export const metadata: Metadata = {
     canonical: siteUrl,
   },
   openGraph: {
-    title: 'Four Front Lab | Next.js & AI Automation Agency Pakistan',
-    description:
-      'Next.js web development agency in Islamabad, Pakistan. We build high-performance web apps, AI automation workflows, and custom digital software for startups.',
+    title: previewTitle,
+    description: previewDescription,
     url: siteUrl,
     siteName: 'Four Front Lab',
     locale: 'en_US',
     type: 'website',
-    images: [
-      {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
-        alt: 'Four Front Lab - Next.js & AI Automation Agency Islamabad, Pakistan',
-      },
-    ],
+    images: [previewImage],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Four Front Lab | Next.js & AI Automation Agency Pakistan',
-    description:
-      'Next.js web development agency in Islamabad engineering high-performance web apps, AI workflows, and digital platforms for startups.',
+    title: previewTitle,
+    description: previewDescription,
     creator: '@FourFrontLab',
-    images: ['/og-image.png'],
+    images: [previewImage],
   },
   robots: {
     index: true,

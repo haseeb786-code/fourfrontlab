@@ -11,9 +11,9 @@ export function OrganizationJsonLd() {
     alternateName: ['FourFrontLab', 'Four Front Lab Agency'],
     url: baseUrl,
     logo: `${baseUrl}/logo.webp`,
-    image: `${baseUrl}/og-image.png`,
+    image: `${baseUrl}/four-front-lab-workstation.jpg`,
     description:
-      'Elite web development and AI automation agency based in Islamabad, Pakistan. Engineering high-performance Next.js web applications, autonomous workflows, and custom digital systems.',
+      'Four Front Lab is a four-person studio in Islamabad building websites, online stores and custom software for growing businesses.',
     address: {
       '@type': 'PostalAddress',
       addressLocality: 'Islamabad',
@@ -219,7 +219,7 @@ export function ArticleJsonLd({
   datePublished,
   dateModified,
   authorName = 'Four Front Lab',
-  image = `${baseUrl}/og-image.png`,
+  image = `${baseUrl}/four-front-lab-workstation.jpg`,
 }: {
   title: string
   description: string

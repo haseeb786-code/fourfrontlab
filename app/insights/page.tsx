@@ -20,7 +20,7 @@ export const metadata = {
     description:
       'Engineering guides, Next.js architecture insights, and business automation strategies from our software agency team in Islamabad.',
     url: 'https://fourfrontlab.tech/insights',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Four Front Lab Insights' }],
+    images: [{ url: '/four-front-lab-workstation.jpg', width: 1200, height: 630, alt: 'Four Front Lab Insights' }],
   },
 }
 

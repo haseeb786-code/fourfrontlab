@@ -55,7 +55,7 @@ export const metadata: Metadata = {
     description:
       'Contact our Islamabad studio by email, WhatsApp or our inquiry form to discuss a website, custom software or automation project.',
     url: 'https://fourfrontlab.tech/contact',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Contact Four Front Lab' }],
+    images: [{ url: '/four-front-lab-workstation.jpg', width: 1200, height: 630, alt: 'Contact Four Front Lab' }],
   },
 }
 

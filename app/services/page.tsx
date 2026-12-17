@@ -40,7 +40,7 @@ export const metadata: Metadata = {
     description:
       'Explore website design, Shopify catalog checks, automation and software services from our Islamabad studio.',
     url: 'https://fourfrontlab.tech/services',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Four Front Lab Services' }],
+    images: [{ url: '/four-front-lab-workstation.jpg', width: 1200, height: 630, alt: 'Four Front Lab Services' }],
   },
 }
 

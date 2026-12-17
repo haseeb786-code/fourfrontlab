@@ -65,7 +65,7 @@ export async function generateMetadata({
       title: `${service.title} | Four Front Lab`,
       description: service.shortDesc.slice(0, 150),
       url: `https://fourfrontlab.tech/services/${slug}`,
-      images: [{ url: '/og-image.png', width: 1200, height: 630, alt: service.title }],
+      images: [{ url: '/four-front-lab-workstation.jpg', width: 1200, height: 630, alt: service.title }],
     },
   }
 }

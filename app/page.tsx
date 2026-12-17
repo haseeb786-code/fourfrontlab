@@ -13,24 +13,7 @@ import { prisma } from '@/lib/prisma'
 
 export const dynamic = 'force-dynamic'
 
-import type { Metadata } from 'next'
 import { ServiceJsonLd, BreadcrumbJsonLd } from '@/components/JsonLd'
-
-export const metadata: Metadata = {
-  title: 'Four Front Lab | Websites and business software in Islamabad',
-  description:
-    'Four Front Lab is a software studio in Islamabad, Pakistan. We design websites, build custom applications and automate day-to-day business tasks.',
-  alternates: {
-    canonical: 'https://fourfrontlab.tech',
-  },
-  openGraph: {
-    title: 'Four Front Lab | Websites and business software in Islamabad',
-    description:
-      'Four Front Lab is a software studio in Islamabad, Pakistan. We design websites, build custom applications and automate day-to-day business tasks.',
-    url: 'https://fourfrontlab.tech',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Four Front Lab' }],
-  },
-}
 
 export default async function HomePage() {
   const [projects, testimonials] = await Promise.all([

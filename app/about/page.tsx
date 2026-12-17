@@ -28,7 +28,7 @@ export const metadata = {
     description:
       'Learn about Four Front Lab, a four-engineer Next.js web development and AI automation studio in Islamabad, Pakistan.',
     url: 'https://fourfrontlab.tech/about',
-    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'About Four Front Lab' }],
+    images: [{ url: '/four-front-lab-workstation.jpg', width: 1200, height: 630, alt: 'About Four Front Lab' }],
   },
 }
 
