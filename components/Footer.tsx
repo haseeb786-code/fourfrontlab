@@ -589,7 +589,8 @@ export default function Footer() {
           }`}
         >
           <p>© {currentYear} Four Front Lab. All rights reserved.</p>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center flex-wrap gap-4">
+            <a href="/four-front-lab.pdf" download>Company profile (PDF)</a>
             <Link href="/privacy" className={`transition-colors ${isDark ? 'hover:text-white' : 'hover:text-[#121316]'}`}>
               Privacy Policy
             </Link>

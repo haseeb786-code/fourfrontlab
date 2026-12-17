@@ -60,6 +60,14 @@ export async function POST(req: Request) {
       )
     }
 
+    if (service === 'Free 15-minute consultation') {
+      const utc = typeof timeline === 'string' && /^\d{4}-\d\d-\d\d \d\d:\d\d UTC$/.test(timeline)
+        ? Date.parse(timeline.slice(0, 16).replace(' ', 'T') + ':00Z') : NaN
+      if (!(utc > Date.now())) {
+        return NextResponse.json({ error: 'Choose a future time for your consultation.' }, { status: 400 })
+      }
+    }
+
     const inquiry = await prisma.inquiry.create({
       data: {
         name: cleanName,

@@ -1,3 +1,4 @@
+import ProjectGuide from '@/components/ProjectGuide'
 import React from 'react'
 import Navbar from '@/components/Navbar'
 import DeferredTelemetry from '@/components/DeferredTelemetry'
@@ -34,9 +35,9 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   const [projects, testimonials] = await Promise.all([
     prisma.project.findMany({
-      where: { published: true, featured: true },
+      where: { published: true, featured: true, slug: { in: ['reflection-elite', 'traceclient'] } },
       orderBy: [{ order: 'asc' }, { createdAt: 'desc' }],
-      take: 6,
+      take: 2,
       select: {
         title: true, slug: true, client: true, industry: true,
         coverImage: true, liveUrl: true, overview: true, createdAt: true,
@@ -73,6 +74,7 @@ export default async function HomePage() {
 
       {/* 06.5. Architectural Editorial Team (Staggered Grid & Custom Wireframe Art) */}
       <TeamEditorial />
+      <ProjectGuide />
 
       {/* 07. Executive Endorsements (Large Acid Green Quotes & Headshots) */}
       {testimonials.length > 0 && <TestimonialsEditorial testimonials={testimonials} />}

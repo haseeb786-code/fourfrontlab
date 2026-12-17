@@ -163,49 +163,48 @@ export default function HeroEditorial() {
           <div className="lg:col-span-6 flex flex-col justify-between">
             <div>
               <h1 className={`font-editorial text-[clamp(44px,6.2vw,92px)] font-bold leading-[0.98] tracking-[-0.03em] mb-8 select-none ${isDark ? 'text-[#f0ede8]' : 'text-[#121316]'}`}>
-                We build<br />
-                websites and<br />
-                software for<br />
-                <span className={`font-serif italic font-bold ${isDark ? 'text-[#c8f542]' : 'text-[#687D3B]'}`}>
-                  growing
-                </span><br />
-                companies.
+                Websites and software that help your business{' '}
+                <span className={isDark ? 'italic text-[#c8f542]' : 'italic text-[#687D3B]'}>grow.</span>
               </h1>
 
               <p className="max-w-xl text-base sm:text-lg leading-relaxed opacity-85">
-                Work directly with our four-person team in Islamabad to build a website, check a Shopify catalog or simplify everyday tasks.
+                Attract customers, launch a product or simplify everyday work. You’ll work directly with the four people designing and building your project.
               </p>
             </div>
 
             {/* Dual Pill CTA Buttons */}
-            <div className="mt-9 sm:mt-11 flex flex-wrap items-center gap-4">
+            <div className="mt-7 flex flex-wrap items-center gap-3">
               <Link
-                href="#contact"
-                className={`font-mono text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-full border shadow-sm font-semibold transition-all flex items-center gap-2 group ${
-                  isDark
-                    ? 'text-[#f0ede8] hover:text-[#c8f542] bg-[#181B20] hover:bg-[#222730] border-[#2A2F3A] hover:border-[#c8f542]'
-                    : 'text-[#121316] hover:text-[#687D3B] bg-white hover:bg-[#F9F9F7] border-[#D4D7D1] hover:border-[#687D3B]'
-                }`}
-              >
-                <span>Let&apos;s Talk</span>
-                <ArrowUpRight
-                  className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
-                    isDark ? 'text-[#8E929A] group-hover:text-[#c8f542]' : 'text-[#666A73] group-hover:text-[#687D3B]'
-                  }`}
-                />
-              </Link>
-
-              <Link
-                href="/portfolio"
+                href="#estimate"
                 className={`font-mono text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-full font-semibold shadow-sm transition-all ${
                   isDark
                     ? 'text-black bg-[#c8f542] hover:bg-[#d8ff4e]'
                     : 'text-white bg-[#121316] hover:bg-[#687D3B]'
                 }`}
               >
-                View our work
+                Get a free estimate
+              </Link>
+              <Link
+                href="#work"
+                className={`font-mono text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-full border shadow-sm font-semibold transition-all flex items-center gap-2 group ${
+                  isDark
+                    ? 'text-[#f0ede8] hover:text-[#c8f542] bg-[#181B20] hover:bg-[#222730] border-[#2A2F3A] hover:border-[#c8f542]'
+                    : 'text-[#121316] hover:text-[#687D3B] bg-white hover:bg-[#F9F9F7] border-[#D4D7D1] hover:border-[#687D3B]'
+                }`}
+              >
+                <span>Explore our work</span>
+                <ArrowUpRight
+                  className={`w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 ${
+                    isDark ? 'text-[#8E929A] group-hover:text-[#c8f542]' : 'text-[#666A73] group-hover:text-[#687D3B]'
+                  }`}
+                />
               </Link>
             </div>
+            <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium">
+              <a href="/consultation" className="underline underline-offset-4">Free 15-minute call</a>
+              <a href="#pricing" className="underline underline-offset-4">See pricing</a>
+            </div>
+            <p className="mt-3 text-sm opacity-80">Written quote before work starts · Direct access to developers · Ownership of custom work after final payment</p>
           </div>
 
           {/* Right Column (6 cols): Interactive Split Before/After Showcase (Pic 2) */}

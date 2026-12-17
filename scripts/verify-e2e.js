@@ -63,6 +63,15 @@ async function runTests() {
     assert(resHome.statusCode === 200, 'Homepage status 200')
     assert(resHome.body.includes('FOUR FRONT LAB'), 'Homepage contains official brand name')
 
+    for (const path of ['/business-website', '/website-redesign', '/ecommerce-development', '/saas-development', '/landing-page', '/website-care', '/workflow-automation', '/consultation']) {
+      assert(resHome.body.includes('href="' + path + '"'), path + ' linked on homepage')
+      const offer = await request({ path, method: 'GET' })
+      assert(offer.statusCode === 200 && offer.body.includes('id="inquiry-message"'), path + ' inquiry form')
+      if (path === '/consultation') assert(offer.body.includes('id="preferred-time"'), 'Consultation accepts a time')
+    }
+    const profile = await request({ path: '/four-front-lab.pdf', method: 'GET' })
+    assert(profile.statusCode === 200 && profile.body.startsWith('%PDF'), 'Company profile available')
+
     // 2. Services Index
     const resServices = await request({
 

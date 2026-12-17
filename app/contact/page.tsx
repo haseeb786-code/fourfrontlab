@@ -81,7 +81,7 @@ export default function ContactPage() {
             Start Your <span className="hero-heading-bright">Project</span>
           </h1>
           <p className="text-base sm:text-lg text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Tell us what you need. We’ll review your inquiry and get in touch to discuss the next steps.
+            Tell us what you need. We aim to reply within one business day. <a className="underline underline-offset-4" href="/consultation">Request a free 15-minute call</a>
           </p>
         </div>
 
@@ -215,7 +215,7 @@ export default function ContactPage() {
               <div className="p-8 sm:p-12 rounded-3xl bg-[#0b0f19] border border-white/10 shadow-2xl backdrop-blur-xl">
                 <div className="mb-8">
                   <h2 className="text-2xl font-bold text-white mb-2">
-                    Send Your Project Brief
+                    Get a free estimate
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-400">
                     A short description is enough to get started. Fields marked with an asterisk are required.

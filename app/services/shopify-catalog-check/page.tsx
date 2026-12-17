@@ -47,7 +47,7 @@ export default function ShopifyCheck() {
           </section>
           <h2 className="text-3xl font-semibold mt-14">How it works</h2>
           <ol className="grid sm:grid-cols-3 gap-7 mt-6 text-slate-300 leading-relaxed">
-            <li><strong className="block text-white">1. Start with a sample</strong>Tell us about your migration. We can start with 100 rows and agree on a price and file transfer method before you share data.</li>
+            <li><strong className="block text-white">1. Start with a sample</strong>Tell us about your migration. From $99 for up to 100 rows, including one recheck. We agree on a secure file transfer method before you share data.</li>
             <li><strong className="block text-white">2. Get a correction list</strong>We compare product codes, sizes, colors and prices across both files. You get a list of differences and suggested fixes.</li>
             <li><strong className="block text-white">3. Recheck the changes</strong>Your team updates the catalog. We compare the revised export and flag anything still unresolved.</li>
           </ol>

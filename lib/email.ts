@@ -22,7 +22,7 @@ export async function sendLeadNotification(lead: LeadNotificationPayload, inquir
   const resendApiKey = process.env.RESEND_API_KEY
   const notifyEmail = process.env.NOTIFICATION_RECIPIENT_EMAIL?.trim()
 
-  // Send only a reference to the private dashboard. Never forward the lead payload.
+  // Google sends the team a reference and the customer a separate receipt. No project text is shared.
   const endpoint = process.env.APPS_SCRIPT_URL?.trim()
   if (endpoint) {
     const token = process.env.APPS_SCRIPT_TOKEN?.trim()
@@ -35,7 +35,11 @@ export async function sendLeadNotification(lead: LeadNotificationPayload, inquir
         method: 'POST',
         signal: AbortSignal.timeout(15000),
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ token, ref: inquiryId.slice(-8) }),
+        body: JSON.stringify({
+          token, ref: inquiryId.slice(-8),
+          email: lead.email,
+          call: lead.service === 'Free 15-minute consultation',
+        }),
       })
       if (response.ok && (await response.json()).ok === true) {
         return { success: true, provider: 'apps-script' }

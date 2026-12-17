@@ -829,3 +829,50 @@ body.exploded-3d .layer-z-30 {
   from { transform: translateY(-6%) }
   to { transform: translateY(6%) }
 }
+
+.guide-section {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding: clamp(3rem, 7vw, 6rem) clamp(1.25rem, 4vw, 3rem);
+  scroll-margin-top: 4rem;
+}
+.guide-section h2 {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: clamp(2.6rem, 5vw, 4.5rem);
+  line-height: 1.03;
+  letter-spacing: -.04em;
+}
+.guide-label {
+  margin-bottom: 1rem;
+  font: 600 .75rem/1.6 ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: .13em;
+}
+.guide-note { max-width: 42rem; margin-top: 1.2rem; line-height: 1.65 }
+.plan-link {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: .75rem;
+  padding: 1.3rem 0;
+  border-top: 1px solid var(--dm-border);
+}
+.plan-link:hover h3 { text-decoration: underline; text-underline-offset: .2em }
+@media (max-width: 480px) {
+  .plan-link { grid-template-columns: 1fr auto }
+  .plan-link div { grid-column: span 2 }
+  .plan-link span { text-align: left }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .process-stop {
+      animation: reveal-step linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+    @keyframes reveal-step {
+      from { opacity: .45; transform: translateY(18px) }
+      to { opacity: 1; transform: translateY(0) }
+    }
+  }
+}

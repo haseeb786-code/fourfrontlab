@@ -20,10 +20,12 @@ const serviceOptions = [
 
 const budgetOptions = [
   'Not sure yet',
-  'Under $10,000',
-  '$10,000 - $25,000',
-  '$25,000 - $50,000',
-  '$50,000+',
+  'Under $500',
+  '$500 to $999',
+  '$1,000 to $2,499',
+  '$2,500 to $4,999',
+  '$5,000 to $9,999',
+  '$10,000 or more',
 ]
 
 const timelineOptions = [
@@ -37,6 +39,9 @@ export default function InquiryForm({
   initialService = 'Not sure yet',
   whatsappNumber = '+923444741603',
 }: InquiryFormProps) {
+  const call = initialService === 'Free 15-minute consultation'
+  const [slot, setSlot] = useState('')
+  const [reference, setReference] = useState('')
   const catalog = initialService === 'Shopify catalog check'
   const [formData, setFormData] = useState({
     name: '',
@@ -63,6 +68,12 @@ export default function InquiryForm({
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (loading) return
+    if (call && (!slot || !(new Date(slot).getTime() > Date.now()))) {
+      setError('Choose a time in the future.')
+      return
+    }
+    const timeline = call ? new Date(slot).toISOString().slice(0, 16).replace('T', ' ') + ' UTC' : formData.timeline
     setLoading(true)
     setError(null)
 
@@ -72,7 +83,7 @@ export default function InquiryForm({
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, timeline }),
       })
 
       const data = await res.json()
@@ -81,6 +92,8 @@ export default function InquiryForm({
       }
 
       if (isMountedRef.current) {
+        setReference(data.inquiry.id.slice(-8))
+        setFormData({ ...formData, timeline })
         setSubmitted(true)
       }
     } catch (err: any) {
@@ -97,26 +110,21 @@ export default function InquiryForm({
   // Pre-filled WhatsApp message for immediate follow up
   const cleanPhone = whatsappNumber.replace(/[^0-9]/g, '')
   const whatsappSummary = encodeURIComponent(
-    `Hi Four Front Lab! I just submitted an inquiry on your website.\n\n` +
-    `Name: ${formData.name}\n` +
-    `Service: ${formData.service}\n` +
-    `Budget: ${formData.budget}\n` +
-    `Timeline: ${formData.timeline}\n` +
-    `Overview: ${formData.message.slice(0, 150)}...`
+    'Hi Four Front Lab, I would like to follow up on inquiry #' + reference
   )
   const whatsappFollowupUrl = `https://wa.me/${cleanPhone}?text=${whatsappSummary}`
 
   if (submitted) {
     return (
-      <div className="p-8 sm:p-10 rounded-3xl bg-[#0d121c]/90 border border-brand-cyan/40 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl text-center">
+      <div className="p-8 sm:p-10 rounded-3xl bg-[#0d121c]/90 border border-brand-cyan/40 shadow-2xl shadow-cyan-500/10 backdrop-blur-xl text-center" role="status">
         <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 mx-auto flex items-center justify-center mb-6">
           <CheckCircle2 className="w-8 h-8" />
         </div>
         <h3 className="text-2xl font-bold text-white mb-2">
-          Thanks for getting in touch.
+          Request received · #{reference}
         </h3>
         <p className="text-slate-300 text-sm max-w-md mx-auto mb-8 leading-relaxed">
-          Thank you, <span className="text-brand-cyan font-medium">{formData.name}</span>. We received your inquiry. Our team will review the details and follow up by email.
+          Thank you, <span className="text-brand-cyan font-medium">{formData.name}</span>. {call ? 'We will email you to confirm your time or suggest another. Your call is pending confirmation.' : 'We aim to reply by email within one business day.'}
         </p>
 
         <div className="p-5 rounded-2xl bg-white/5 border border-white/10 max-w-md mx-auto mb-8 text-left">
@@ -125,8 +133,8 @@ export default function InquiryForm({
           </div>
           <div className="text-sm text-slate-200 space-y-1">
             <p><span className="text-slate-400">Service:</span> {formData.service}</p>
-            <p><span className="text-slate-400">Estimated Budget:</span> {formData.budget}</p>
-            <p><span className="text-slate-400">Timeline:</span> {formData.timeline}</p>
+            {!call && <p>Budget · {formData.budget}</p>}
+            <p><span className="text-slate-400">{call ? 'Requested time' : 'Timeline'}</span> {formData.timeline}</p>
           </div>
         </div>
 
@@ -142,6 +150,7 @@ export default function InquiryForm({
           </a>
           <button
             onClick={() => {
+              setSlot('')
               setSubmitted(false)
               setFormData({
                 name: '',
@@ -190,7 +199,7 @@ export default function InquiryForm({
         </div>
         <div>
           <label htmlFor="inquiry-email" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
-            Work Email Address *
+            Email address *
           </label>
           <input
             type="email"
@@ -204,7 +213,15 @@ export default function InquiryForm({
         </div>
       </div>
 
-      {/* Row 2: Phone & Company */}
+      {call && <div>
+        <label htmlFor="preferred-time" className="block text-sm text-white mb-2">Preferred date and time in your local time zone *</label>
+        <input id="preferred-time" required type="datetime-local" value={slot} onChange={e => setSlot(e.target.value)}
+          className="block min-w-0 w-full rounded-xl border border-white/20 bg-[#11151c] p-3 text-white [color-scheme:dark]" />
+        {slot && <p className="text-sm mt-2 text-slate-300">{Intl.DateTimeFormat().resolvedOptions().timeZone} · Subject to confirmation</p>}
+      </div>}
+      <details className="text-slate-300">
+      <summary className="cursor-pointer text-sm mb-4">Add optional details</summary>
+      <div className="space-y-4">
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
           <label htmlFor="inquiry-phone" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
@@ -234,7 +251,7 @@ export default function InquiryForm({
         </div>
       </div>
 
-      {!catalog && <>
+      {initialService === "Not sure yet" && <>
       <div>
         <span id="inquiry-service" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
           Service of Interest
@@ -297,9 +314,11 @@ export default function InquiryForm({
       </div>
 
       </>}
+      </div>
+      </details>
       <div>
         <label htmlFor="inquiry-message" className="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
-          Project details *
+          {call ? 'What would you like to discuss?' : 'Project details'} *
         </label>
         <textarea
           required
@@ -316,7 +335,7 @@ export default function InquiryForm({
       <button
         type="submit"
         disabled={loading}
-        className="w-full relative group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-bold text-black bg-gradient-to-r from-brand-cyan via-brand-teal to-brand-blue hover:opacity-95 shadow-glow-cyan transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none"
+        className="w-full relative group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-xl text-base font-bold text-black bg-[#c8f542] hover:opacity-95 shadow-glow-cyan transition-all transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-50 disabled:pointer-events-none"
       >
         {loading ? (
           <>
@@ -325,14 +344,14 @@ export default function InquiryForm({
           </>
         ) : (
           <>
-            <span>Send inquiry</span>
+            <span>{call ? 'Request a call' : 'Send inquiry'}</span>
             <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
           </>
         )}
       </button>
 
       <p className="text-center text-sm text-slate-400">
-        We use these details to respond to your inquiry. Please leave out passwords and confidential information.
+        We use your details to confirm and respond to your request. Please leave out confidential information. <a href="/privacy" className="underline">Privacy policy</a>
       </p>
     </form>
   )

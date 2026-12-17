@@ -196,7 +196,7 @@ export default function InquiriesCrmPage() {
           {filtered.map((inq) => {
             const cleanPhone = (inq.phone || '').replace(/[^0-9]/g, '')
             const whatsappText = encodeURIComponent(
-              `Hi ${inq.name}! This is the engineering leadership team at Four Front Lab following up on your inquiry for ${inq.service}.`
+              `Hi ${inq.name}! Thanks for contacting Four Front Lab. Would you like to discuss your project on a short call?`
             )
             const whatsappLink = cleanPhone ? `https://wa.me/${cleanPhone}?text=${whatsappText}` : null
 
@@ -205,6 +205,21 @@ export default function InquiriesCrmPage() {
                 key={inq.id}
                 className="p-6 sm:p-8 rounded-3xl bg-[#0b0f19] border border-white/10 hover:border-brand-cyan/30 transition-all flex flex-col justify-between"
               >
+                <div className="text-sm text-slate-300 mb-4">
+                  <span className="font-mono">#{inq.id.slice(-8)}</span>
+                  {inq.status === 'new' && <span> · Reply within one business day</span>}
+                  {inq.status === 'contacted' && <details className="mt-2">
+                    <summary className="cursor-pointer">Suggested follow-up dates</summary>
+                    <p className="mt-2">Only follow up if there is no reply or opt-out. Check your sent messages first.</p>
+                    <ol className="flex gap-4 mt-2 flex-wrap">
+                      {[2,5,10].map(days => {
+                        const date = new Date(inq.createdAt)
+                        date.setDate(date.getDate() + days)
+                        return <li key={days}>Day {days} · {date.toLocaleDateString()}</li>
+                      })}
+                    </ol>
+                  </details>}
+                </div>
                 {/* Header row */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/5">
                   <div>
@@ -279,7 +294,7 @@ export default function InquiriesCrmPage() {
                     <span className="text-xs font-bold text-brand-cyan font-mono">{inq.budget}</span>
                   </div>
                   <div className="p-3 rounded-xl bg-[#090d15] border border-white/5">
-                    <span className="text-[10px] font-mono uppercase text-slate-500 block">Timeline</span>
+                    <span className="text-[10px] font-mono uppercase text-slate-500 block">{inq.service === 'Free 15-minute consultation' ? 'Requested call time' : 'Timeline'}</span>
                     <span className="text-xs font-bold text-white">{inq.timeline}</span>
                   </div>
                 </div>

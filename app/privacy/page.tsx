@@ -53,7 +53,7 @@ export default function PrivacyPage() {
               <Lock className="w-5 h-5 text-[#22D3EE]" /> 1. Our Commitment to Data Confidentiality
             </h2>
             <p>
-              Four Front Lab (&ldquo;the Agency&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) operates as an engineering-driven digital agency. We recognize that our clients entrust us with sensitive commercial architectures, intellectual property, and strategic roadmap details. We enforce strict data minimization, robust encryption in transit and at rest, and zero-knowledge storage protocols for proprietary client data.
+              We use your contact details to respond to your request, prepare a quote and arrange calls. Please leave out passwords and customer records when contacting us.
             </p>
           </section>
 
@@ -62,7 +62,7 @@ export default function PrivacyPage() {
               <Eye className="w-5 h-5 text-[#22D3EE]" /> 2. Information We Collect
             </h2>
             <ul className="list-disc pl-6 space-y-2 text-[#94A3B8]">
-              <li><strong className="text-white">Inquiry Details:</strong> When you submit a project brief or contact form, we collect your name, business email, company name, phone number, and project technical requirements.</li>
+              <li><strong className="text-white">Inquiry Details:</strong> We store your name, email and message, along with details you choose to provide, such as your phone number, budget or preferred call time.</li>
               <li><strong className="text-white">Technical Telemetry:</strong> Anonymized server logs, browser type, device capabilities, and interaction metrics to optimize Core Web Vitals and 3D WebGL performance.</li>
               <li><strong className="text-white">Zero Public Model Training:</strong> Client project specifications, proprietary datasets, and business logic are never used to train public generative AI models.</li>
             </ul>
@@ -76,8 +76,8 @@ export default function PrivacyPage() {
               We process inquiry information solely for:
             </p>
             <ul className="list-disc pl-6 space-y-2 text-[#94A3B8]">
-              <li>Evaluating technical feasibility and preparing bespoke project architecture proposals.</li>
-              <li>Communicating regarding scheduled consultations, sprints, and ongoing software delivery.</li>
+              <li>Reviewing your request and preparing a written proposal.</li>
+              <li>Responding to inquiries, arranging calls and sending project updates. Our Google email service receives your email address, a short reference and whether you requested a call to send a confirmation. Your project message stays out of the receipt.</li>
               <li>Fulfilling legal, tax, and contractual obligations under mutual Non-Disclosure Agreements (NDAs).</li>
             </ul>
           </section>

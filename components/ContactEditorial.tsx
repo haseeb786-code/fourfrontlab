@@ -2,14 +2,13 @@
 
 import React, { useState, useRef, useEffect } from 'react'
 import Image from 'next/image'
+import InquiryForm from './InquiryForm'
 import StudioScene from './StudioScene'
 import { useTheme } from './ThemeProvider'
 import {
   ArrowUpRight,
   Copy,
   Check,
-  Loader2,
-  CheckCircle2,
   Sparkles,
   Terminal,
   Activity,
@@ -64,16 +63,6 @@ export default function ContactEditorial() {
   const { theme } = useTheme()
   const isDark = theme === 'dark'
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    company: '',
-    message: '',
-  })
-  const [loading, setLoading] = useState(false)
-  const [success, setSuccess] = useState(false)
-  const [error, setError] = useState('')
-
   const sectionRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
     const section = sectionRef.current
@@ -90,12 +79,9 @@ export default function ContactEditorial() {
   }, [])
 
   const copyTimeoutRef = useRef<NodeJS.Timeout | null>(null)
-  const isMountedRef = useRef(true)
 
   useEffect(() => {
-    isMountedRef.current = true
     return () => {
-      isMountedRef.current = false
       if (copyTimeoutRef.current) {
         clearTimeout(copyTimeoutRef.current)
       }
@@ -113,36 +99,6 @@ export default function ContactEditorial() {
     copyTimeoutRef.current = setTimeout(() => {
       setCopiedKey((prev) => (prev === key ? null : prev))
     }, 2000)
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault()
-    setLoading(true)
-    setError('')
-    try {
-      const res = await fetch('/api/inquiries', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
-      })
-      if (!isMountedRef.current) return
-      if (res.ok) {
-        setSuccess(true)
-        setFormData({ name: '', email: '', company: '', message: '' })
-      } else {
-        const data = await res.json()
-        if (!isMountedRef.current) return
-        setError(data.error || 'Failed to submit inquiry.')
-      }
-    } catch {
-      if (isMountedRef.current) {
-        setError('A network error occurred. Please reach us by email or WhatsApp.')
-      }
-    } finally {
-      if (isMountedRef.current) {
-        setLoading(false)
-      }
-    }
   }
 
   const channels = [
@@ -408,117 +364,15 @@ export default function ContactEditorial() {
             </div>
 
             {/* Right Column (7 cols): Sharp Brief Form with Backdrop Filter */}
-            <div className="lg:col-span-7 bg-[#0c0c0c]/90 md:backdrop-blur-md border border-[#1f1f1f] p-8 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
+            <div id="estimate" className="scroll-mt-24 lg:col-span-7 bg-[#0c0c0c]/90 md:backdrop-blur-md border border-[#1f1f1f] p-5 sm:p-12 shadow-[0_20px_50px_rgba(0,0,0,0.8)]">
               <h3 className="font-editorial text-2xl sm:text-3xl font-normal text-[#f5f5f0] mb-2">
-                Tell us about your project
+                Get a free estimate
               </h3>
               <p className="text-xs text-[#a3a3a3] mb-8">
-                What would you like to build or improve? Please leave out passwords and confidential information.
+                Tell us your goal. We aim to reply within one business day.
               </p>
 
-              {success ? (
-                <div className="py-12 text-center space-y-4">
-                  <CheckCircle2 className="w-10 h-10 text-[#c8f542] mx-auto" />
-                  <h4 className="font-editorial text-2xl text-[#f5f5f0]">
-                    Thanks for getting in touch.
-                  </h4>
-                  <p className="text-xs text-[#a3a3a3] max-w-sm mx-auto">
-                    We received your message. Our team will review it and follow up by email.
-                  </p>
-                  <button
-                    onClick={() => setSuccess(false)}
-                    className="font-mono text-[11px] uppercase tracking-wider text-[#a3a3a3] hover:text-[#f5f5f0] pt-4 underline"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#444444] mb-2">
-                        Your Name *
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formData.name}
-                        onChange={(e) =>
-                          setFormData({ ...formData, name: e.target.value })
-                        }
-                        placeholder="e.g. Vance"
-                        className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#888888] focus:border-[#c8f542] focus:outline-none transition-colors"
-                      />
-                    </div>
-
-                    <div>
-                      <label className="block font-mono text-[10px] uppercase tracking-widest text-[#444444] mb-2">
-                        Work Email *
-                      </label>
-                      <input
-                        type="email"
-                        required
-                        value={formData.email}
-                        onChange={(e) =>
-                          setFormData({ ...formData, email: e.target.value })
-                        }
-                        placeholder="vance@company.com"
-                        className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#888888] focus:border-[#c8f542] focus:outline-none transition-colors"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#444444] mb-2">
-                      Company / Organization
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.company}
-                      onChange={(e) =>
-                        setFormData({ ...formData, company: e.target.value })
-                      }
-                      placeholder="e.g. Vance Global"
-                      className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#888888] focus:border-[#c8f542] focus:outline-none transition-colors"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block font-mono text-[10px] uppercase tracking-widest text-[#444444] mb-2">
-                      Project details *
-                    </label>
-                    <textarea
-                      required
-                      rows={4}
-                      value={formData.message}
-                      onChange={(e) =>
-                        setFormData({ ...formData, message: e.target.value })
-                      }
-                      placeholder="What do you need, who is it for, and when would you like to launch?"
-                      className="w-full bg-[#111111] border border-[#1f1f1f] px-4 py-3 text-sm text-[#f5f5f0] placeholder-[#888888] focus:border-[#c8f542] focus:outline-none transition-colors resize-none"
-                    />
-                  </div>
-
-                  {error && (
-                    <p className="font-mono text-xs text-rose-400">{error}</p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full bg-[#f5f5f0] hover:bg-[#c8f542] text-[#080808] font-mono text-xs uppercase tracking-[0.15em] py-4 font-medium transition-colors flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
-                  >
-                    {loading ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        <span>Sending…</span>
-                      </>
-                    ) : (
-                      <span>Send inquiry</span>
-                    )}
-                  </button>
-                </form>
-              )}
+              <InquiryForm />
             </div>
           </div>
         </div>

@@ -134,7 +134,7 @@ export default async function CaseStudyDetailPage({
               href="#inquiry"
               className="inline-flex min-h-[46px] items-center gap-2 rounded-full border border-[var(--dm-border)] bg-[var(--dm-surface)] px-6 py-3 text-sm font-semibold hover:border-[var(--dm-accent)] transition-colors"
             >
-              Request something similar
+              Get a similar project
             </a>
           </div>
         </section>
@@ -180,6 +180,16 @@ export default async function CaseStudyDetailPage({
 
         {/* Plain-English Breakdown */}
         <section className="max-w-5xl mx-auto px-5 sm:px-8 mb-20">
+          {work.isLiveSite && (slug === 'reflection-elite' || slug === 'traceclient') && (
+            <div className="mb-10 flex flex-col sm:flex-row gap-8 items-center">
+              <Image src={'/images/' + slug + '-mobile.webp'} width={585} height={1266} alt={work.title + ' mobile homepage'} className="w-48 rounded-3xl border-4 border-[#262727] shadow-xl" />
+              <div className="max-w-md">
+                <h2 className="font-editorial text-4xl mb-4">Try it on your phone</h2>
+                <p>{slug === 'traceclient' ? 'Choose a city and business type, then try a sample search to see how the results are organized.' : 'Browse the mirror collections and open a design to check the available dimensions and room photography.'}</p>
+                <a className="inline-block mt-6 underline underline-offset-4" href="#inquiry">{slug === 'traceclient' ? 'Get a similar web app' : 'Get a similar website'}</a>
+              </div>
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
             <div className="p-7 sm:p-8 rounded-2xl bg-[var(--dm-surface)] border border-[var(--dm-border)]">
               <h2 className="text-xl font-semibold mb-3">What the business needed</h2>
@@ -227,7 +237,7 @@ export default async function CaseStudyDetailPage({
               </p>
             </div>
 
-            <InquiryForm initialService="Website Development" />
+            <InquiryForm initialService={"Similar to " + work.title} />
           </div>
         </section>
       </main>

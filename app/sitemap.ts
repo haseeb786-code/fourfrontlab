@@ -1,3 +1,4 @@
+import { offerKeys } from '@/lib/offers'
 import type { MetadataRoute } from 'next'
 import { prisma } from '@/lib/prisma'
 import { fallbackCaseStudies } from '@/lib/fallback-case-studies'
@@ -7,7 +8,7 @@ export const dynamic = 'force-dynamic'
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || 'https://fourfrontlab.tech').replace(/\/+$/, '')
   const staticRoutes = [
-    '', '/about', '/services', '/services/website-development',
+    '', '/consultation', ...offerKeys.map(key => '/' + key), '/about', '/services', '/services/website-development',
     '/services/shopify-catalog-check', '/services/business-automation', '/services/ai-solutions',
     '/services/digital-marketing', '/services/custom-software',
     '/portfolio', '/insights', '/contact', '/privacy', '/terms',
