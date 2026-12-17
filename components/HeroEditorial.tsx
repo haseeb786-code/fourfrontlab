@@ -207,10 +207,26 @@ export default function HeroEditorial() {
             <p className="mt-3 text-sm opacity-80">Written quote before work starts · Direct access to developers · Ownership of custom work after final payment</p>
           </div>
 
-          {/* Right Column (6 cols): Interactive Split Before/After Showcase (Pic 2) */}
-          <div className="lg:col-span-6 relative w-full">
-            <HeroSplitShowcase isDark={isDark} />
-          </div>
+          <figure className="lg:col-span-6 w-full self-center overflow-hidden rounded-2xl border border-[var(--dm-border)] bg-[var(--dm-surface)] shadow-[0_18px_48px_-30px_rgba(0,0,0,.65)]">
+            <Image
+              src="/images/four-front-lab-team.webp"
+              alt="The four members of the Four Front Lab team standing together"
+              width={960}
+              height={540}
+              sizes="(max-width: 1023px) calc(100vw - 48px), 600px"
+              loading="eager"
+              fetchPriority="high"
+              className="block h-auto w-full"
+            />
+            <figcaption className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-5 py-3 text-sm">
+              <span className="font-semibold">The Four Front Lab team</span>
+              <Link href="#team" className="text-[var(--dm-text-muted)] underline underline-offset-4">Meet the team</Link>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div className="relative z-10 mx-auto mt-12 w-full max-w-[630px] sm:mt-16">
+          <HeroSplitShowcase isDark={isDark} />
         </div>
       </div>
     </section>
